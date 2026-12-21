@@ -40,3 +40,6 @@ with open("input.txt") as f:
     gains = parse(f.read())
 
 print("Part 1:", best(gains))
+
+gains["Me", "Alice"] = 0
+print("Part 2:", best(gains))
