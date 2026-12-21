@@ -13,3 +13,4 @@ totals = [
 ]
 
 print("Part 1:", min(totals))
+print("Part 2:", max(totals))
