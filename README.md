@@ -1,0 +1,58 @@
+# Advent of Code
+
+![Python](https://img.shields.io/badge/python-3-3776AB?logo=python&logoColor=white)
+![Stars](https://img.shields.io/badge/stars-6-ffcc00)
+![Year](https://img.shields.io/badge/currently-2015-0f0f23)
+
+My solutions to [Advent of Code](https://adventofcode.com), written in plain Python. I'm starting from 2015 and working forward, one puzzle at a time.
+
+No libraries, no framework. Each solution is a short script that reads its puzzle input and prints both answers.
+
+## Progress
+
+| Year | Stars | Days done |
+| ---- | ----- | --------- |
+| 2015 | 6 / 50 | 1, 2, 3 |
+| 2016 to 2026 | 0 | not started |
+
+## Layout
+
+```
+AoC2015/
+  Day1/
+    Day1.py
+    input.txt
+  Day2/
+  Day3/
+```
+
+One folder per day, with the script and my own puzzle input side by side.
+
+## Running a day
+
+The scripts open `input.txt` by relative path, so run them from inside their folder:
+
+```
+cd AoC2015/Day3
+python Day3.py
+```
+
+```
+Part 1: 2572
+Part 2: 2631
+```
+
+Any Python 3 works.
+
+## How I work
+
+- Python only, standard library only.
+- Read the puzzle, write the simplest thing that works, check it against the examples from the puzzle text, then run it on the real input.
+- Part 2 goes into the same file as part 1, so each day stays in one script.
+- One commit per solved part, with a conventional message like `feat(AoC2015): solve day 3 part 2`.
+
+## Notes
+
+The inputs are mine. Advent of Code gives every account different ones, so the answers here won't match yours.
+
+Puzzles belong to [Eric Wastl](https://adventofcode.com/about). This repo only has my solutions.
