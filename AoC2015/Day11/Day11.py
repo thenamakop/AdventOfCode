@@ -1,0 +1,43 @@
+with open("input.txt") as f:
+    start = f.read().strip()
+
+def bump(p):
+    p = list(p)
+    i = len(p) - 1
+    while p[i] == "z":
+        p[i] = "a"
+        i -= 1
+    p[i] = chr(ord(p[i]) + 1)
+    return "".join(p)
+
+def valid(p):
+    if any(c in p for c in "iol"):
+        return False
+    straight = any(ord(p[i]) + 1 == ord(p[i + 1]) and ord(p[i]) + 2 == ord(p[i + 2])
+                   for i in range(len(p) - 2))
+    if not straight:
+        return False
+    pairs = set()
+    i = 0
+    while i < len(p) - 1:
+        if p[i] == p[i + 1]:
+            pairs.add(p[i])
+            i += 2
+        else:
+            i += 1
+    return len(pairs) >= 2
+
+def next_password(p):
+    p = bump(p)
+    while not valid(p):
+        p = bump(p)
+    return p
+
+assert not valid("hijklmmn")
+assert not valid("abbceffg")
+assert not valid("abbcegjk")
+assert next_password("abcdefgh") == "abcdffaa"
+assert next_password("ghijklmn") == "ghjaabcc"
+
+part1 = next_password(start)
+print("Part 1:", part1)
