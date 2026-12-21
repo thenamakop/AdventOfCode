@@ -1,18 +1,25 @@
 with open("input.txt") as f:
     moves = f.read().strip()
 
+dirs = {"^": (0, 1), "v": (0, -1), ">": (1, 0), "<": (-1, 0)}
+
 x = y = 0
 visited = {(0, 0)}
-
 for m in moves:
-    if m == "^":
-        y += 1
-    elif m == "v":
-        y -= 1
-    elif m == ">":
-        x += 1
-    elif m == "<":
-        x -= 1
+    dx, dy = dirs[m]
+    x += dx
+    y += dy
     visited.add((x, y))
 
+# santa and robo-santa alternate moves
+pos = [[0, 0], [0, 0]]
+visited2 = {(0, 0)}
+for i, m in enumerate(moves):
+    dx, dy = dirs[m]
+    p = pos[i % 2]
+    p[0] += dx
+    p[1] += dy
+    visited2.add(tuple(p))
+
 print("Part 1:", len(visited))
+print("Part 2:", len(visited2))
