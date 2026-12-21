@@ -41,3 +41,4 @@ assert next_password("ghijklmn") == "ghjaabcc"
 
 part1 = next_password(start)
 print("Part 1:", part1)
+print("Part 2:", next_password(part1))
