@@ -4,6 +4,7 @@ with open("input.txt") as f:
     lines = f.read().strip().splitlines()
 
 lit = [[False] * 1000 for _ in range(1000)]
+bright = [[0] * 1000 for _ in range(1000)]
 
 for line in lines:
     x1, y1, x2, y2 = map(int, re.findall(r"\d+", line))
@@ -11,9 +12,13 @@ for line in lines:
         for y in range(y1, y2 + 1):
             if line.startswith("turn on"):
                 lit[x][y] = True
+                bright[x][y] += 1
             elif line.startswith("turn off"):
                 lit[x][y] = False
+                bright[x][y] = max(0, bright[x][y] - 1)
             else:
                 lit[x][y] = not lit[x][y]
+                bright[x][y] += 2
 
 print("Part 1:", sum(row.count(True) for row in lit))
+print("Part 2:", sum(sum(row) for row in bright))
