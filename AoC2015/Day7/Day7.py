@@ -37,3 +37,7 @@ def run(wires):
 
 a = run(wires)("a")
 print("Part 1:", a)
+
+# run() starts with an empty cache, so every other wire gets recomputed
+wires["b"] = [str(a)]
+print("Part 2:", run(wires)("a"))
