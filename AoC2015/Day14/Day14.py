@@ -8,10 +8,22 @@ def distance(deer, t):
     full, left = divmod(t, fly + rest)
     return speed * (full * fly + min(left, fly))
 
+def points(deer, t):
+    score = [0] * len(deer)
+    for sec in range(1, t + 1):
+        dist = [distance(d, sec) for d in deer]
+        lead = max(dist)
+        for i, x in enumerate(dist):
+            if x == lead:
+                score[i] += 1
+    return score
+
 assert distance((14, 10, 127), 1000) == 1120
 assert distance((16, 11, 162), 1000) == 1056
+assert points([(14, 10, 127), (16, 11, 162)], 1000) == [312, 689]
 
 with open("input.txt") as f:
     deer = parse(f.read())
 
 print("Part 1:", max(distance(d, 2503) for d in deer))
+print("Part 2:", max(points(deer, 2503)))
