@@ -14,9 +14,20 @@ def password(door):
         if len(out) == 8:
             return out
 
+def by_position(door):
+    out = [None] * 8
+    for h in interesting(door):
+        pos = int(h[5], 16)
+        if pos < 8 and out[pos] is None:
+            out[pos] = h[6]
+            if None not in out:
+                return "".join(out)
+
 assert password("abc") == "18f47a30"
+assert by_position("abc") == "05ace8e3"
 
 with open("input.txt") as f:
     door = f.read().strip()
 
 print("Part 1:", password(door))
+print("Part 2:", by_position(door))
