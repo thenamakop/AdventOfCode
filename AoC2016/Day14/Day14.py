@@ -3,24 +3,30 @@ from functools import cache
 from hashlib import md5
 
 @cache
-def digest(text):
-    return md5(text.encode()).hexdigest()
+def digest(text, stretch):
+    h = md5(text.encode()).hexdigest()
+    for _ in range(stretch):
+        h = md5(h.encode()).hexdigest()
+    return h
 
-def last_key(salt):
+def last_key(salt, stretch=0):
     found = 0
     i = -1
     while found < 64:
         i += 1
-        triple = re.search(r"(.)\1\1", digest(salt + str(i)))
+        triple = re.search(r"(.)\1\1", digest(salt + str(i), stretch))
         if triple:
             five = triple[1] * 5
-            if any(five in digest(salt + str(j)) for j in range(i + 1, i + 1001)):
+            if any(five in digest(salt + str(j), stretch) for j in range(i + 1, i + 1001)):
                 found += 1
     return i
 
 assert last_key("abc") == 22728
+assert digest("abc0", 2016).startswith("a107ff")
+assert last_key("abc", 2016) == 22551
 
 with open("input.txt") as f:
     salt = f.read().strip()
 
 print("Part 1:", last_key(salt))
+print("Part 2:", last_key(salt, 2016))
