@@ -13,11 +13,14 @@ def code(lines, pad):
     return out
 
 square = ["123", "456", "789"]
+diamond = ["  1  ", " 234 ", "56789", " ABC ", "  D  "]
 
 example = ["ULL", "RRDDD", "LURDL", "UUUUD"]
 assert code(example, square) == "1985"
+assert code(example, diamond) == "5DB3"
 
 with open("input.txt") as f:
     lines = f.read().split()
 
 print("Part 1:", code(lines, square))
+print("Part 2:", code(lines, diamond))
