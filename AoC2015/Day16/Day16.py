@@ -16,4 +16,12 @@ def find(match):
     assert len(hits) == 1
     return hits[0]
 
+def ranged(k, v):
+    if k in ("cats", "trees"):
+        return v > reading[k]
+    if k in ("pomeranians", "goldfish"):
+        return v < reading[k]
+    return v == reading[k]
+
 print("Part 1:", find(lambda k, v: v == reading[k]))
+print("Part 2:", find(ranged))
