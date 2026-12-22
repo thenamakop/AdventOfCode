@@ -21,3 +21,5 @@ with open("input.txt") as f:
     discs = parse(f.read().splitlines())
 
 print("Part 1:", first_time(discs))
+# part 2 adds one more disc underneath, 11 positions starting at 0
+print("Part 2:", first_time(discs + [(11, 0)]))
