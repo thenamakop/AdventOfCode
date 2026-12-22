@@ -1,0 +1,12 @@
+from itertools import combinations
+
+def fits(sizes, total):
+    return [c for n in range(1, len(sizes) + 1) for c in combinations(sizes, n) if sum(c) == total]
+
+assert len(fits([20, 15, 10, 5, 5], 25)) == 4
+
+with open("input.txt") as f:
+    sizes = [int(x) for x in f.read().split()]
+
+ways = fits(sizes, 150)
+print("Part 1:", len(ways))
