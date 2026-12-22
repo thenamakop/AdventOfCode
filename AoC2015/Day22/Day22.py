@@ -13,7 +13,7 @@ def tick(mana, boss, shield, poison, recharge):
     armor = 7 if shield else 0
     return mana, boss, max(0, shield - 1), max(0, poison - 1), max(0, recharge - 1), armor
 
-def least_mana(hp, mana, boss, attack):
+def least_mana(hp, mana, boss, attack, hard=0):
     queue = [(0, hp, mana, boss, 0, 0, 0)]
     seen = set()
     while queue:
@@ -24,6 +24,10 @@ def least_mana(hp, mana, boss, attack):
         hp, mana, boss, shield, poison, recharge = state
 
         # my turn
+        if boss > 0:
+            hp -= hard
+            if hp <= 0:
+                continue
         mana, boss, shield, poison, recharge, _ = tick(mana, boss, shield, poison, recharge)
         if boss <= 0:
             return spent
@@ -51,3 +55,4 @@ with open("input.txt") as f:
     boss, attack = map(int, re.findall(r"\d+", f.read()))
 
 print("Part 1:", least_mana(50, 500, boss, attack))
+print("Part 2:", least_mana(50, 500, boss, attack, hard=1))
