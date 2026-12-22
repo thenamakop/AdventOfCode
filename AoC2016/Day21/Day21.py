@@ -1,3 +1,5 @@
+from itertools import permutations
+
 def turn(letters, right):
     cut = -right % len(letters)
     return letters[cut:] + letters[:cut]
@@ -25,6 +27,13 @@ def scramble(word, lines):
             s = turn(s, n if w[1] == "right" else -n)
     return "".join(s)
 
+# only 8! passwords, so try each one instead of undoing the steps
+def unscramble(target, lines):
+    for guess in permutations(sorted(target)):
+        word = "".join(guess)
+        if scramble(word, lines) == target:
+            return word
+
 example = [
     "swap position 4 with position 0",
     "swap letter d with letter b",
@@ -36,8 +45,10 @@ example = [
     "rotate based on position of letter d",
 ]
 assert scramble("abcde", example) == "decab"
+assert scramble(unscramble("decab", example), example) == "decab"
 
 with open("input.txt") as f:
     lines = f.read().splitlines()
 
 print("Part 1:", scramble("abcdefgh", lines))
+print("Part 2:", unscramble("fbgdceah", lines))
