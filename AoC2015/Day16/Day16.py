@@ -1,3 +1,8 @@
+# Keep the MFCSAM reading as a dict. An aunt matches if everything remembered
+# about her agrees with it; things not remembered are ignored.
+# Part 2 only changes what "agrees" means for four items, so pass the comparison
+# in as a function.
+
 import re
 
 reading = {

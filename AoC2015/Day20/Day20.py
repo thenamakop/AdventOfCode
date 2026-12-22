@@ -1,3 +1,8 @@
+# Don't factorise each house. Go elf by elf and hand presents to every multiple,
+# like a prime sieve.
+# The array only needs to reach the point where one elf alone is enough.
+# Part 2 is the same loop with each elf stopping after 50 houses.
+
 with open("input.txt") as f:
     target = int(f.read())
 

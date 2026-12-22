@@ -1,3 +1,7 @@
+# Each box is independent: work out its paper and ribbon, then add them all up.
+# Sorting the three sides first is the trick. The two smallest are then l and w,
+# which gives both the slack (smallest face) and the shortest way around.
+
 paper = 0
 ribbon = 0
 

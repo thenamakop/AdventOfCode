@@ -1,3 +1,9 @@
+# Now the order of choices matters, so search game states. A priority queue keyed
+# on mana spent (Dijkstra) means the first win popped is the cheapest.
+# One loop iteration is my turn plus the boss turn, with effects ticking at the
+# start of each.
+# Part 2 takes 1 hp from me before each of my turns.
+
 import re
 from heapq import heappush, heappop
 

@@ -1,3 +1,8 @@
+# A 1000x1000 grid and a few hundred instructions is small enough to simply do
+# what each line says, cell by cell.
+# Both parts read the same instructions differently (on/off vs brightness), so
+# keep two grids and update them in one pass.
+
 import re
 
 with open("input.txt") as f:

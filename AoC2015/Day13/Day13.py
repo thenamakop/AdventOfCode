@@ -1,3 +1,8 @@
+# Seating is a ring, so rotations are the same arrangement. Pin one person and
+# permute the others.
+# Each pair of neighbours counts in both directions.
+# Part 2: add yourself. Missing pairs default to 0, so one dummy entry is enough.
+
 import re
 from itertools import permutations
 

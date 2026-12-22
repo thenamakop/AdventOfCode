@@ -1,3 +1,9 @@
+# Part 1: apply every rule at every place it matches, and let a set remove the
+# duplicates.
+# Part 2: building up from "e" branches far too much. Work backwards instead,
+# shrinking the molecule with reversed rules. If that gets stuck, shuffle the
+# rule order and try again. It is a heuristic, not a proof of the minimum.
+
 import random
 import re
 

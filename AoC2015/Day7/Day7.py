@@ -1,3 +1,9 @@
+# Each wire is defined once, in terms of other wires, so this is a dependency
+# tree. Ask for "a" and recurse down to the plain numbers.
+# Without a cache the same wires get recomputed an enormous number of times.
+# Signals are 16 bit, hence the & 0xFFFF after NOT and LSHIFT.
+# Part 2: feed the answer into b and solve again with a fresh cache.
+
 with open("input.txt") as f:
     lines = f.read().strip().splitlines()
 

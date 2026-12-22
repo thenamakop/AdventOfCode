@@ -1,3 +1,7 @@
+# "How many houses at least once" means counting distinct points, and a set does
+# that for free. Each arrow is a small (dx, dy) step.
+# Part 2 is the same walk with two walkers taking turns, so i % 2 picks who moves.
+
 with open("input.txt") as f:
     moves = f.read().strip()
 

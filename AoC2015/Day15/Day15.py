@@ -1,3 +1,7 @@
+# Exactly 100 teaspoons split between the ingredients is few enough to try every
+# split. For each, sum every property, clamp negatives to 0 and multiply.
+# Part 2 only adds a filter: calories must be exactly 500.
+
 import re
 from math import prod
 

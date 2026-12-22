@@ -1,3 +1,8 @@
+# Turn every rule into one yes/no check and count the strings that pass them all.
+# zip(s, s[1:]) walks neighbouring letters, s[2:] compares letters one apart.
+# For "a pair that appears twice", search only after the pair, so "aaa" can't
+# count the same letter twice.
+
 with open("input.txt") as f:
     words = f.read().split()
 

@@ -1,3 +1,8 @@
+# The input is one long string of brackets, so just walk it once and keep a
+# running floor number.
+# Part 2 wants the first time we drop below zero, so note the position the first
+# time it happens and never overwrite it.
+
 with open("input.txt") as f:
     steps = f.read().strip()
 

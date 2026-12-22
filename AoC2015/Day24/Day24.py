@@ -1,3 +1,8 @@
+# Every group must weigh total / groups. Try first groups from the smallest size
+# up, lowest product first, and take the first one whose leftovers can still be
+# split into equal groups. Nothing after it can be better.
+# Part 2 is the same with four groups.
+
 from itertools import combinations
 from math import prod
 

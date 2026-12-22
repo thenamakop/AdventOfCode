@@ -1,3 +1,7 @@
+# Shortest route visiting every place once is the travelling salesman problem.
+# There are only a handful of places, so try every ordering.
+# Store each distance in both directions. Part 2 is the max of the same totals.
+
 from itertools import permutations
 
 dist = {}

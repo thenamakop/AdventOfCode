@@ -1,3 +1,9 @@
+# The shop is tiny, so try every legal loadout: one weapon, maybe one armor, up
+# to two rings.
+# The fight has no randomness, so don't simulate it. Compare how many turns each
+# side needs to kill the other.
+# Part 1 is the cheapest win, part 2 the priciest loss.
+
 import re
 from itertools import combinations, product
 

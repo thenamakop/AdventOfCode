@@ -1,3 +1,7 @@
+# Every container is either used or not, and there are only about twenty, so try
+# all combinations and keep the ones adding to 150.
+# Part 2: among those, count the ones using the fewest containers.
+
 from itertools import combinations
 
 def fits(sizes, total):

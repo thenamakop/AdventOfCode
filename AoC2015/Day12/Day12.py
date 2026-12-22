@@ -1,3 +1,7 @@
+# Part 1 needs no JSON parsing at all: pull every number out with a regex.
+# Part 2 depends on structure (skip any object holding "red"), so now parse it
+# and recurse through lists and objects. Lists containing "red" still count.
+
 import json
 import re
 

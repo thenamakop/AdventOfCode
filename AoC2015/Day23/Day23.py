@@ -1,3 +1,8 @@
+# A tiny interpreter: keep an instruction pointer, do what each line says, and
+# stop when the pointer leaves the program.
+# Note that jio means "jump if one", not "jump if odd".
+# Part 2 only changes the starting value of a.
+
 def run(program, a=0):
     reg = {"a": a, "b": 0}
     i = 0

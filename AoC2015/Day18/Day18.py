@@ -1,3 +1,8 @@
+# Conway's Game of Life. Store only the lights that are on, in a set, and build
+# a whole new set each step so updates don't disturb each other.
+# Off-grid neighbours are never in the set, so edges need no special case.
+# Part 2: force the four corners back on at the start and after every step.
+
 def parse(text):
     rows = text.split()
     on = {(r, c) for r, row in enumerate(rows) for c, ch in enumerate(row) if ch == "#"}

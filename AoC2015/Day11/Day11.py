@@ -1,3 +1,8 @@
+# Treat the password as a number written in letters: add one, carrying past z.
+# Keep adding until the three rules all pass.
+# For the pairs, skip two characters after a match so pairs can't overlap.
+# Part 2 is just searching again from the part 1 password.
+
 with open("input.txt") as f:
     start = f.read().strip()
 

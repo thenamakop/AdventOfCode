@@ -1,3 +1,8 @@
+# "Say what you see" is just grouping equal neighbouring digits, which groupby
+# does: write the group's length, then the digit.
+# Apply it 40 times, then 10 more for part 2. The string grows quickly but stays
+# manageable.
+
 from itertools import groupby
 
 with open("input.txt") as f:

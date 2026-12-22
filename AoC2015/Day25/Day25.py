@@ -1,3 +1,8 @@
+# Two steps: turn (row, column) into the position in the diagonal order (that is
+# triangle numbers), then jump straight to that code.
+# Each code is the last one times a constant, mod a number, so three-argument pow
+# does millions of steps at once.
+
 import re
 
 def code(row, col):

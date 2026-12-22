@@ -1,3 +1,8 @@
+# No need to simulate the distance second by second: count the full fly+rest
+# cycles, then add whatever flying fits in the leftover time.
+# Part 2 scores every second, so ask for everyone's distance at each second and
+# give a point to whoever is ahead (ties all score).
+
 import re
 
 def parse(text):
