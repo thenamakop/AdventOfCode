@@ -1,0 +1,43 @@
+def turn(letters, right):
+    cut = -right % len(letters)
+    return letters[cut:] + letters[:cut]
+
+def scramble(word, lines):
+    s = list(word)
+    for line in lines:
+        w = line.split()
+        if w[0] == "swap":
+            if w[1] == "position":
+                x, y = int(w[2]), int(w[5])
+            else:
+                x, y = s.index(w[2]), s.index(w[5])
+            s[x], s[y] = s[y], s[x]
+        elif w[0] == "reverse":
+            x, y = int(w[2]), int(w[4])
+            s[x:y + 1] = s[x:y + 1][::-1]
+        elif w[0] == "move":
+            s.insert(int(w[5]), s.pop(int(w[2])))
+        elif w[1] == "based":
+            i = s.index(w[6])
+            s = turn(s, 1 + i + (i >= 4))
+        else:
+            n = int(w[2])
+            s = turn(s, n if w[1] == "right" else -n)
+    return "".join(s)
+
+example = [
+    "swap position 4 with position 0",
+    "swap letter d with letter b",
+    "reverse positions 0 through 4",
+    "rotate left 1 step",
+    "move position 1 to position 4",
+    "move position 3 to position 0",
+    "rotate based on position of letter b",
+    "rotate based on position of letter d",
+]
+assert scramble("abcde", example) == "decab"
+
+with open("input.txt") as f:
+    lines = f.read().splitlines()
+
+print("Part 1:", scramble("abcdefgh", lines))
