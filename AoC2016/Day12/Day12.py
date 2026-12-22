@@ -27,3 +27,4 @@ with open("input.txt") as f:
     lines = f.read().splitlines()
 
 print("Part 1:", run(lines))
+print("Part 2:", run(lines, c=1))
