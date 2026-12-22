@@ -1,0 +1,29 @@
+def run(lines, c=0):
+    regs = {"a": 0, "b": 0, "c": c, "d": 0}
+    code = [line.split() for line in lines]
+
+    def value(x):
+        return regs[x] if x in regs else int(x)
+
+    i = 0
+    while i < len(code):
+        op, x, *y = code[i]
+        if op == "cpy":
+            regs[y[0]] = value(x)
+        elif op == "inc":
+            regs[x] += 1
+        elif op == "dec":
+            regs[x] -= 1
+        elif value(x):
+            i += int(y[0])
+            continue
+        i += 1
+    return regs["a"]
+
+example = ["cpy 41 a", "inc a", "inc a", "dec a", "jnz a 2", "dec a"]
+assert run(example) == 42
+
+with open("input.txt") as f:
+    lines = f.read().splitlines()
+
+print("Part 1:", run(lines))
