@@ -1,0 +1,30 @@
+from hashlib import md5
+
+DOORS = (("U", 0, -1), ("D", 0, 1), ("L", -1, 0), ("R", 1, 0))
+
+# every path that ends at the vault, shortest ones first
+def paths(code):
+    todo = [(0, 0, "")]
+    while todo:
+        nxt = []
+        for x, y, path in todo:
+            if (x, y) == (3, 3):
+                yield path
+                continue
+            locks = md5((code + path).encode()).hexdigest()
+            for (step, dx, dy), lock in zip(DOORS, locks):
+                if lock in "bcdef" and 0 <= x + dx <= 3 and 0 <= y + dy <= 3:
+                    nxt.append((x + dx, y + dy, path + step))
+        todo = nxt
+
+def shortest(code):
+    return next(paths(code))
+
+assert shortest("ihgpwlah") == "DDRRRD"
+assert shortest("kglvqrro") == "DDUDRLRRUDRD"
+assert shortest("ulqzkmiv") == "DRURDRUDDLLDLUURRDULRLDUUDDDRR"
+
+with open("input.txt") as f:
+    code = f.read().strip()
+
+print("Part 1:", shortest(code))
