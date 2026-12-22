@@ -12,14 +12,20 @@ def step(on, size):
                 nxt.add((r, c))
     return nxt
 
-def run(on, size, steps):
+def run(on, size, steps, stuck=False):
+    e = size - 1
+    corners = {(0, 0), (0, e), (e, 0), (e, e)} if stuck else set()
+    on = on | corners
     for _ in range(steps):
-        on = step(on, size)
+        on = step(on, size) | corners
     return len(on)
 
-assert run(*parse(".#.#.# ...##. #....# ..#... #.#..# ####.."), 4) == 4
+example = ".#.#.# ...##. #....# ..#... #.#..# ####.."
+assert run(*parse(example), 4) == 4
+assert run(*parse(example), 5, stuck=True) == 17
 
 with open("input.txt") as f:
     on, size = parse(f.read())
 
 print("Part 1:", run(on, size, 100))
+print("Part 2:", run(on, size, 100, stuck=True))
