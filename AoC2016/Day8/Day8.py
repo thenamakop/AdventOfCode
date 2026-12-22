@@ -24,3 +24,8 @@ with open("input.txt") as f:
     screen = run(f.read().splitlines())
 
 print("Part 1:", sum(row.count("#") for row in screen))
+
+# part 2: read the letters off the screen, each one is 5 wide
+print("Part 2:")
+for row in screen:
+    print(" ".join(row[x:x + 5] for x in range(0, 50, 5)).replace(".", " "))
