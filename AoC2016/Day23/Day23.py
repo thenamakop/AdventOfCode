@@ -1,3 +1,6 @@
+LOOP = "cpy b c,inc a,dec c,jnz c -2,dec d,jnz d -5"
+MULTIPLY = [line.split() for line in LOOP.split(",")]
+
 def run(lines, a=0):
     regs = {"a": a, "b": 0, "c": 0, "d": 0}
     code = [line.split() for line in lines]
@@ -7,6 +10,12 @@ def run(lines, a=0):
 
     i = 0
     while i < len(code):
+        # "a += b * d" written as two nested counting loops, far too slow for 12 eggs
+        if code[i:i + 6] == MULTIPLY:
+            regs["a"] += regs["b"] * regs["d"]
+            regs["c"] = regs["d"] = 0
+            i += 6
+            continue
         op, x, *y = code[i]
         if op == "cpy":
             if y[0] in regs:
@@ -38,3 +47,4 @@ with open("input.txt") as f:
     lines = f.read().splitlines()
 
 print("Part 1:", run(lines, a=7))
+print("Part 2:", run(lines, a=12))
