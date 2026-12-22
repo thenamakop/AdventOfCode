@@ -1,13 +1,15 @@
+from itertools import islice
+
 def is_open(x, y, fav):
     n = x * x + 3 * x + 2 * x * y + y + y * y + fav
     return bin(n).count("1") % 2 == 0
 
-def steps_to(goal, fav):
+# yields the new squares reached after 0 steps, 1 step, 2 steps...
+def rings(fav):
     seen = {(1, 1)}
     todo = [(1, 1)]
-    steps = 0
-    while goal not in seen:
-        steps += 1
+    while todo:
+        yield todo
         nxt = []
         for x, y in todo:
             for a, b in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
@@ -15,11 +17,20 @@ def steps_to(goal, fav):
                     seen.add((a, b))
                     nxt.append((a, b))
         todo = nxt
-    return steps
+
+def steps_to(goal, fav):
+    return next(steps for steps, ring in enumerate(rings(fav)) if goal in ring)
+
+def reachable(limit, fav):
+    return sum(map(len, islice(rings(fav), limit + 1)))
 
 assert steps_to((7, 4), 10) == 11
+assert reachable(0, 10) == 1
+# from 1,1 in the example only 0,1 and 1,2 are open
+assert reachable(1, 10) == 3
 
 with open("input.txt") as f:
     fav = int(f.read())
 
 print("Part 1:", steps_to((31, 39), fav))
+print("Part 2:", reachable(50, fav))
