@@ -13,6 +13,11 @@ def real(name, check):
 def total(rooms):
     return sum(sector for name, sector, check in rooms if real(name, check))
 
+def decrypt(name, sector):
+    return "".join(" " if c == "-" else chr((ord(c) - 97 + sector) % 26 + 97) for c in name)
+
+assert decrypt("qzmt-zixmtkozy-ivhz", 343) == "very encrypted name"
+
 example = ["aaaaa-bbb-z-y-x-123[abxyz]", "a-b-c-d-e-f-g-h-987[abcde]",
            "not-a-real-room-404[oarel]", "totally-real-room-200[decoy]"]
 assert total(map(parse, example)) == 1514
@@ -21,3 +26,7 @@ with open("input.txt") as f:
     rooms = [parse(line) for line in f.read().split()]
 
 print("Part 1:", total(rooms))
+
+for name, sector, check in rooms:
+    if real(name, check) and "northpole" in decrypt(name, sector):
+        print("Part 2:", sector)
