@@ -55,3 +55,5 @@ with open("input.txt") as f:
     pairs = parse(f.read().splitlines())
 
 print("Part 1:", fewest(pairs))
+# the elerium and dilithium pairs both sit on the first floor
+print("Part 2:", fewest(pairs + [(0, 0), (0, 0)]))
