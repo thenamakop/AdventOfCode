@@ -23,8 +23,10 @@ def best_qe(weights, groups):
                 return prod(c)
 
 assert best_qe([1, 2, 3, 4, 5, 7, 8, 9, 10, 11], 3) == 99
+assert best_qe([1, 2, 3, 4, 5, 7, 8, 9, 10, 11], 4) == 44
 
 with open("input.txt") as f:
     weights = [int(x) for x in f.read().split()]
 
 print("Part 1:", best_qe(weights, 3))
+print("Part 2:", best_qe(weights, 4))
