@@ -1,0 +1,29 @@
+import re
+from math import prod
+
+def parse(text):
+    return [list(map(int, re.findall(r"-?\d+", line))) for line in text.strip().splitlines()]
+
+def splits(n, total):
+    if n == 1:
+        yield (total,)
+        return
+    for i in range(total + 1):
+        for rest in splits(n - 1, total - i):
+            yield (i,) + rest
+
+def best(items):
+    top = 0
+    for amounts in splits(len(items), 100):
+        totals = [max(0, sum(a * p for a, p in zip(amounts, column))) for column in zip(*items)]
+        top = max(top, prod(totals[:4]))
+    return top
+
+example = """Butterscotch: capacity -1, durability -2, flavor 6, texture 3, calories 8
+Cinnamon: capacity 2, durability 3, flavor -2, texture -1, calories 3"""
+assert best(parse(example)) == 62842880
+
+with open("input.txt") as f:
+    items = parse(f.read())
+
+print("Part 1:", best(items))
