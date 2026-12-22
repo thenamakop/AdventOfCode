@@ -1,4 +1,5 @@
 from collections import defaultdict
+from math import prod
 
 def run(lines):
     chips = defaultdict(list)
@@ -37,3 +38,4 @@ with open("input.txt") as f:
     seen, chips = run(f.read().splitlines())
 
 print("Part 1:", seen[17, 61])
+print("Part 2:", prod(chips["output", i][0] for i in range(3)))
