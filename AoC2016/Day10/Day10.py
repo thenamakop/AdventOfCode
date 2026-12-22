@@ -1,0 +1,39 @@
+from collections import defaultdict
+
+def run(lines):
+    chips = defaultdict(list)
+    rules = {}
+    for line in lines:
+        w = line.split()
+        if w[0] == "value":
+            chips["bot", int(w[5])].append(int(w[1]))
+        else:
+            rules["bot", int(w[1])] = (w[5], int(w[6])), (w[10], int(w[11]))
+
+    seen = {}
+    ready = [bot for bot in rules if len(chips[bot]) == 2]
+    while ready:
+        bot = ready.pop()
+        low, high = sorted(chips[bot])
+        seen[low, high] = bot[1]
+        chips[bot] = []
+        for target, chip in zip(rules[bot], (low, high)):
+            chips[target].append(chip)
+            if target[0] == "bot" and len(chips[target]) == 2:
+                ready.append(target)
+    return seen, chips
+
+example = """value 5 goes to bot 2
+bot 2 gives low to bot 1 and high to bot 0
+value 3 goes to bot 1
+bot 1 gives low to output 1 and high to bot 0
+bot 0 gives low to output 2 and high to output 0
+value 2 goes to bot 2"""
+seen, chips = run(example.splitlines())
+assert seen[2, 5] == 2
+assert [chips["output", i] for i in range(3)] == [[5], [2], [3]]
+
+with open("input.txt") as f:
+    seen, chips = run(f.read().splitlines())
+
+print("Part 1:", seen[17, 61])
