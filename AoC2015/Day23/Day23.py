@@ -25,3 +25,4 @@ with open("input.txt") as f:
     program = f.read().splitlines()
 
 print("Part 1:", run(program)["b"])
+print("Part 2:", run(program, a=1)["b"])
