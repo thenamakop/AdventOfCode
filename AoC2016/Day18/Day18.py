@@ -15,3 +15,4 @@ with open("input.txt") as f:
     first = f.read().strip()
 
 print("Part 1:", safe(first, 40))
+print("Part 2:", safe(first, 400000))
