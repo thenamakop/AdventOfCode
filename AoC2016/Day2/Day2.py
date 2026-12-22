@@ -1,0 +1,23 @@
+moves = {"U": (-1, 0), "D": (1, 0), "L": (0, -1), "R": (0, 1)}
+
+def code(lines, pad):
+    keys = {(r, c): k for r, row in enumerate(pad) for c, k in enumerate(row) if k != " "}
+    r, c = next(pos for pos, k in keys.items() if k == "5")
+    out = ""
+    for line in lines:
+        for m in line:
+            dr, dc = moves[m]
+            if (r + dr, c + dc) in keys:
+                r, c = r + dr, c + dc
+        out += keys[r, c]
+    return out
+
+square = ["123", "456", "789"]
+
+example = ["ULL", "RRDDD", "LURDL", "UUUUD"]
+assert code(example, square) == "1985"
+
+with open("input.txt") as f:
+    lines = f.read().split()
+
+print("Part 1:", code(lines, square))
