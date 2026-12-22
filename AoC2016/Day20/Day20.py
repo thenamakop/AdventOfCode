@@ -9,9 +9,19 @@ def lowest(ranges):
         ip = max(ip, high + 1)
     return ip
 
-assert lowest(parse(["5-8", "0-2", "4-7"])) == 3
+def allowed(ranges, top=2**32 - 1):
+    ip = total = 0
+    for low, high in ranges:
+        total += max(0, low - ip)
+        ip = max(ip, high + 1)
+    return total + top + 1 - ip
+
+example = parse(["5-8", "0-2", "4-7"])
+assert lowest(example) == 3
+assert allowed(example, top=9) == 2
 
 with open("input.txt") as f:
     ranges = parse(f.read().split())
 
 print("Part 1:", lowest(ranges))
+print("Part 2:", allowed(ranges))
