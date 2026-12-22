@@ -20,11 +20,20 @@ def paths(code):
 def shortest(code):
     return next(paths(code))
 
+def longest(code):
+    for path in paths(code):
+        pass
+    return len(path)
+
 assert shortest("ihgpwlah") == "DDRRRD"
 assert shortest("kglvqrro") == "DDUDRLRRUDRD"
 assert shortest("ulqzkmiv") == "DRURDRUDDLLDLUURRDULRLDUUDDDRR"
+assert longest("ihgpwlah") == 370
+assert longest("kglvqrro") == 492
+assert longest("ulqzkmiv") == 830
 
 with open("input.txt") as f:
     code = f.read().strip()
 
 print("Part 1:", shortest(code))
+print("Part 2:", longest(code))
