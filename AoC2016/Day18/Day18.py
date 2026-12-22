@@ -1,0 +1,17 @@
+def rows(row, count):
+    for _ in range(count):
+        yield row
+        # all four trap rules come down to "left and right differ"
+        wide = "." + row + "."
+        row = "".join("^" if a != b else "." for a, b in zip(wide, wide[2:]))
+
+def safe(first, count):
+    return sum(row.count(".") for row in rows(first, count))
+
+assert list(rows("..^^.", 3)) == ["..^^.", ".^^^^", "^^..^"]
+assert safe(".^^.^.^^^^", 10) == 38
+
+with open("input.txt") as f:
+    first = f.read().strip()
+
+print("Part 1:", safe(first, 40))
