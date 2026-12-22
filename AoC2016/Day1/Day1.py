@@ -15,6 +15,14 @@ def away(text):
     x, y = list(walk(text))[-1]
     return abs(x) + abs(y)
 
+def twice(text):
+    seen = {(0, 0)}
+    for x, y in walk(text):
+        if (x, y) in seen:
+            return abs(x) + abs(y)
+        seen.add((x, y))
+
+assert twice("R8, R4, R4, R8") == 4
 assert away("R2, L3") == 5
 assert away("R2, R2, R2") == 2
 assert away("R5, L5, R5, R3") == 12
@@ -23,3 +31,4 @@ with open("input.txt") as f:
     moves = f.read().strip()
 
 print("Part 1:", away(moves))
+print("Part 2:", twice(moves))
