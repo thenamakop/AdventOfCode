@@ -17,3 +17,5 @@ with open("input.txt") as f:
     start = f.read().strip()
 
 print("Part 1:", checksum(fill(start, 272)))
+# the bigger disk takes a few seconds
+print("Part 2:", checksum(fill(start, 35651584)))
