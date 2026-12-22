@@ -24,3 +24,4 @@ with open("input.txt") as f:
     boss = tuple(map(int, re.findall(r"\d+", f.read())))
 
 print("Part 1:", min(c for c, d, a in loadouts() if wins((100, d, a), boss)))
+print("Part 2:", max(c for c, d, a in loadouts() if not wins((100, d, a), boss)))
