@@ -1,3 +1,4 @@
+import random
 import re
 
 def one_step(rules, mol):
@@ -11,8 +12,30 @@ example = [("H", "HO"), ("H", "OH"), ("O", "HH")]
 assert len(one_step(example, "HOH")) == 4
 assert len(one_step(example, "HOHOHO")) == 7
 
+# searching forwards blows up, so undo replacements and reshuffle when stuck
+def fewest(rules, mol):
+    rules = list(rules)
+    while True:
+        cur, steps = mol, 0
+        stuck = False
+        while cur != "e" and not stuck:
+            stuck = True
+            for a, b in rules:
+                if b in cur and (a != "e" or cur == b):
+                    cur = cur.replace(b, a, 1)
+                    steps += 1
+                    stuck = False
+                    break
+        if cur == "e":
+            return steps
+        random.shuffle(rules)
+
+assert fewest([("e", "H"), ("e", "O")] + example, "HOH") == 3
+assert fewest([("e", "H"), ("e", "O")] + example, "HOHOHO") == 6
+
 with open("input.txt") as f:
     top, mol = f.read().strip().split("\n\n")
 rules = [line.split(" => ") for line in top.splitlines()]
 
 print("Part 1:", len(one_step(rules, mol)))
+print("Part 2:", fewest(rules, mol))
