@@ -1,15 +1,19 @@
 with open("input.txt") as f:
     target = int(f.read())
 
-def presents(limit):
+def presents(limit, per=10, visits=None):
     houses = [0] * limit
     for elf in range(1, limit):
-        for h in range(elf, limit, elf):
-            houses[h] += elf * 10
+        stop = limit if visits is None else min(limit, elf * visits + 1)
+        for h in range(elf, stop, elf):
+            houses[h] += elf * per
     return houses
+
+def lowest(houses):
+    return next(h for h, n in enumerate(houses) if n >= target)
 
 assert presents(10)[1:] == [10, 30, 40, 70, 60, 120, 80, 150, 130]
 
 # house n always gets at least 10n from elf n, so this is far enough
-houses = presents(target // 10 + 1)
-print("Part 1:", next(h for h, n in enumerate(houses) if n >= target))
+print("Part 1:", lowest(presents(target // 10 + 1)))
+print("Part 2:", lowest(presents(target // 11 + 1, per=11, visits=50)))
