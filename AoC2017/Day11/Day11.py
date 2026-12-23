@@ -1,5 +1,6 @@
 # Put the hexes on cube coordinates (three axes that always sum to zero). Every
 # step changes two of them, and the distance home is the largest of the three.
+# Part 2 is the furthest that distance ever got, so keep it after every step.
 
 steps = {"n": (0, 1, -1), "s": (0, -1, 1), "ne": (1, 0, -1),
          "sw": (-1, 0, 1), "nw": (-1, 1, 0), "se": (1, -1, 0)}
@@ -22,3 +23,4 @@ with open("input.txt") as f:
     away = walk(f.read().strip())
 
 print("Part 1:", away[-1])
+print("Part 2:", max(away))
