@@ -1,3 +1,7 @@
+# First find the walking distance between every pair of numbered spots with a
+# breadth first search. Then there are few enough visiting orders to try them all.
+# Part 2 also adds the walk back to 0.
+
 from itertools import permutations
 
 # steps from one numbered spot to all the others

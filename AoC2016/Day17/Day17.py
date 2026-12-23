@@ -1,3 +1,7 @@
+# The open doors depend on the whole path taken, so every path is its own state.
+# Breadth first search hands out the winning paths shortest first: part 1 takes
+# the first one, part 2 runs them all and keeps the length of the last.
+
 from hashlib import md5
 
 DOORS = (("U", 0, -1), ("D", 0, 1), ("L", -1, 0), ("R", 1, 0))

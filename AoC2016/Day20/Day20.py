@@ -1,3 +1,6 @@
+# Sort the blocked ranges and sweep upwards, remembering the first address not
+# yet covered. The first gap is part 1; adding up every gap is part 2.
+
 def parse(lines):
     return sorted(tuple(map(int, line.split("-"))) for line in lines)
 

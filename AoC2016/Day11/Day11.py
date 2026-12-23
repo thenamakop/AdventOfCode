@@ -1,3 +1,9 @@
+# Breadth first search over (elevator floor, where everything is), so the first
+# time everything is on top is the fewest moves. Each element is a (chip floor,
+# generator floor) pair, and the pairs are interchangeable, so sorting them cuts
+# the search down enormously.
+# Part 2 is the same search with two more pairs on the first floor.
+
 import re
 from itertools import combinations
 

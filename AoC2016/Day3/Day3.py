@@ -1,3 +1,7 @@
+# Three sides make a triangle when the two shortest add up to more than the
+# longest, so sort first and do one comparison.
+# Part 2 reads the same numbers down the columns, in groups of three.
+
 def possible(sides):
     a, b, c = sorted(sides)
     return a + b > c

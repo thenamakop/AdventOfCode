@@ -1,3 +1,7 @@
+# Hash door id + 0, 1, 2... and keep the hashes that start with five zeros.
+# Part 1 takes the sixth character in the order found.
+# Part 2 treats the sixth as a position and the seventh as the letter.
+
 from hashlib import md5
 from itertools import count
 

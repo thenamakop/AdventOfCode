@@ -1,3 +1,7 @@
+# Splitting on brackets puts the outside parts at even positions and the bracket
+# parts at odd ones. TLS wants an ABBA outside and none inside.
+# SSL wants an ABA outside whose mirror BAB is inside some bracket.
+
 import re
 
 abba = re.compile(r"(.)(?!\1)(.)\2\1")

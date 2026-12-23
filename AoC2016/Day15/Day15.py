@@ -1,3 +1,7 @@
+# Disc number i is reached i seconds after the button press, so the capsule gets
+# through when (start + t + i) is a multiple of every disc size. Try t = 0, 1, 2...
+# Part 2 adds one disc to the list.
+
 import re
 from itertools import count
 

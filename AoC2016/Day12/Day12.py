@@ -1,3 +1,6 @@
+# A tiny interpreter for the four instructions: run until the pointer falls off
+# the end. Part 2 only changes the starting value of register c.
+
 def run(lines, c=0):
     regs = {"a": 0, "b": 0, "c": c, "d": 0}
     code = [line.split() for line in lines]

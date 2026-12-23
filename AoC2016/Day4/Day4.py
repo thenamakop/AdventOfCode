@@ -1,3 +1,7 @@
+# A room is real when its checksum matches the five most common letters, ties
+# going alphabetically. Sum the sector ids of the real ones.
+# Part 2 is a Caesar shift by the sector id; look for the north pole room.
+
 import re
 from collections import Counter
 

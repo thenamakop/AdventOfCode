@@ -1,3 +1,7 @@
+# Walk the moves one block at a time, holding a heading (dx, dy) that turns
+# with each R or L. Part 1 is the distance to the last block visited, part 2 to
+# the first block that shows up a second time.
+
 def walk(text):
     x = y = 0
     dx, dy = 0, 1

@@ -1,3 +1,7 @@
+# Part 1 just checks every pair of nodes.
+# Part 2 looks hard but only the single empty node can really move data, and the
+# huge nodes act as walls. So search over (empty node, goal data) positions.
+
 import re
 from itertools import permutations
 

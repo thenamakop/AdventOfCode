@@ -1,3 +1,7 @@
+# The day 12 machine plus tgl, which rewrites instructions while running.
+# For 12 eggs the nested add-by-one loop takes ages, so spot that loop and do the
+# multiplication in one go.
+
 LOOP = "cpy b c,inc a,dec c,jnz c -2,dec d,jnz d -5"
 MULTIPLY = [line.split() for line in LOOP.split(",")]
 

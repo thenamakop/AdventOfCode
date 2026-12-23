@@ -1,3 +1,7 @@
+# Apply each operation to a list of letters.
+# Part 2 wants the input that gives a certain output. There are only 40320
+# orderings of eight letters, so try them all rather than inverting each step.
+
 from itertools import permutations
 
 def turn(letters, right):

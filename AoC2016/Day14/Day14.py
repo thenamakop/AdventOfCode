@@ -1,3 +1,7 @@
+# Go through the indexes, and for each first triple look ahead 1000 hashes for
+# five of the same. The cache means every hash is only computed once even though
+# the look aheads overlap. Part 2 hashes each one 2016 more times.
+
 import re
 from functools import cache
 from hashlib import md5

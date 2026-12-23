@@ -1,3 +1,7 @@
+# Jump from marker to marker and only add up lengths, never build the text.
+# Part 2 also expands markers inside a repeated chunk, so measure the chunk by
+# calling the same function on it, then multiply.
+
 import re
 
 marker = re.compile(r"\((\d+)x(\d+)\)")

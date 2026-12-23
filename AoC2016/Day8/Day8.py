@@ -1,3 +1,7 @@
+# Just build the screen and apply each instruction; a rotate is slicing a row or
+# column and gluing the two pieces back the other way round.
+# Part 2 is letters drawn in pixels, so print them and read them.
+
 def run(lines, width=50, height=6):
     screen = [["."] * width for _ in range(height)]
     for line in lines:

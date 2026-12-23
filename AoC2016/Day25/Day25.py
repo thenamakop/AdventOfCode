@@ -1,3 +1,7 @@
+# The program prints the binary digits of a plus a fixed number, lowest first,
+# forever. No need to work that number out: try a = 1, 2, 3... and take the first
+# whose output keeps going 0, 1, 0, 1.
+
 from itertools import count, islice
 
 # same machine as days 12 and 23, but it hands out whatever "out" sends

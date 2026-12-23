@@ -1,3 +1,7 @@
+# Part 1 keeps the circle in a deque: pass over one elf, remove the next.
+# Part 2 removes the elf straight across, so hold the circle as two halves; the
+# victim is then always at the front of the second one.
+
 from collections import deque
 
 def next_one(elves):

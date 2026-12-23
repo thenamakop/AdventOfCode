@@ -1,3 +1,6 @@
+# Turn the rows into columns and count the letters in each one. The message is
+# the most common letter per column, part 2 the least common.
+
 from collections import Counter
 
 def decode(words, pick=0):

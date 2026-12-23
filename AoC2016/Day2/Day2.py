@@ -1,3 +1,7 @@
+# Each keypad is just a set of (row, col) spots that have a key. Move only if the
+# target spot exists, so the edges take care of themselves.
+# Part 2 is the same walk on the diamond shaped pad.
+
 moves = {"U": (-1, 0), "D": (1, 0), "L": (0, -1), "R": (0, 1)}
 
 def code(lines, pad):

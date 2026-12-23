@@ -1,3 +1,8 @@
+# Walls come from a formula, so the maze is worked out as we go. Breadth first
+# search grows one step at a time from 1,1.
+# Part 1 is the step where the goal shows up, part 2 counts every square reached
+# within 50 steps.
+
 from itertools import islice
 
 def is_open(x, y, fav):

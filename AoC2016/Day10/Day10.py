@@ -1,3 +1,7 @@
+# Keep a list of bots holding two chips and process them until none are left,
+# noting who compared which pair. A bot that receives its second chip joins the
+# list. Part 2 multiplies what ended up in outputs 0, 1 and 2.
+
 from collections import defaultdict
 from math import prod
 

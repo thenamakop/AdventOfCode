@@ -1,3 +1,7 @@
+# Grow the data with the flip and reverse rule until it fills the disk, cut it
+# to size, then halve it into a checksum until the length is odd.
+# Part 2 is a much longer disk, still quick enough to do directly.
+
 def fill(data, size):
     flip = str.maketrans("01", "10")
     while len(data) < size:

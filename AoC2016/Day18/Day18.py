@@ -1,3 +1,7 @@
+# Each row depends only on the one above, and the four trap rules boil down to
+# "the tiles left and right are different". Count safe tiles row by row.
+# Part 2 is just many more rows.
+
 def rows(row, count):
     for _ in range(count):
         yield row
