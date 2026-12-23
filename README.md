@@ -1,7 +1,7 @@
 # Advent of Code
 
 ![Python](https://img.shields.io/badge/python-3-3776AB?logo=python&logoColor=white)
-![Stars](https://img.shields.io/badge/stars-108-ffcc00)
+![Stars](https://img.shields.io/badge/stars-110-ffcc00)
 ![Year](https://img.shields.io/badge/currently-2017-0f0f23)
 
 My solutions to [Advent of Code](https://adventofcode.com), written in plain Python. I'm starting from 2015 and working forward, one puzzle at a time.
@@ -14,7 +14,7 @@ No libraries, no framework. Each solution is a short script that reads its puzzl
 | ---- | ----- | --------- |
 | 2015 | 50 / 50 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25 |
 | 2016 | 50 / 50 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25 |
-| 2017 | 8 / 50 | 1, 2, 3, 4 |
+| 2017 | 10 / 50 | 1, 2, 3, 4, 5 |
 | 2018 to 2026 | 0 | not started |
 
 ## Layout
@@ -79,6 +79,7 @@ AoC2017/
   Day2/
   Day3/
   Day4/
+  Day5/
 ```
 
 One folder per day, with the script and my own puzzle input side by side.
