@@ -1,7 +1,9 @@
 # A tiny interpreter: registers in a dict, one branch per instruction. Part 1
 # remembers the last sound and stops at the first rcv that actually fires.
+# For part 2, run each program until it blocks on an empty queue, take turns, and
+# stop once a whole round passes with neither one able to move.
 
-from collections import defaultdict
+from collections import defaultdict, deque
 
 def recovered(code):
     reg = defaultdict(int)
@@ -38,7 +40,48 @@ set a 1
 jgz a -2"""
 assert recovered(example.split("\n")) == 4
 
+def times_sent(code):
+    regs = [defaultdict(int, p=0), defaultdict(int, p=1)]
+    queues = [deque(), deque()]
+    at = [0, 0]
+    sent = [0, 0]
+
+    def run(me):
+        reg = regs[me]
+        value = lambda x: reg[x] if x.isalpha() else int(x)
+        moved = False
+        while 0 <= at[me] < len(code):
+            op, x, *y = code[at[me]].split()
+            jump = 1
+            if op == "snd":
+                queues[1 - me].append(value(x))
+                sent[me] += 1
+            elif op == "set":
+                reg[x] = value(y[0])
+            elif op == "add":
+                reg[x] += value(y[0])
+            elif op == "mul":
+                reg[x] *= value(y[0])
+            elif op == "mod":
+                reg[x] %= value(y[0])
+            elif op == "rcv":
+                if not queues[me]:
+                    break
+                reg[x] = queues[me].popleft()
+            elif op == "jgz" and value(x) > 0:
+                jump = value(y[0])
+            at[me] += jump
+            moved = True
+        return moved
+
+    while run(0) | run(1):
+        pass
+    return sent[1]
+
+assert times_sent("snd 1\nsnd 2\nsnd p\nrcv a\nrcv b\nrcv c\nrcv d".split("\n")) == 3
+
 with open("input.txt") as f:
     code = f.read().strip().split("\n")
 
 print("Part 1:", recovered(code))
+print("Part 2:", times_sent(code))
