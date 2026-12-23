@@ -1,6 +1,9 @@
 # The bottom program is the only one nobody else is holding.
+# Part 2: add up the towers from the top down to the bottom. The first disc found
+# with uneven children is the highest one, so its odd child has the bad weight.
 
 import re
+from collections import Counter
 
 def parse(lines):
     weights, above = {}, {}
@@ -13,6 +16,21 @@ def parse(lines):
 def bottom(above):
     held = {name for names in above.values() for name in names}
     return next(name for name in above if name not in held)
+
+def fixed_weight(weights, above):
+    fix = None
+
+    def total(name):
+        nonlocal fix
+        below = [total(child) for child in above[name]]
+        if fix is None and len(set(below)) > 1:
+            (usual, _), (odd, _) = Counter(below).most_common()
+            child = above[name][below.index(odd)]
+            fix = weights[child] + usual - odd
+        return weights[name] + sum(below)
+
+    total(bottom(above))
+    return fix
 
 example = """pbga (66)
 xhth (57)
@@ -29,8 +47,10 @@ gyxo (61)
 cntj (57)"""
 weights, above = parse(example.splitlines())
 assert bottom(above) == "tknk"
+assert fixed_weight(weights, above) == 60
 
 with open("input.txt") as f:
     weights, above = parse(f.read().splitlines())
 
 print("Part 1:", bottom(above))
+print("Part 2:", fixed_weight(weights, above))
