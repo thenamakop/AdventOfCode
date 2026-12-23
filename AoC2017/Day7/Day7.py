@@ -1,6 +1,6 @@
 # The bottom program is the only one nobody else is holding.
-# Part 2: add up the towers from the top down to the bottom. The first disc found
-# with uneven children is the highest one, so its odd child has the bad weight.
+# Part 2: total each tower, children before parents. The first uneven disc met that
+# way only has balanced towers on it, so its odd child has the bad weight.
 
 import re
 from collections import Counter
