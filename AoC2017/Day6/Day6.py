@@ -13,7 +13,6 @@ def reallocate(banks):
             banks[(i + k) % len(banks)] += 1
     return len(seen), seen[tuple(banks)]
 
-assert reallocate([0, 2, 7, 0])[0] == 5
 assert reallocate([0, 2, 7, 0]) == (5, 1)
 
 with open("input.txt") as f:
