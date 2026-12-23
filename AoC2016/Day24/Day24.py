@@ -19,14 +19,14 @@ def distances(grid, start):
         steps += 1
     return found
 
-def shortest(grid):
+def shortest(grid, home=False):
     gaps = {ch: distances(grid, (r, c))
             for r, row in enumerate(grid)
             for c, ch in enumerate(row) if ch.isdigit()}
     others = [ch for ch in gaps if ch != "0"]
     best = []
     for order in permutations(others):
-        route = ("0", *order)
+        route = ("0", *order, "0") if home else ("0", *order)
         best.append(sum(gaps[a][b] for a, b in zip(route, route[1:])))
     return min(best)
 
@@ -36,8 +36,11 @@ example = """###########
 #4.......3#
 ###########"""
 assert shortest(example.splitlines()) == 14
+# going home in the example is one lap of the corridor
+assert shortest(example.splitlines(), home=True) == 20
 
 with open("input.txt") as f:
     grid = f.read().splitlines()
 
 print("Part 1:", shortest(grid))
+print("Part 2:", shortest(grid, home=True))
