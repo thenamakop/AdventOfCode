@@ -1,0 +1,27 @@
+# Run the instructions in order, keeping registers in a defaultdict so they all
+# start at 0. The comparisons come straight from the operator module.
+
+import operator
+from collections import defaultdict
+
+tests = {">": operator.gt, "<": operator.lt, ">=": operator.ge,
+         "<=": operator.le, "==": operator.eq, "!=": operator.ne}
+
+def run(lines):
+    regs = defaultdict(int)
+    peak = 0
+    for line in lines:
+        name, way, amount, _, other, test, limit = line.split()
+        if tests[test](regs[other], int(limit)):
+            regs[name] += int(amount) if way == "inc" else -int(amount)
+            peak = max(peak, regs[name])
+    return max(regs.values()), peak
+
+example = ["b inc 5 if a > 1", "a inc 1 if b < 5",
+           "c dec -10 if a >= 1", "c inc -20 if c == 10"]
+assert run(example)[0] == 1
+
+with open("input.txt") as f:
+    final, peak = run(f.read().splitlines())
+
+print("Part 1:", final)
