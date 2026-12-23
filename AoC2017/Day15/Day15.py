@@ -1,5 +1,7 @@
 # Nothing clever here, just run both generators and compare the low 16 bits of
 # each pair. The loop is kept flat because it runs 40 million times.
+# In part 2 each generator is its own stream of only the multiples it likes, and
+# zip pairs them up in the order they arrive.
 
 def judge(a, b, pairs):
     count = 0
@@ -13,7 +15,20 @@ def judge(a, b, pairs):
 assert judge(65, 8921, 5) == 1
 assert judge(65, 8921, 40_000_000) == 588
 
+def picky(value, factor, multiple):
+    while True:
+        value = value * factor % 2147483647
+        if value % multiple == 0:
+            yield value
+
+def judge_picky(a, b, pairs):
+    both = zip(range(pairs), picky(a, 16807, 4), picky(b, 48271, 8))
+    return sum(x & 0xffff == y & 0xffff for _, x, y in both)
+
+assert judge_picky(65, 8921, 5_000_000) == 309
+
 with open("input.txt") as f:
     a, b = [int(line.split()[-1]) for line in f]
 
 print("Part 1:", judge(a, b, 40_000_000))
+print("Part 2:", judge_picky(a, b, 5_000_000))
