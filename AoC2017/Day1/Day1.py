@@ -1,0 +1,16 @@
+# Line the digits up against a copy of themselves shifted by one, wrapping round,
+# and add up the ones that match.
+
+def captcha(digits, ahead=1):
+    shifted = digits[ahead:] + digits[:ahead]
+    return sum(int(a) for a, b in zip(digits, shifted) if a == b)
+
+assert captcha("1122") == 3
+assert captcha("1111") == 4
+assert captcha("1234") == 0
+assert captcha("91212129") == 9
+
+with open("input.txt") as f:
+    digits = f.read().strip()
+
+print("Part 1:", captcha(digits))
