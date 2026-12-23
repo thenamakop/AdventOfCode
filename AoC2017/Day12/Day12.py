@@ -28,7 +28,18 @@ example = parse("""0 <-> 2
 6 <-> 4, 5""")
 assert len(group(example, 0)) == 6
 
+def count(pipes):
+    left = set(pipes)
+    groups = 0
+    while left:
+        left -= group(pipes, left.pop())
+        groups += 1
+    return groups
+
+assert count(example) == 2
+
 with open("input.txt") as f:
     pipes = parse(f.read())
 
 print("Part 1:", len(group(pipes, 0)))
+print("Part 2:", count(pipes))
