@@ -1,5 +1,6 @@
 # Run the instructions in order, keeping registers in a defaultdict so they all
 # start at 0. The comparisons come straight from the operator module.
+# Part 2 wants the highest value seen along the way, not only at the end.
 
 import operator
 from collections import defaultdict
@@ -19,9 +20,10 @@ def run(lines):
 
 example = ["b inc 5 if a > 1", "a inc 1 if b < 5",
            "c dec -10 if a >= 1", "c inc -20 if c == 10"]
-assert run(example)[0] == 1
+assert run(example) == (1, 10)
 
 with open("input.txt") as f:
     final, peak = run(f.read().splitlines())
 
 print("Part 1:", final)
+print("Part 2:", peak)
