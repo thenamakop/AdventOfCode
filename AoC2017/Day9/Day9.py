@@ -1,10 +1,14 @@
 # Strip the cancelled characters first, then the garbage. What's left is only
 # braces and commas, so keep a depth counter and add it at every open brace.
+# Part 2 counts what was inside the garbage once the brackets are taken off.
 
 import re
 
 def clean(stream):
     return re.sub(r"<[^>]*>", "", re.sub(r"!.", "", stream))
+
+def trash(stream):
+    return sum(map(len, re.findall(r"<([^>]*)>", re.sub(r"!.", "", stream))))
 
 def score(stream):
     depth = total = 0
@@ -25,7 +29,12 @@ assert score("{{<ab>},{<ab>},{<ab>},{<ab>}}") == 9
 assert score("{{<!!>},{<!!>},{<!!>},{<!!>}}") == 9
 assert score("{{<a!>},{<a!>},{<a!>},{<ab>}}") == 3
 
+for garbage, size in [("<>", 0), ("<random characters>", 17), ("<<<<>", 3), ("<{!>}>", 2),
+                      ("<!!>", 0), ("<!!!>>", 0), ('<{o"i!a,<{i<a>', 10)]:
+    assert trash(garbage) == size
+
 with open("input.txt") as f:
     stream = f.read().strip()
 
 print("Part 1:", score(stream))
+print("Part 2:", trash(stream))
