@@ -1,7 +1,8 @@
 # A scrambled logbook of when each night guard dozed off and woke up. Sorting the
 # lines puts them in time order, then for every guard count how often they were
 # asleep on each minute of the midnight hour.
-# Part 1 picks the guard who slept most and their sleepiest minute.
+# Part 1 picks the guard who slept most and their sleepiest minute, part 2 the
+# guard and minute pair with the single highest count.
 
 import re
 from collections import Counter, defaultdict
@@ -24,6 +25,10 @@ def answer(asleep, guard):
 def sleepiest(asleep):
     return answer(asleep, max(asleep, key=lambda g: sum(asleep[g].values())))
 
+def most_regular(asleep):
+    dozers = [g for g in asleep if asleep[g]]
+    return answer(asleep, max(dozers, key=lambda g: max(asleep[g].values())))
+
 example = """[1518-11-01 00:00] Guard #10 begins shift
 [1518-11-01 00:05] falls asleep
 [1518-11-01 00:25] wakes up
@@ -43,8 +48,10 @@ example = """[1518-11-01 00:00] Guard #10 begins shift
 [1518-11-05 00:55] wakes up"""
 example = sleep_log(example.split("\n")[::-1])
 assert sleepiest(example) == 240
+assert most_regular(example) == 4455
 
 with open("input.txt") as f:
     asleep = sleep_log(f.read().splitlines())
 
 print("Part 1:", sleepiest(asleep))
+print("Part 2:", most_regular(asleep))
