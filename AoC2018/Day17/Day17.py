@@ -2,6 +2,7 @@
 # every tile the water reaches. Keep a stack of places water is falling from:
 # drop until it lands, then spread sideways. A row closed in by clay at both
 # ends settles and the row above gets another go; an open end falls again.
+# Part 2 only counts the settled water, what stays once the spring runs dry.
 
 import re
 
@@ -47,7 +48,7 @@ def pour(clay):
             stack.append((x, y - 1))
 
     reached = sum(top <= y <= bottom for _, y in wet)
-    return reached
+    return reached, len(solid - clay)
 
 example = parse("""x=495, y=2..7
 y=7, x=495..501
@@ -57,9 +58,11 @@ x=506, y=1..2
 x=498, y=10..13
 x=504, y=10..13
 y=13, x=498..504""")
-assert pour(example) == 57
+assert pour(example) == (57, 29)
 
 with open("input.txt") as f:
     clay = parse(f.read())
 
-print("Part 1:", pour(clay))
+reached, kept = pour(clay)
+print("Part 1:", reached)
+print("Part 2:", kept)
