@@ -1,5 +1,7 @@
 # Part 1 just runs the code and counts the muls. The loops try every d and e
 # from 2 up to b - 1, so the count should come out as (b - 2) squared.
+# For part 2, reading the code shows h counts the composite numbers from b to c
+# in steps of 17, so count those directly instead.
 
 def run(code):
     reg = dict.fromkeys("abcdefgh", 0)
@@ -18,13 +20,26 @@ def run(code):
             at += value(y)
             continue
         at += 1
-    return muls
+    return muls, reg["h"]
 
 with open("input.txt") as f:
     code = f.read().strip().split("\n")
 
 first_b = int(code[0].split()[2])
-muls = run(code)
+muls, _ = run(code)
 assert muls == (first_b - 2) ** 2
 
+# the inner loops really are a "is b composite" test
+assert run(["set b 9"] + code[1:])[1] == 1
+assert run(["set b 7"] + code[1:])[1] == 0
+
+def composites(low, high, step):
+    return sum(any(n % d == 0 for d in range(2, int(n ** 0.5) + 1))
+               for n in range(low, high + 1, step))
+
+number = lambda line: int(code[line].split()[2])
+low = first_b * number(4) - number(5)
+high = low - number(7)
+
 print("Part 1:", muls)
+print("Part 2:", composites(low, high, -number(30)))
