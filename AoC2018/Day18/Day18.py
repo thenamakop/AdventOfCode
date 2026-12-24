@@ -2,6 +2,8 @@
 # minute depending on its eight neighbours, like a game of life. Build the next
 # grid from the old one, and after ten minutes multiply the number of wooded
 # acres by the number of lumberyards.
+# Part 2 asks for a billion minutes. The area ends up going round in a loop, so
+# remember every grid seen and skip the whole laps once one comes back.
 
 def step(grid):
     after = []
@@ -25,7 +27,15 @@ def value(grid):
     return whole.count("|") * whole.count("#")
 
 def after_minutes(grid, minutes):
-    for _ in range(minutes):
+    seen = {}
+    history = []
+    for minute in range(minutes):
+        key = "".join(grid)
+        if key in seen:
+            start = seen[key]
+            return value(history[start + (minutes - start) % (minute - start)])
+        seen[key] = minute
+        history.append(grid)
         grid = step(grid)
     return value(grid)
 
@@ -45,3 +55,4 @@ with open("input.txt") as f:
     grid = f.read().split()
 
 print("Part 1:", after_minutes(grid, 10))
+print("Part 2:", after_minutes(grid, 1_000_000_000))
