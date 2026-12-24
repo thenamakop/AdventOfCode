@@ -113,7 +113,6 @@ AoC2018/
   Day9/
   Day10/
   Day11/
-  Day11/
 ```
 
 One folder per day, with the script and my own puzzle input side by side.
