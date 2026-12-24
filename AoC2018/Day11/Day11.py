@@ -2,6 +2,7 @@
 # position, and we want the square with the most total power. A summed-area
 # table (the total of everything above and left of each cell) gives the sum of
 # any square from just its four corners. Part 1 only looks at 3x3 squares.
+# Part 2 allows any size, so try all 300 and keep the best one.
 
 def power(x, y, serial):
     rack = x + 10
@@ -26,15 +27,22 @@ def best(sums, size):
                 found = total, x - size + 1, y - size + 1
     return found
 
+def best_any(sums):
+    return max(best(sums, size) + (size,) for size in range(1, 301))
+
 assert power(3, 5, 8) == 4
 assert power(122, 79, 57) == -5
 assert power(217, 196, 39) == 0
 assert power(101, 153, 71) == 4
 assert best(table(18), 3) == (29, 33, 45)
 assert best(table(42), 3) == (30, 21, 61)
+assert best_any(table(18)) == (113, 90, 269, 16)
+assert best_any(table(42)) == (119, 232, 251, 12)
 
 with open("input.txt") as f:
     sums = table(int(f.read()))
 
 _, x, y = best(sums, 3)
 print(f"Part 1: {x},{y}")
+_, x, y, size = best_any(sums)
+print(f"Part 2: {x},{y},{size}")
