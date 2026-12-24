@@ -1,0 +1,43 @@
+# A tiny computer with 16 operations, but we don't know which number means
+# which. Each sample shows the registers before and after one instruction, so
+# try every operation on it and count the ones that give the same result. Part 1
+# wants the number of samples that fit three or more.
+
+import re
+from operator import add, mul, and_, or_, gt, eq
+
+def operations():
+    ops = {}
+    for name, f in [("add", add), ("mul", mul), ("ban", and_), ("bor", or_)]:
+        ops[name + "r"] = lambda r, a, b, f=f: f(r[a], r[b])
+        ops[name + "i"] = lambda r, a, b, f=f: f(r[a], b)
+    ops["setr"] = lambda r, a, b: r[a]
+    ops["seti"] = lambda r, a, b: a
+    for name, f in [("gt", gt), ("eq", eq)]:
+        ops[name + "ir"] = lambda r, a, b, f=f: int(f(a, r[b]))
+        ops[name + "ri"] = lambda r, a, b, f=f: int(f(r[a], b))
+        ops[name + "rr"] = lambda r, a, b, f=f: int(f(r[a], r[b]))
+    return ops
+
+OPS = operations()
+
+def run(name, registers, a, b, c):
+    result = list(registers)
+    result[c] = OPS[name](registers, a, b)
+    return result
+
+def matching(before, instruction, after):
+    return {name for name in OPS if run(name, before, *instruction[1:]) == after}
+
+def numbers(line):
+    return [int(n) for n in re.findall(r"\d+", line)]
+
+assert len(OPS) == 16
+assert matching([3, 2, 1, 1], [9, 2, 1, 2], [3, 2, 2, 1]) == {"mulr", "addi", "seti"}
+
+with open("input.txt") as f:
+    first, second = f.read().split("\n\n\n\n")
+
+samples = [[numbers(line) for line in block.split("\n")] for block in first.split("\n\n")]
+
+print("Part 1:", sum(len(matching(*sample)) >= 3 for sample in samples))
