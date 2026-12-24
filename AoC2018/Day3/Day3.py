@@ -1,6 +1,8 @@
 # Elves claim rectangles on one big sheet of fabric and we want the number of
 # square inches claimed more than once. The sheet is small enough to just count
 # every square of every claim.
+# Part 2 wants the one claim nobody else touches: the same counts again, looking
+# for the claim whose squares were all counted once.
 
 import re
 from collections import Counter
@@ -18,10 +20,16 @@ def fabric(claims):
 def shared(claims):
     return sum(n > 1 for n in fabric(claims).values())
 
+def untouched(claims):
+    counts = fabric(claims)
+    return next(c[0] for c in claims if all(counts[s] == 1 for s in squares(c)))
+
 example = parse("#1 @ 1,3: 4x4\n#2 @ 3,1: 4x4\n#3 @ 5,5: 2x2")
 assert shared(example) == 4
+assert untouched(example) == 3
 
 with open("input.txt") as f:
     claims = parse(f.read())
 
 print("Part 1:", shared(claims))
+print("Part 2:", untouched(claims))
