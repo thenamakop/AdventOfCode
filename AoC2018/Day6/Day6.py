@@ -1,6 +1,9 @@
 # Each point owns the grid squares closer to it (walking distance) than to any
 # other. Only the box around the points needs checking: whoever owns a square on
 # its edge keeps owning outwards forever, so those areas are infinite.
+# Part 2 counts the squares whose total distance to every point is under a limit.
+# A square d steps outside the box totals at least d per point, so padding the
+# box by limit / number of points can't miss any.
 
 from collections import Counter
 
@@ -30,10 +33,19 @@ def largest_area(points):
                 infinite.add(owner)
     return max(size for owner, size in areas.items() if owner not in infinite)
 
+def safe_region(points, limit):
+    xs, ys = box(points)
+    pad = limit // len(points)
+    return sum(sum(distances(points, x, y)) < limit
+               for x in range(xs[0] - pad, xs[-1] + pad + 1)
+               for y in range(ys[0] - pad, ys[-1] + pad + 1))
+
 example = parse("1, 1\n1, 6\n8, 3\n3, 4\n5, 5\n8, 9")
 assert largest_area(example) == 17
+assert safe_region(example, 32) == 16
 
 with open("input.txt") as f:
     points = parse(f.read())
 
 print("Part 1:", largest_area(points))
+print("Part 2:", safe_region(points, 10000))
