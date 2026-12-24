@@ -3,6 +3,7 @@
 # regex with a stack, going back to where a group started at each | or ), and
 # note every door. Then a breadth first search gives the distance to each room.
 # This leans on the groups in the input being detours that lead back.
+# Part 2 counts the rooms at least 1000 doors away, from the same distances.
 
 MOVES = {"N": (0, -1), "S": (0, 1), "E": (1, 0), "W": (-1, 0)}
 
@@ -47,4 +48,6 @@ assert furthest("^WSSEESWWWNW(S|NENNEEEENN(ESSSSW(NWSW|SSEN)|WSWWN(E|WWS(E|SS)))
 with open("input.txt") as f:
     regex = f.read()
 
-print("Part 1:", furthest(regex))
+dist = distances(doors(regex))
+print("Part 1:", max(dist.values()))
+print("Part 2:", sum(d >= 1000 for d in dist.values()))
