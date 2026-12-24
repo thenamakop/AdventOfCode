@@ -3,6 +3,8 @@
 # where all the care goes into ties: they are always broken in reading order,
 # which sorting (row, column) pairs gives for free. The answer is the number of
 # full rounds times the hit points left.
+# Part 2 wants the weakest elf attack that wins without losing a single elf, so
+# count upward from 4 and drop each fight as soon as an elf dies.
 
 def around(spot):
     y, x = spot
@@ -27,7 +29,7 @@ def next_step(start, goals, open_squares):
         frontier = reached
     return None
 
-def fight(text):
+def fight(text, elf_power=3, no_losses=False):
     floor, units = set(), {}
     for y, line in enumerate(text.split()):
         for x, c in enumerate(line):
@@ -56,10 +58,29 @@ def fight(text):
             targets = [p for p in around(spot) if p in units and units[p]["kind"] != unit["kind"]]
             if targets:
                 target = min(targets, key=lambda p: (units[p]["hp"], p))
-                units[target]["hp"] -= 3
+                units[target]["hp"] -= elf_power if unit["kind"] == "E" else 3
                 if units[target]["hp"] <= 0:
+                    if no_losses and units[target]["kind"] == "E":
+                        return None
                     del units[target]
         rounds += 1
+
+def rescue(text):
+    power = 4
+    while (outcome := fight(text, power, True)) is None:
+        power += 1
+    return outcome
+
+assert rescue("""
+####### #.G...# #...EG# #.#.#G# #..G#E# #.....# #######""") == 4988
+assert rescue("""
+####### #E..EG# #.#G.E# #E.##E# #G..#.# #..E#.# #######""") == 31284
+assert rescue("""
+####### #E.G#.# #.#G..# #G.#.G# #G..#.# #...E.# #######""") == 3478
+assert rescue("""
+####### #.E...# #.#..G# #.###.# #E#G#G# #...#G# #######""") == 6474
+assert rescue("""
+######### #G......# #.E.#...# #..##..G# #...##..# #...#...# #.G...G.# #.....G.# #########""") == 1140
 
 assert fight("""
 ####### #.G...# #...EG# #.#.#G# #..G#E# #.....# #######""") == 27730
@@ -78,3 +99,4 @@ with open("input.txt") as f:
     cave = f.read()
 
 print("Part 1:", fight(cave))
+print("Part 2:", rescue(cave))
