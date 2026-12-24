@@ -1,6 +1,7 @@
 # Store every rotation and flip of each rule's pattern up front, so growing the
 # picture is just cutting it into blocks, looking each one up and gluing the
 # results back together row by row.
+# Part 2 is the same thing for 18 rounds, which is still quick enough.
 
 def parse(text):
     rules = {}
@@ -31,3 +32,4 @@ with open("input.txt") as f:
     rules = parse(f.read())
 
 print("Part 1:", pixels_on(rules, 5))
+print("Part 2:", pixels_on(rules, 18))
