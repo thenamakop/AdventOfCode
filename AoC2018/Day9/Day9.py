@@ -1,6 +1,8 @@
 # A marble game played in a circle, and we want the winning score. A deque works
 # as the circle: rotate it so the current marble is always at the right end, and
 # every move is then just a rotate plus an append or pop.
+# Part 2 is the same game with a hundred times more marbles, which is why the
+# moves need to be that cheap.
 
 from collections import deque
 
@@ -29,3 +31,4 @@ with open("input.txt") as f:
 players, last = int(words[0]), int(words[6])
 
 print("Part 1:", high_score(players, last))
+print("Part 2:", high_score(players, last * 100))
