@@ -3,6 +3,8 @@
 # bytes of a number into another one, then compare that with register 0. So the
 # quickest halt is the first number it ever compares, worked out here directly.
 # The page has no example, so the real program is run as a check.
+# Part 2 wants the halt that takes longest. The numbers start repeating in the
+# end, so it is the last new one before the first repeat.
 
 def values(program):
     seed = program[7][1]
@@ -16,8 +18,16 @@ def values(program):
             rest //= 256
         yield last
 
-# the real thing, only as far as the first compare against register 0
-def first_compare(bound, program):
+def last_new(numbers):
+    seen = set()
+    for n in numbers:
+        if n in seen:
+            return last
+        seen.add(n)
+        last = n
+
+# the real thing, giving each number it compares against register 0
+def compares(bound, program):
     ops = {
         "addr": lambda r, a, b: r[a] + r[b],
         "addi": lambda r, a, b: r[a] + b,
@@ -36,7 +46,7 @@ def first_compare(bound, program):
     while True:
         name, a, b, c = program[ip]
         if name == "eqrr" and b == 0:
-            return r[a]
+            yield r[a]
         r[bound] = ip
         r[c] = ops[name](r, a, b)
         ip = r[bound] + 1
@@ -51,5 +61,9 @@ for line in lines:
     program.append((name, *map(int, args)))
 
 part1 = next(values(program))
-assert part1 == first_compare(bound, program)
+for mine, real, _ in zip(values(program), compares(bound, program), range(3)):
+    assert mine == real
 print("Part 1:", part1)
+
+assert last_new([5, 7, 9, 7]) == 9
+print("Part 2:", last_new(values(program)))
