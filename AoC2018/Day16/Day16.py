@@ -2,6 +2,9 @@
 # which. Each sample shows the registers before and after one instruction, so
 # try every operation on it and count the ones that give the same result. Part 1
 # wants the number of samples that fit three or more.
+# For part 2 each sample narrows down what its number can mean. Whenever a
+# number has one option left, cross that name off the others, then run the
+# test program.
 
 import re
 from operator import add, mul, and_, or_, gt, eq
@@ -41,3 +44,20 @@ with open("input.txt") as f:
 samples = [[numbers(line) for line in block.split("\n")] for block in first.split("\n\n")]
 
 print("Part 1:", sum(len(matching(*sample)) >= 3 for sample in samples))
+
+options = {code: set(OPS) for code in range(16)}
+for before, instruction, after in samples:
+    options[instruction[0]] &= matching(before, instruction, after)
+
+codes = {}
+while len(codes) < 16:
+    code = next(c for c in options if c not in codes and len(options[c]) == 1)
+    codes[code] = name = options[code].pop()
+    for others in options.values():
+        others.discard(name)
+
+registers = [0, 0, 0, 0]
+for line in second.strip().split("\n"):
+    code, a, b, c = numbers(line)
+    registers = run(codes[code], registers, a, b, c)
+print("Part 2:", registers[0])
