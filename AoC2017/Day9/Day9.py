@@ -1,6 +1,7 @@
-# Strip the cancelled characters first, then the garbage. What's left is only
-# braces and commas, so keep a depth counter and add it at every open brace.
-# Part 2 counts what was inside the garbage once the brackets are taken off.
+# Score the nested groups in a stream that is partly garbage. Remove the
+# cancelled characters first, then the garbage; only braces and commas are
+# left, so keep a depth counter and add it at every open brace.
+# Part 2 counts the characters that were inside the garbage.
 
 import re
 

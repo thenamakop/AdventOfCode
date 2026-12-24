@@ -1,5 +1,7 @@
-# Each row stands on its own: take largest minus smallest and add those up.
-# Part 2: check every ordered pair in the row for the one that divides cleanly.
+# A spreadsheet checksum, one row at a time: largest minus smallest, added over
+# all rows.
+# Part 2 wants the one pair in each row that divides cleanly. Rows are short,
+# so try every ordered pair.
 
 from itertools import permutations
 

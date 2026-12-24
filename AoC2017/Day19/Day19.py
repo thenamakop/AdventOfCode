@@ -1,7 +1,6 @@
-# Walk the diagram one square at a time, keeping the direction. Only a + changes
-# it (to whichever side has something drawn), letters are noted on the way, and
-# the path ends on the first blank.
-# Part 2 is just the number of squares walked.
+# Follow a path drawn in ASCII, one square at a time. Keep the direction and
+# only change it at a +, noting letters on the way, until the line runs out.
+# Part 2 is the number of squares walked.
 
 def follow(rows):
     def at(r, c):

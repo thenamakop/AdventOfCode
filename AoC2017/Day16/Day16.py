@@ -1,7 +1,7 @@
-# Keep the line as a list and apply each move to it: a spin is a slice swap, and
-# the other two just swap two places (looked up by name for a partner move).
-# A billion dances is too many to run, but the order soon comes back to where it
-# began, so only the remainder after whole loops matters.
+# A line of programs dances: spins, swaps by position and swaps by name,
+# applied one move at a time to a list.
+# Part 2 asks for a billion dances. The order soon returns to the start, so
+# only the remainder after whole loops matters.
 
 def dance(line, moves):
     line = list(line)

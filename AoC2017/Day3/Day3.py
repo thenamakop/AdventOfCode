@@ -1,6 +1,8 @@
-# Just walk the spiral: the side length goes 1, 1, 2, 2, 3, 3... turning left
-# after each side.
-# Part 2 follows the same path, storing the sum of whatever neighbours are filled.
+# Squares are numbered in a spiral and we want the walking distance from one
+# back to the centre. Just walk the spiral: the side length goes 1, 1, 2, 2, 3,
+# 3... turning left after each side.
+# Part 2 follows the same path, writing the sum of the filled neighbours into
+# each square until a sum beats the input.
 
 from itertools import count, islice
 

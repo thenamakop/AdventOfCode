@@ -1,6 +1,8 @@
-# The bottom program is the only one nobody else is holding.
-# Part 2: total each tower, children before parents. The first uneven disc met that
-# way only has balanced towers on it, so its odd child has the bad weight.
+# Programs stand on each other in one big tower. The bottom one is the only
+# name that nobody else is holding.
+# Part 2: one disc has the wrong weight. Total each tower, children before
+# parents; the first uneven disc found that way only has balanced towers on it,
+# so its odd child is the culprit.
 
 import re
 from collections import Counter

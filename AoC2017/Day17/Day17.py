@@ -1,7 +1,7 @@
-# The buffer stays small for part 1, so just build it: step round, insert, and
-# read whatever sits after the last value.
-# Part 2 is far too big for that, but 0 never moves from the front, so only the
-# position and length matter: remember whatever last landed in slot 1.
+# A spinning lock: step round a circular buffer, insert the next number,
+# repeat. Part 1 is small enough to build for real.
+# Part 2 is far too big for that, but 0 never leaves the front, so only the
+# position and length are needed: remember whatever last landed just after it.
 
 def after_last(step, last=2017):
     ring = [0]

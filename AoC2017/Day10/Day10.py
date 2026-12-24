@@ -1,7 +1,8 @@
-# Instead of wrapping slices round the end, rotate the whole list so the current
-# position sits at the front, reverse the front, and rotate it back.
-# Part 2 is 64 rounds of that (the same lengths repeated keeps position and skip
-# going), then XOR each block of 16 into one byte.
+# Tie knots in a circle of numbers by reversing stretches of it. Rather than
+# slicing across the end, rotate the list so the current position is at the
+# front, reverse, and rotate back.
+# Part 2 runs 64 rounds, keeping position and skip size between them, then XORs
+# each block of 16 into one byte.
 
 from functools import reduce
 from operator import xor

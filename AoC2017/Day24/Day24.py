@@ -1,6 +1,8 @@
-# Depth first over every bridge: from the open port, try each part that still
-# fits, and carry (length, strength) back up. Part 1 wants the biggest
-# strength, part 2 compares the pairs as they are, so length wins first.
+# Build the best bridge from two-ended parts, starting at port 0. Search depth
+# first: from the open port try every part that still fits, carrying (length,
+# strength) back up.
+# Part 1 takes the biggest strength; part 2 compares the pairs as they are, so
+# length wins first.
 
 def parse(text):
     return [tuple(map(int, line.split("/"))) for line in text.split()]

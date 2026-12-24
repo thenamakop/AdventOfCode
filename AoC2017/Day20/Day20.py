@@ -1,7 +1,8 @@
-# No need to tick through time: after t steps a particle is at
-# p + v*t + a*t*(t+1)/2, so just look at which one is nearest for a huge t.
-# Collisions do need ticking. They all happen early, so 1000 ticks is plenty:
-# move everyone, then drop any particle that shares its spot with another.
+# Which particle stays closest to the centre? No need to tick through time:
+# after t steps it sits at p + v*t + a*t*(t+1)/2, so compare them all at a huge
+# t.
+# Part 2 removes colliding particles, which does need ticking. Collisions
+# happen early, so 1000 ticks is plenty.
 
 import re
 from collections import Counter

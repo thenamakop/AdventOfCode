@@ -1,6 +1,7 @@
-# Read the blueprint into a table of (state, value) -> (write, move, next state)
-# and run it, keeping only the slots that hold a 1. Only the last word of each
-# line matters, and every state is a block of nine lines.
+# Build the Turing machine in the blueprint and count the 1s on the tape after
+# the given number of steps. Only the last word of each line matters and every
+# state is nine lines, which makes reading it easy.
+# Only the slots holding a 1 are stored.
 
 def parse(text):
     lines = [line for line in text.split("\n") if line.strip()]

@@ -1,6 +1,7 @@
-# Run the instructions in order, keeping registers in a defaultdict so they all
-# start at 0. The comparisons come straight from the operator module.
-# Part 2 wants the highest value seen along the way, not only at the end.
+# Run the register instructions in order, all starting at 0, looking the
+# comparisons up in the operator module.
+# Part 2 wants the highest value ever held, so track that while running instead
+# of only checking at the end.
 
 import operator
 from collections import defaultdict

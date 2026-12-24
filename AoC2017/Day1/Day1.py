@@ -1,6 +1,7 @@
-# Line the digits up against a copy of themselves shifted by one, wrapping round,
-# and add up the ones that match.
-# Part 2 is the same thing shifted by half the length.
+# The captcha adds up every digit that matches the next one, wrapping round at
+# the end. Line the string up against a copy of itself shifted by one and
+# compare them pairwise.
+# Part 2 compares with the digit halfway round, which is just a bigger shift.
 
 def captcha(digits, ahead=1):
     shifted = digits[ahead:] + digits[:ahead]

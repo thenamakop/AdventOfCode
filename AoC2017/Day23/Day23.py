@@ -1,7 +1,8 @@
-# Part 1 just runs the code and counts the muls. The loops try every d and e
-# from 2 up to b - 1, so the count should come out as (b - 2) squared.
-# For part 2, reading the code shows h counts the composite numbers from b to c
-# in steps of 17, so count those directly instead.
+# An assembly program to run and then understand. Part 1 just runs it and
+# counts the muls; its loops try every d and e from 2 up to b - 1, so the count
+# should be (b - 2) squared.
+# Part 2 would never finish if run. Reading the code shows h counts the
+# composite numbers from b to c in steps of 17, so count those directly.
 
 def run(code):
     reg = dict.fromkeys("abcdefgh", 0)

@@ -1,7 +1,8 @@
-# Only nodes that have been touched are stored, so the grid can grow forever.
-# Positions are complex numbers (down is +1j), which makes turning a
-# multiplication. States run clean, weakened, infected, flagged: part 2 moves
-# one along each burst and part 1 moves two, so one loop does both.
+# A virus walks an endless grid, turning according to the node it stands on.
+# Only touched nodes are stored, and complex numbers (down is +1j) make turning
+# a multiplication.
+# Nodes cycle clean, weakened, infected, flagged: part 2 moves one along per
+# burst and part 1 moves two, so one loop does both.
 
 def parse(text):
     rows = text.split()

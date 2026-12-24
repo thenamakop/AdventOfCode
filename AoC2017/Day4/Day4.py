@@ -1,5 +1,7 @@
-# A passphrase is fine when turning its words into a set doesn't lose any.
-# Part 2: sort the letters of each word first, so anagrams look identical.
+# Count the passphrases that never repeat a word: putting the words in a set
+# must not lose any.
+# Part 2 also bans anagrams, so sort the letters of each word first and they
+# look identical.
 
 def valid(line, anagrams=False):
     words = line.split()

@@ -1,7 +1,8 @@
-# Nothing clever here, just run both generators and compare the low 16 bits of
-# each pair. The loop is kept flat because it runs 40 million times.
-# In part 2 each generator is its own stream of only the multiples it likes, and
-# zip pairs them up in the order they arrive.
+# Two generators multiply away and we count how often their low 16 bits agree.
+# Nothing clever, just run them; the loop is kept flat because it runs 40
+# million times.
+# In part 2 each generator only hands over multiples of its own number, and the
+# pairs are matched in the order they arrive.
 
 def judge(a, b, pairs):
     count = 0

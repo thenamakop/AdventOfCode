@@ -1,7 +1,8 @@
-# A tiny interpreter: registers in a dict, one branch per instruction. Part 1
-# remembers the last sound and stops at the first rcv that actually fires.
-# For part 2, run each program until it blocks on an empty queue, take turns, and
-# stop once a whole round passes with neither one able to move.
+# A tiny assembly language, with registers in a dict and one branch per
+# instruction. Part 1 reads snd as playing a sound and stops at the first rcv
+# that actually fires.
+# Part 2 reads them as messages between two copies: run each until it waits on
+# an empty queue, take turns, and stop when neither can move.
 
 from collections import defaultdict, deque
 

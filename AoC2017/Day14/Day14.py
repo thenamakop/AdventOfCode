@@ -1,6 +1,7 @@
-# Each row of the disk is the knot hash (from day 10) of "key-row", read as 128
-# bits. Part 1 just counts the used squares, kept here as a set of coordinates.
-# Part 2 flood fills from any unvisited square to peel off one region at a time.
+# A 128 by 128 disk where each row is the knot hash (from day 10) of the key
+# plus the row number, read as bits. Part 1 counts the used squares, kept as a
+# set of coordinates.
+# Part 2 counts connected regions: flood fill from any square not visited yet.
 
 from functools import reduce
 from operator import xor

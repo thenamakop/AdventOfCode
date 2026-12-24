@@ -1,6 +1,7 @@
-# Simulate the reallocation and remember every layout with the cycle it first
-# showed up on, until one repeats.
-# Part 2 is the gap between that repeat and the first sighting.
+# Repeatedly take the fullest memory bank and deal its blocks out one by one.
+# It must loop eventually, so remember every layout with the cycle it first
+# showed up on.
+# Part 2 is the gap between the repeat and that first sighting.
 
 def reallocate(banks):
     banks = list(banks)

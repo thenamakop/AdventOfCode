@@ -1,7 +1,7 @@
-# Store every rotation and flip of each rule's pattern up front, so growing the
-# picture is just cutting it into blocks, looking each one up and gluing the
-# results back together row by row.
-# Part 2 is the same thing for 18 rounds, which is still quick enough.
+# A picture grows by swapping small squares for bigger ones from a rule book.
+# Store every rotation and flip of each pattern up front, then each round is
+# cut, look up and glue back.
+# Part 2 is the same for 18 rounds, still quick enough.
 
 def parse(text):
     rules = {}

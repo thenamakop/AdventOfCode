@@ -1,7 +1,7 @@
-# A scanner with range r is back at the top every 2 * (r - 1) picoseconds, so
-# there is no need to move anything. The packet reaches layer d at time d and is
-# caught if d is a multiple of that period.
-# For part 2 the arrival time is delay + d, so try delays until no layer lines up.
+# Scanners sweep up and down while a packet crosses the layers. A scanner of
+# range r is back on top every 2 * (r - 1) picoseconds, so nothing has to move:
+# the packet is caught when its arrival time is a multiple of that.
+# Part 2 looks for the first start delay at which no layer lines up.
 
 def parse(text):
     layers = []

@@ -1,6 +1,6 @@
-# Follow the jumps one at a time, bumping each offset after using it, until the
-# position falls outside the list.
-# Part 2 only changes the bump: big offsets go down instead of up.
+# Each number says how far to jump, and it goes up by one after being used.
+# Simulate it until the position falls off the list.
+# Part 2 only changes the update: offsets of three or more go down instead.
 
 def steps(offsets, strange=False):
     jumps = list(offsets)

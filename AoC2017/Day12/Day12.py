@@ -1,6 +1,7 @@
-# Flood out from a program along the pipes to collect everyone it can reach.
-# Part 1 is the size of the group around 0. For part 2, keep starting a new
-# flood from any program not seen yet and count how many floods it takes.
+# Programs are joined by pipes; find who can talk to program 0 by flooding out
+# from it.
+# Part 2 counts the groups: keep starting a new flood from any program not
+# reached yet.
 
 def parse(text):
     pipes = {}
