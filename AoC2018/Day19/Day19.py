@@ -1,6 +1,9 @@
 # The device from day 16 again, now with six registers and one of them wired to
 # the instruction pointer, so programs can jump. Just run the program until the
 # pointer walks off the end and read register 0.
+# Part 2 starts register 0 at 1 and would run for days. Reading the program, it
+# builds one big number and then adds up all its divisors with two nested
+# loops, so let it build the number and do the adding directly.
 
 OPS = {
     "addr": lambda r, a, b: r[a] + r[b],
@@ -29,15 +32,15 @@ def parse(text):
         program.append((OPS[name], *map(int, args)))
     return int(first.split()[1]), program
 
-def run(bound, program):
-    r = [0] * 6
+def run(bound, program, start=0, stop=None):
+    r = [start, 0, 0, 0, 0, 0]
     ip = 0
-    while 0 <= ip < len(program):
+    while 0 <= ip < len(program) and ip != stop:
         r[bound] = ip
         op, a, b, c = program[ip]
         r[c] = op(r, a, b)
         ip = r[bound] + 1
-    return r[0]
+    return r
 
 assert run(*parse("""#ip 0
 seti 5 0 1
@@ -46,9 +49,24 @@ addi 0 1 0
 addr 1 2 3
 setr 1 0 0
 seti 8 0 4
-seti 9 0 5""")) == 6
+seti 9 0 5""")) == [6, 5, 6, 0, 0, 9]
+
+def divisor_sum(n):
+    total = 0
+    for d in range(1, int(n ** 0.5) + 1):
+        if n % d == 0:
+            total += sum({d, n // d})
+    return total
+
+assert divisor_sum(36) == 91
 
 with open("input.txt") as f:
     bound, program = parse(f.read())
 
-print("Part 1:", run(bound, program))
+part1 = run(bound, program)[0]
+print("Part 1:", part1)
+
+# instruction 1 is where the loops begin; by then the number is the biggest
+# thing in the registers
+assert divisor_sum(max(run(bound, program, stop=1))) == part1
+print("Part 2:", divisor_sum(max(run(bound, program, start=1, stop=1))))
