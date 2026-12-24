@@ -2,6 +2,7 @@
 # letters; read the message. The letters show up when the points are bunched
 # together most tightly, so step through time until the picture stops getting
 # shorter, then print it and read it by eye.
+# Part 2 asks how many seconds that took, which is the step we stopped on.
 
 import re
 
@@ -80,3 +81,4 @@ with open("input.txt") as f:
 t = align(points)
 print("Part 1:")
 print(draw(at(points, t)))
+print("Part 2:", t)
