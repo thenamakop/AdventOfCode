@@ -15,6 +15,7 @@ def parse(text):
     return particles
 
 def distance(particle, t):
+    # work out where it will be after t ticks without stepping there
     return sum(abs(p + v * t + a * t * (t + 1) // 2) for p, v, a in zip(*particle))
 
 def nearest(particles):
@@ -33,6 +34,7 @@ def survivors(particles, ticks=1000):
                 v[i] += a[i]
                 p[i] += v[i]
         spots = Counter(tuple(p) for p, v, a in alive)
+        # throw away any that share a spot
         alive = [x for x in alive if spots[tuple(x[0])] == 1]
     return len(alive)
 

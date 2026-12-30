@@ -9,6 +9,7 @@ steps = {"n": (0, 1, -1), "s": (0, -1, 1), "ne": (1, 0, -1),
 def walk(path):
     x = y = z = 0
     away = []
+    # take each step and note how far from home we are
     for move in path.split(","):
         dx, dy, dz = steps[move]
         x, y, z = x + dx, y + dy, z + dz

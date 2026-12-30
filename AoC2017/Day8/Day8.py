@@ -14,6 +14,7 @@ def run(lines):
     peak = 0
     for line in lines:
         name, way, amount, _, other, test, limit = line.split()
+        # only do the change if the condition on the line is true
         if tests[test](regs[other], int(limit)):
             regs[name] += int(amount) if way == "inc" else -int(amount)
             peak = max(peak, regs[name])

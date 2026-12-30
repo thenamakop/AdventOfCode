@@ -6,6 +6,7 @@
 def dance(line, moves):
     line = list(line)
     for move in moves:
+        # spin: move some from the back to the front
         if move[0] == "s":
             n = int(move[1:])
             line = line[-n:] + line[:-n]
@@ -25,6 +26,7 @@ def repeat(start, moves, times):
     while True:
         line = dance(seen[-1], moves)
         if line == start:
+            # the dance has come round to the start, so skip all the full loops
             return seen[times % len(seen)]
         seen.append(line)
 

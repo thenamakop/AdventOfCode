@@ -6,6 +6,7 @@
 def reallocate(banks):
     banks = list(banks)
     seen = {}
+    # carry on until we see an arrangement we have had before
     while tuple(banks) not in seen:
         seen[tuple(banks)] = len(seen)
         i = banks.index(max(banks))

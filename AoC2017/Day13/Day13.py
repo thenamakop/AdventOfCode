@@ -11,6 +11,7 @@ def parse(text):
     return layers
 
 def severity(layers):
+    # we are caught where the scanner is at the top just as we arrive
     return sum(d * r for d, r in layers if d % (2 * (r - 1)) == 0)
 
 example = parse("0: 3\n1: 2\n4: 4\n6: 4")
@@ -18,6 +19,7 @@ assert severity(example) == 24
 
 def safe_delay(layers):
     delay = 0
+    # wait one more tick for as long as somebody would catch us
     while any((delay + d) % (2 * (r - 1)) == 0 for d, r in layers):
         delay += 1
     return delay

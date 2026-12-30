@@ -16,6 +16,7 @@ def parse(lines):
     return weights, above
 
 def bottom(above):
+    # everyone who is standing on someone else
     held = {name for names in above.values() for name in names}
     return next(name for name in above if name not in held)
 
@@ -25,6 +26,7 @@ def fixed_weight(weights, above):
     def total(name):
         nonlocal fix
         below = [total(child) for child in above[name]]
+        # one of the towers here weighs something different from the rest
         if fix is None and len(set(below)) > 1:
             (usual, _), (odd, _) = Counter(below).most_common()
             child = above[name][below.index(odd)]

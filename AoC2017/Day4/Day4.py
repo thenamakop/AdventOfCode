@@ -6,6 +6,7 @@
 def valid(line, anagrams=False):
     words = line.split()
     if anagrams:
+        # "tea" and "eat" both become "aet"
         words = ["".join(sorted(w)) for w in words]
     return len(words) == len(set(words))
 

@@ -10,6 +10,7 @@ def parse(text):
 def best(parts, key, port=0):
     top = (0, 0)
     for i, (a, b) in enumerate(parts):
+        # this piece fits, so use it and see how far we can get with the rest
         if port in (a, b):
             length, strength = best(parts[:i] + parts[i + 1:], key, a + b - port)
             top = max(top, (length + 1, strength + a + b), key=key)

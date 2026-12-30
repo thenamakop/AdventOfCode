@@ -5,6 +5,7 @@
 def steps(offsets, strange=False):
     jumps = list(offsets)
     i = count = 0
+    # keep hopping until we jump outside the list
     while 0 <= i < len(jumps):
         jump = jumps[i]
         jumps[i] += -1 if strange and jump >= 3 else 1

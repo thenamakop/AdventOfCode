@@ -5,6 +5,7 @@
 
 def captcha(digits, ahead=1):
     shifted = digits[ahead:] + digits[:ahead]
+    # add up each digit that matches its partner
     return sum(int(a) for a, b in zip(digits, shifted) if a == b)
 
 assert captcha("1122") == 3

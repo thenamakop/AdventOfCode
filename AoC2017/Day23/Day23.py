@@ -35,6 +35,7 @@ assert run(["set b 9"] + code[1:])[1] == 1
 assert run(["set b 7"] + code[1:])[1] == 0
 
 def composites(low, high, step):
+    # count the numbers that something else divides into
     return sum(any(n % d == 0 for d in range(2, int(n ** 0.5) + 1))
                for n in range(low, high + 1, step))
 

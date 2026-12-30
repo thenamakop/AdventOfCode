@@ -21,6 +21,7 @@ def knot_hash(text):
 def used_squares(key):
     used = set()
     for row in range(128):
+        # turn the hash into 128 ones and zeroes, one per square
         bits = f"{int(knot_hash(f'{key}-{row}'), 16):0128b}"
         used.update((row, col) for col, bit in enumerate(bits) if bit == "1")
     return used
@@ -33,6 +34,7 @@ def regions(used):
     left = set(used)
     count = 0
     while left:
+        # take one used square and eat up everything touching it
         todo = [left.pop()]
         while todo:
             r, c = todo.pop()

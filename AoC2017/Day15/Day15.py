@@ -7,6 +7,7 @@
 def judge(a, b, pairs):
     count = 0
     for _ in range(pairs):
+        # make the next number on each side
         a = a * 16807 % 2147483647
         b = b * 48271 % 2147483647
         if a & 0xffff == b & 0xffff:

@@ -12,6 +12,7 @@ def knot(lengths, size=256):
     ring = list(range(size))
     pos = skip = 0
     for length in lengths:
+        # spin the circle so our spot is at the front, flip a chunk, spin it back
         turned = ring[pos:] + ring[:pos]
         turned[:length] = turned[:length][::-1]
         ring = turned[size - pos:] + turned[:size - pos]
@@ -20,6 +21,7 @@ def knot(lengths, size=256):
     return ring
 
 def knot_hash(text):
+    # use the letter codes of the text, plus five fixed numbers
     lengths = list(text.encode()) + [17, 31, 73, 47, 23]
     ring = knot(lengths * 64)
     return "".join(f"{reduce(xor, ring[i:i + 16]):02x}" for i in range(0, 256, 16))

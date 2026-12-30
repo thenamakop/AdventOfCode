@@ -12,6 +12,7 @@ def follow(rows):
     dr, dc = 1, 0
     letters = ""
     steps = 0
+    # keep walking until the path runs out
     while at(r, c) != " ":
         if at(r, c).isalpha():
             letters += at(r, c)

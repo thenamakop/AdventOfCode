@@ -12,6 +12,7 @@ def recovered(code):
     at = last = 0
     while 0 <= at < len(code):
         op, x, *y = code[at].split()
+        # remember the last sound played
         if op == "snd":
             last = value(x)
         elif op == "set":
@@ -55,6 +56,7 @@ def times_sent(code):
             op, x, *y = code[at[me]].split()
             jump = 1
             if op == "snd":
+                # post the number to the other program
                 queues[1 - me].append(value(x))
                 sent[me] += 1
             elif op == "set":

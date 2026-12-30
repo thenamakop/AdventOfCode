@@ -9,6 +9,7 @@ def parse(text):
         small, big = line.split(" => ")
         square = tuple(small.split("/"))
         for _ in range(4):
+            # turn the pattern a quarter, and also keep its mirror image
             square = tuple("".join(col) for col in zip(*square[::-1]))
             rules[square] = rules[square[::-1]] = big.split("/")
     return rules

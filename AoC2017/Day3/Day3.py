@@ -11,6 +11,7 @@ def spiral():
     dx, dy = 1, 0
     yield x, y
     for side in count(1):
+        # two sides share each length before the spiral grows
         for _ in range(2):
             for _ in range(side):
                 x, y = x + dx, y + dy
@@ -24,6 +25,7 @@ def steps(square):
 def first_above(limit):
     grid = {(0, 0): 1}
     for x, y in islice(spiral(), 1, None):
+        # add up the squares touching this one that are already filled
         total = sum(grid.get((x + a, y + b), 0) for a in (-1, 0, 1) for b in (-1, 0, 1))
         if total > limit:
             return total

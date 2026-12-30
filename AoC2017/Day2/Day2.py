@@ -6,6 +6,7 @@
 from itertools import permutations
 
 def quotients(rows):
+    # in each row, find the two numbers that divide exactly
     return sum(a // b for row in rows for a, b in permutations(row, 2) if a % b == 0)
 
 def checksum(rows):

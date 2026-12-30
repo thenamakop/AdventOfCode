@@ -14,6 +14,7 @@ def group(pipes, start):
     seen = {start}
     todo = [start]
     while todo:
+        # visit everyone connected to someone we have already reached
         for other in pipes[todo.pop()]:
             if other not in seen:
                 seen.add(other)
@@ -32,6 +33,7 @@ assert len(group(example, 0)) == 6
 def count(pipes):
     left = set(pipes)
     groups = 0
+    # each time round wipes out one whole group
     while left:
         left -= group(pipes, left.pop())
         groups += 1

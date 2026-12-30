@@ -18,6 +18,7 @@ def checksum(state, steps, rules):
     ones = set()
     at = 0
     for _ in range(steps):
+        # follow the rule: write, step left or right, switch state
         write, move, state = rules[state, at in ones]
         if write:
             ones.add(at)

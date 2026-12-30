@@ -16,6 +16,7 @@ def infections(start, bursts, step=2):
     at, facing = 0j, -1j
     count = 0
     for _ in range(bursts):
+        # look at the square we are on, turn, change it, step forward
         now = state.get(at, 0)
         facing *= turn[now]
         state[at] = (now + step) % 4

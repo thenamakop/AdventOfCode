@@ -6,6 +6,7 @@
 import re
 
 def clean(stream):
+    # "!" cancels the next character, then anything inside < > is rubbish
     return re.sub(r"<[^>]*>", "", re.sub(r"!.", "", stream))
 
 def trash(stream):
@@ -14,6 +15,7 @@ def trash(stream):
 def score(stream):
     depth = total = 0
     for ch in clean(stream):
+        # a group is worth more the deeper it sits
         if ch == "{":
             depth += 1
             total += depth
