@@ -22,10 +22,12 @@ def distances(beacons):
                    for a, b in combinations(beacons, 2))
 
 def line_up(known, loose):
+    # try each way the scanner could be facing
     for axes, signs in TURNS:
         turned = [tuple(b[i] * s for i, s in zip(axes, signs)) for b in loose]
         shifts = Counter((a[0] - b[0], a[1] - b[1], a[2] - b[2])
                          for a in known for b in turned)
+        # if 12 beacons agree on the same gap, the two scanners overlap
         shift, count = shifts.most_common(1)[0]
         if count >= 12:
             moved = [tuple(p + d for p, d in zip(b, shift)) for b in turned]
@@ -37,6 +39,7 @@ def assemble(scanners):
     placed = {0: scanners[0]}
     spots = [(0, 0, 0)]
     waiting = [0]
+    # keep bolting scanners onto the ones already placed
     while waiting:
         a = waiting.pop()
         for b in range(len(scanners)):

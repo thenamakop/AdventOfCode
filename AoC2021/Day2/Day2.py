@@ -6,6 +6,7 @@
 
 def dive(lines):
     along = tilt = depth = 0
+    # follow the commands one by one, keeping track of where we are
     for line in lines:
         word, step = line.split()
         step = int(step)
@@ -16,6 +17,7 @@ def dive(lines):
             tilt += step
         else:
             tilt -= step
+    # first answer treats the tilt as the depth, second uses the real depth
     return along * tilt, along * depth
 
 example = ["forward 5", "down 5", "forward 8", "up 3", "down 8", "forward 2"]

@@ -8,6 +8,7 @@
 def scores(text):
     draws, *blocks = text.strip().split("\n\n")
     boards = []
+    # turn each block of text into a 5 by 5 board of numbers
     for block in blocks:
         boards.append([[int(n) for n in row.split()] for row in block.split("\n")])
     called = set()
@@ -16,8 +17,10 @@ def scores(text):
         called.add(number)
         still_playing = []
         for board in boards:
+            # the rows of the board, plus its columns
             lines = board + list(zip(*board))
             if any(called.issuperset(line) for line in lines):
+                # this board just won: score it and take it out of the game
                 left = sum(n for row in board for n in row if n not in called)
                 wins.append(left * number)
             else:

@@ -9,13 +9,16 @@
 def power(report):
     width = len(report[0])
     gamma = ""
+    # look down each column and keep whichever digit shows up more
     for column in zip(*report):
         gamma += "1" if column.count("1") * 2 > len(report) else "0"
     gamma = int(gamma, 2)
+    # the other number is the same one with every 0 and 1 swapped
     return gamma * (gamma ^ (2 ** width - 1))
 
 def rating(report, keep_common):
     i = 0
+    # throw numbers away, one column at a time, until a single one is left
     while len(report) > 1:
         ones = sum(line[i] == "1" for line in report)
         common = "1" if ones * 2 >= len(report) else "0"

@@ -4,6 +4,7 @@
 # readings, so it is enough to compare each reading with the one three back.
 
 def deeper(depths, gap):
+    # line each reading up with the one `gap` places later and count the rises
     return sum(b > a for a, b in zip(depths, depths[gap:]))
 
 example = [199, 200, 208, 210, 200, 207, 240, 269, 260, 263]

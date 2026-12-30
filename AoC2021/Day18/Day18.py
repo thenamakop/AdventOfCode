@@ -23,6 +23,7 @@ def parse(line):
 
 def explode(number):
     for i, (value, depth) in enumerate(number):
+        # too deeply nested: pass both values to the neighbours and leave a 0
         if depth > 4:
             if i > 0:
                 number[i - 1][0] += value
@@ -34,12 +35,14 @@ def explode(number):
 
 def split(number):
     for i, (value, depth) in enumerate(number):
+        # too big: break it into two halves
         if value >= 10:
             number[i:i + 1] = [[value // 2, depth + 1], [(value + 1) // 2, depth + 1]]
             return True
     return False
 
 def add(a, b):
+    # joining two numbers puts everything one level deeper
     number = [[value, depth + 1] for value, depth in a + b]
     while explode(number) or split(number):
         pass
@@ -62,6 +65,7 @@ def magnitude(number):
     return stack[0][0]
 
 def best_pair(numbers):
+    # try every two numbers, in both orders
     return max(magnitude(add(a, b)) for a, b in permutations(numbers, 2))
 
 def read(text):

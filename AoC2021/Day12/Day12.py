@@ -10,6 +10,7 @@ from collections import defaultdict
 
 def parse(rows):
     links = defaultdict(list)
+    # tunnels work both ways, so note each one from both ends
     for row in rows:
         a, b = row.split("-")
         links[a].append(b)
@@ -19,12 +20,14 @@ def parse(rows):
 def paths(links, spare=False, cave="start", seen=frozenset()):
     if cave == "end":
         return 1
+    # remember small caves so we don't wander into them again
     if cave.islower():
         seen = seen | {cave}
     total = 0
     for n in links[cave]:
         if n not in seen:
             total += paths(links, spare, n, seen)
+        # use up the one allowed second visit
         elif spare and n != "start":
             total += paths(links, False, n, seen)
     return total

@@ -11,15 +11,18 @@ def enhance(rule, image, times):
     outside = "."
     for _ in range(times):
         width = len(image[0])
+        # pad the picture with a border of whatever is out there
         blank = outside * (width + 4)
         big = [blank, blank] + [outside * 2 + row + outside * 2 for row in image] + [blank, blank]
         image = []
         for y in range(1, len(big) - 1):
             row = ""
             for x in range(1, width + 3):
+                # the 3 by 3 block around this pixel, read as a binary number
                 square = big[y - 1][x - 1:x + 2] + big[y][x - 1:x + 2] + big[y + 1][x - 1:x + 2]
                 row += rule[int(square.replace(".", "0").replace("#", "1"), 2)]
             image.append(row)
+        # the endless background can change too
         outside = rule[0] if outside == "." else rule[511]
     return image
 

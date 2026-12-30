@@ -10,11 +10,13 @@
 def easy(lines):
     total = 0
     for line in lines:
+        # the four digits shown are after the | sign
         output = line.split("|")[1].split()
         total += sum(len(word) in (2, 3, 4, 7) for word in output)
     return total
 
 def scores(patterns, words):
+    # give each pattern a score based on how common its wires are
     seen = "".join(patterns)
     return [sum(seen.count(wire) for wire in word) for word in words]
 
@@ -25,6 +27,7 @@ assert len(DIGITS) == 10
 def decode(line):
     patterns, output = (half.split() for half in line.split("|"))
     number = 0
+    # glue the four digits together into one number
     for score in scores(patterns, output):
         number = number * 10 + DIGITS[score]
     return number

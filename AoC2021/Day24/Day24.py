@@ -12,6 +12,7 @@
 def run(program, inputs):
     store = {"w": 0, "x": 0, "y": 0, "z": 0}
     inputs = iter(inputs)
+    # carry out the instructions one at a time
     for line in program:
         op, a, *b = line.split()
         if op == "inp":
@@ -38,6 +39,7 @@ def pairs(program):
     for i in range(14):
         block = program[i * 18:i * 18 + 18]
         pops, add_x, add_y = (int(block[n].split()[-1]) for n in (4, 5, 15))
+        # save this digit for later, or match it with the saved one
         if pops == 1:
             stack.append((i, add_y))
         else:
@@ -47,6 +49,7 @@ def pairs(program):
 def largest(program):
     digits = [0] * 14
     for i, j, gap in pairs(program):
+        # make the first digit of the pair as big as the gap allows
         digits[i] = min(9, 9 - gap)
         digits[j] = digits[i] + gap
     return digits
@@ -54,6 +57,7 @@ def largest(program):
 def smallest(program):
     digits = [0] * 14
     for i, j, gap in pairs(program):
+        # make the first digit of the pair as small as the gap allows
         digits[i] = max(1, 1 - gap)
         digits[j] = digits[i] + gap
     return digits

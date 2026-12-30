@@ -12,6 +12,7 @@ def read(bits, at):
     version = int(bits[at:at + 3], 2)
     kind = int(bits[at + 3:at + 6], 2)
     at += 6
+    # a plain number, sent 4 bits at a time; a leading 0 marks the last chunk
     if kind == 4:
         value = ""
         more = "1"
@@ -22,6 +23,7 @@ def read(bits, at):
         return (version, kind, int(value, 2)), at
 
     inside = []
+    # 0 means we are told how many bits follow, 1 means how many packets
     if bits[at] == "0":
         end = at + 16 + int(bits[at + 1:at + 16], 2)
         at += 16
@@ -37,6 +39,7 @@ def read(bits, at):
     return (version, kind, inside), at
 
 def parse(text):
+    # each hex character is 4 bits
     bits = "".join(format(int(c, 16), "04b") for c in text)
     return read(bits, 0)[0]
 

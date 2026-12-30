@@ -11,12 +11,15 @@ def overlaps(text, slanted):
     points = Counter()
     for line in text.strip().split("\n"):
         x1, y1, x2, y2 = map(int, re.findall(r"\d+", line))
+        # neither flat nor upright, so it is a slanted line
         if x1 != x2 and y1 != y2 and not slanted:
             continue
+        # which way to step: 1, 0 or -1
         dx = (x2 > x1) - (x2 < x1)
         dy = (y2 > y1) - (y2 < y1)
         for i in range(max(abs(x2 - x1), abs(y2 - y1)) + 1):
             points[x1 + i * dx, y1 + i * dy] += 1
+    # how many points were crossed more than once
     return sum(count > 1 for count in points.values())
 
 example = """0,9 -> 5,9

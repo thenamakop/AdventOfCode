@@ -14,12 +14,14 @@ def lowest_risk(grid):
     best = {(0, 0): 0}
     queue = [(0, 0, 0)]
     while queue:
+        # carry on from the cheapest spot found so far
         risk, x, y = heapq.heappop(queue)
         if (x, y) == goal:
             return risk
         for a, b in (x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1):
             if 0 <= a < size and 0 <= b < size:
                 total = risk + grid[b][a]
+                # found a cheaper way to reach this neighbour
                 if total < best.get((a, b), total + 1):
                     best[a, b] = total
                     heapq.heappush(queue, (total, a, b))
@@ -29,6 +31,7 @@ def parse(rows):
 
 def widen(grid):
     size = len(grid)
+    # copy the map 5 by 5, getting riskier the further away the copy is
     return [[(grid[y % size][x % size] + x // size + y // size - 1) % 9 + 1
              for x in range(size * 5)] for y in range(size * 5)]
 

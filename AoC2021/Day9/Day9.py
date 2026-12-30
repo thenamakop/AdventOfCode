@@ -14,6 +14,7 @@ def around(heights, x, y):
     return [s for s in spots if s in heights]
 
 def low_points(heights):
+    # keep the spots that are lower than everything next to them
     return [p for p in heights
             if all(heights[p] < heights[n] for n in around(heights, *p))]
 
@@ -21,6 +22,7 @@ def risk(heights):
     return sum(heights[p] + 1 for p in low_points(heights))
 
 def size(heights, start):
+    # spread out from the low point like water, stopping at the 9s
     seen = {start}
     todo = [start]
     while todo:

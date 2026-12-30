@@ -11,6 +11,7 @@ def settle(rows):
     south = {(x, y) for y, row in enumerate(rows) for x, c in enumerate(row) if c == "v"}
     step = 0
     while True:
+        # one step: east-facing ones move first, then south-facing
         step += 1
         before = east, south
         taken = east | south
@@ -19,6 +20,7 @@ def settle(rows):
         taken = east | south
         south = {(x, (y + 1) % height) if (x, (y + 1) % height) not in taken else (x, y)
                  for x, y in south}
+        # nobody moved, so we are done
         if (east, south) == before:
             return step
 

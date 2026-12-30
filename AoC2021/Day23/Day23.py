@@ -22,6 +22,7 @@ def clear(hall, start, end):
     return all(hall[i] == "." for i in range(start + step, end + step, step))
 
 def moves(hall, rooms):
+    # first: anyone waiting in the corridor who can now go home
     for spot, kind in enumerate(hall):
         if kind == ".":
             continue
@@ -34,6 +35,7 @@ def moves(hall, rooms):
         filled = "." * (down - 1) + kind + room[down:]
         yield cost, hall[:spot] + "." + hall[spot + 1:], rooms[:r] + (filled,) + rooms[r + 1:]
 
+    # second: the top one in a room that still needs emptying steps out
     for r, room in enumerate(rooms):
         if not room.strip("." + KINDS[r]):
             continue
@@ -52,6 +54,7 @@ def cheapest(rows):
     best = {start: 0}
     queue = [(0, start)]
     while queue:
+        # always continue from the cheapest arrangement so far
         cost, state = heapq.heappop(queue)
         if state == goal:
             return cost

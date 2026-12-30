@@ -13,11 +13,13 @@ def parse(text):
     return start, rules
 
 def spread(start, rules, steps):
+    # count the neighbouring pairs instead of building the long string
     pairs = Counter(a + b for a, b in zip(start, start[1:]))
     letters = Counter(start)
     for _ in range(steps):
         grown = Counter()
         for pair, count in pairs.items():
+            # one pair becomes two, with the new letter in the middle
             new = rules[pair]
             grown[pair[0] + new] += count
             grown[new + pair[1]] += count

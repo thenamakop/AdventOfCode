@@ -12,6 +12,7 @@ BAD = {")": 3, "]": 57, "}": 1197, ">": 25137}
 
 def check(line):
     owed = []
+    # opening brackets add to the to-do list, closing ones must match the last entry
     for c in line:
         if c in PAIRS:
             owed.append(PAIRS[c])
@@ -27,12 +28,14 @@ def finish_score(lines):
     scores = []
     for line in lines:
         wrong, owed = check(line)
+        # broken lines don't count here
         if wrong:
             continue
         score = 0
         for c in reversed(owed):
             score = score * 5 + " )]}>".index(c)
         scores.append(score)
+    # the answer is the middle score
     return sorted(scores)[len(scores) // 2]
 
 example = """[({(<(())[]>[[{[]{<()<>>

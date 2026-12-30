@@ -9,6 +9,7 @@ import re
 from collections import Counter
 
 def overlap(a, b):
+    # the part the two boxes share, if there is any
     box = (max(a[0], b[0]), min(a[1], b[1]),
            max(a[2], b[2]), min(a[3], b[3]),
            max(a[4], b[4]), min(a[5], b[5]))
@@ -24,6 +25,7 @@ def reboot(steps, limit=None):
             if not box:
                 continue
         changes = Counter()
+        # cancel anything already counted inside the new box
         for other, sign in boxes.items():
             shared = overlap(box, other)
             if shared and sign:
@@ -31,6 +33,7 @@ def reboot(steps, limit=None):
         if on:
             changes[box] += 1
         boxes.update(changes)
+    # add up the size of every box, taking away the negative ones
     return sum(sign * (x2 - x1 + 1) * (y2 - y1 + 1) * (z2 - z1 + 1)
                for (x1, x2, y1, y2, z1, z2), sign in boxes.items())
 

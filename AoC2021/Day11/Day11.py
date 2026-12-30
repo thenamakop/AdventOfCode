@@ -10,10 +10,12 @@ def parse(rows):
 
 def step(grid):
     ready = []
+    # every octopus gains one energy
     for spot in grid:
         grid[spot] += 1
         if grid[spot] == 10:
             ready.append(spot)
+    # each flash gives the neighbours a boost, which can start more flashes
     while ready:
         x, y = ready.pop()
         for dx in (-1, 0, 1):
@@ -23,6 +25,7 @@ def step(grid):
                     grid[near] += 1
                     if grid[near] == 10:
                         ready.append(near)
+    # whoever flashed is tired out and drops to 0
     flashed = [spot for spot in grid if grid[spot] > 9]
     for spot in flashed:
         grid[spot] = 0

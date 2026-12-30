@@ -11,6 +11,7 @@ import re
 def peak(vx, vy, box):
     left, right, bottom, top = box
     x = y = highest = 0
+    # keep flying until the probe has gone past the box
     while x <= right and y >= bottom:
         x += vx
         y += vy
@@ -24,6 +25,7 @@ def peak(vx, vy, box):
 def hits(box):
     left, right, bottom, top = box
     found = []
+    # try every speed that could possibly work
     for vx in range(1, right + 1):
         for vy in range(bottom, -bottom + 1):
             height = peak(vx, vy, box)

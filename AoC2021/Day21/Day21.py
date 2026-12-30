@@ -17,6 +17,7 @@ def play(one, two):
     scores = [0, 0]
     rolls = 0
     turn = 0
+    # take turns until someone reaches 1000
     while max(scores) < 1000:
         move = sum((rolls + i) % 100 + 1 for i in range(3))
         rolls += 3
@@ -31,12 +32,14 @@ SUMS = Counter(map(sum, product((1, 2, 3), repeat=3)))
 def wins(spot, other, score=0, other_score=0):
     # (wins for whoever moves now, wins for the one waiting)
     mine = theirs = 0
+    # try every possible total, counting how often each one happens
     for move, ways in SUMS.items():
         landed = (spot + move) % 10
         total = score + landed + 1
         if total >= 21:
             mine += ways
         else:
+            # now it is the other player's turn
             lose, win = wins(other, landed, other_score, total)
             mine += ways * win
             theirs += ways * lose

@@ -16,6 +16,7 @@ def parse(text):
     return dots, folds
 
 def fold(dots, axis, at):
+    # a dot past the fold lands the same distance on the other side
     def back(v):
         return 2 * at - v if v > at else v
     if axis == "x":
@@ -25,6 +26,7 @@ def fold(dots, axis, at):
 def draw(dots, folds):
     for axis, at in folds:
         dots = fold(dots, axis, at)
+    # print the dots as a picture so the letters can be read
     width = max(x for x, y in dots) + 1
     height = max(y for x, y in dots) + 1
     return "\n".join("".join("#" if (x, y) in dots else " " for x in range(width))

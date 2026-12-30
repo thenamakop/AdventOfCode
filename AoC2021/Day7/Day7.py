@@ -6,6 +6,7 @@
 
 def cheapest(crabs, cost):
     spots = range(min(crabs), max(crabs) + 1)
+    # add up the fuel for every possible meeting spot and keep the cheapest
     return min(sum(cost(abs(c - spot)) for c in crabs) for spot in spots)
 
 def flat(steps):
