@@ -17,6 +17,7 @@ def bump(p):
     return "".join(p)
 
 def valid(p):
+    # i, o and l are banned because they look like other things
     if any(c in p for c in "iol"):
         return False
     # three letters in a row, like "abc"
@@ -26,6 +27,7 @@ def valid(p):
         return False
     pairs = set()
     i = 0
+    # count different doubled letters like "aa" and "bb"
     while i < len(p) - 1:
         if p[i] == p[i + 1]:
             pairs.add(p[i])

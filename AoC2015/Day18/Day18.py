@@ -23,6 +23,7 @@ def run(on, size, steps, stuck=False):
     e = size - 1
     corners = {(0, 0), (0, e), (e, 0), (e, e)} if stuck else set()
     on = on | corners
+    # play the rounds, keeping the stuck corners lit
     for _ in range(steps):
         on = step(on, size) | corners
     return len(on)

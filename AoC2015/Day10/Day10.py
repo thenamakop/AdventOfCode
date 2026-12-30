@@ -14,6 +14,7 @@ def look_and_say(s):
     return "".join(str(len(list(run))) + digit for digit, run in groupby(s))
 
 
+# read the string aloud 40 times over
 for _ in range(40):
     s = look_and_say(s)
 p1 = len(s)

@@ -12,6 +12,7 @@ def splits(n, total):
     if n == 1:
         yield (total,)
         return
+    # give the first ingredient some spoons and share the rest among the others
     for i in range(total + 1):
         for rest in splits(n - 1, total - i):
             yield (i,) + rest
@@ -21,6 +22,7 @@ def best(items, calories=None):
     # try every way of sharing out the 100 spoons
     for amounts in splits(len(items), 100):
         totals = [max(0, sum(a * p for a, p in zip(amounts, column))) for column in zip(*items)]
+        # part 2 throws out any recipe with the wrong calories
         if calories and totals[4] != calories:
             continue
         top = max(top, prod(totals[:4]))

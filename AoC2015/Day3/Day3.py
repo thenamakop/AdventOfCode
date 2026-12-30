@@ -21,6 +21,7 @@ pos = [[0, 0], [0, 0]]
 visited2 = {(0, 0)}
 for i, m in enumerate(moves):
     dx, dy = dirs[m]
+    # even moves are Santa's, odd moves are the robot's
     p = pos[i % 2]
     p[0] += dx
     p[1] += dy

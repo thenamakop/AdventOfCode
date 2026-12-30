@@ -42,6 +42,7 @@ assert fewest([("e", "H"), ("e", "O")] + example, "HOH") == 3
 assert fewest([("e", "H"), ("e", "O")] + example, "HOHOHO") == 6
 
 with open("input.txt") as f:
+    # the swap rules come first, then the long molecule
     top, mol = f.read().strip().split("\n\n")
 rules = [line.split(" => ") for line in top.splitlines()]
 

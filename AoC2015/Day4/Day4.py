@@ -16,6 +16,7 @@ def mine(zeroes, start=1):
     return n
 
 
+# five zeroes first
 p1 = mine(5)
 # a six-zero hash also starts with five, so part 2 can pick up where part 1 stopped
 p2 = mine(6, p1)

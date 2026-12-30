@@ -11,6 +11,7 @@ with open("input.txt") as f:
         a, _, b, _, d = line.split()
         dist[a, b] = dist[b, a] = int(d)
 
+# collect every town name once
 places = {p for pair in dist for p in pair}
 # length of every possible route
 totals = [

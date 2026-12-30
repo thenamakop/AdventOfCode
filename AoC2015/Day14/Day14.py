@@ -9,6 +9,7 @@ def parse(text):
     return [tuple(map(int, re.findall(r"\d+", line))) for line in text.strip().splitlines()]
 
 def distance(deer, t):
+    # each reindeer flies fast for a bit, then has to rest
     speed, fly, rest = deer
     # whole fly-and-rest rounds, then whatever time is left over
     full, left = divmod(t, fly + rest)

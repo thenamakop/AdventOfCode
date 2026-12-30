@@ -23,6 +23,7 @@ def find(match):
     return hits[0]
 
 def ranged(k, v):
+    # part 2: these readings only tell us "more than"
     if k in ("cats", "trees"):
         return v > reading[k]
     if k in ("pomeranians", "goldfish"):

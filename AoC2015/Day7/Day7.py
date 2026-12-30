@@ -26,8 +26,10 @@ def run(wires):
         return cache[x]
 
     def evaluate(parts):
+        # the wire is just fed by a number or another wire
         if len(parts) == 1:
             return signal(parts[0])
+        # only one two-word form exists: NOT, which flips all the bits
         if len(parts) == 2:
             return ~signal(parts[1]) & 0xFFFF
         a, op, b = parts

@@ -7,6 +7,7 @@ from itertools import combinations
 from math import prod
 
 def can_split(weights, target, groups):
+    # the last group is whatever is left, so it just has to weigh the right amount
     if groups == 1:
         return sum(weights) == target
     for n in range(1, len(weights)):

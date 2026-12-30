@@ -16,6 +16,7 @@ for line in lines:
     # visit every light inside the rectangle
     for x in range(x1, x2 + 1):
         for y in range(y1, y2 + 1):
+            # on, off or toggle: part 1 switches it, part 2 changes how bright it is
             if line.startswith("turn on"):
                 lit[x][y] = True
                 bright[x][y] += 1

@@ -9,6 +9,7 @@ def fits(sizes, total):
     return [c for n in range(1, len(sizes) + 1) for c in combinations(sizes, n) if sum(c) == total]
 
 def fewest(ways):
+    # the smallest number of containers that works
     low = min(map(len, ways))
     return sum(len(w) == low for w in ways)
 

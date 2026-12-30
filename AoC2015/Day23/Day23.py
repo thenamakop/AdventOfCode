@@ -10,6 +10,7 @@ def run(program, a=0):
         # read the instruction and decide which line to go to next
         op, x, *rest = program[i].replace(",", "").split()
         step = 1
+        # halve, triple or add one to a register; the rest are jumps
         if op == "hlf":
             reg[x] //= 2
         elif op == "tpl":

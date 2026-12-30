@@ -10,6 +10,7 @@ def parse(text):
     gains = {}
     for line in text.strip().splitlines():
         a, sign, n, b = re.match(r"(\w+) would (gain|lose) (\d+) .* next to (\w+)\.", line).groups()
+        # a "lose" is just a negative gain
         gains[a, b] = int(n) if sign == "gain" else -int(n)
     return gains
 
@@ -22,6 +23,7 @@ def best(gains):
         seat = (first,) + order
         score = 0
         for i in range(len(seat)):
+            # each person next to their neighbour, wrapping round the table
             a, b = seat[i], seat[(i + 1) % len(seat)]
             score += gains.get((a, b), 0) + gains.get((b, a), 0)
         if top is None or score > top:

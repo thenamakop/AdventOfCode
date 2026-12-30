@@ -14,6 +14,7 @@ rings = [(25, 1, 0), (50, 2, 0), (100, 3, 0), (20, 0, 1), (40, 0, 2), (80, 0, 3)
 def wins(me, boss):
     hp, dmg, arm = me
     bhp, bdmg, barm = boss
+    # every blow does at least 1 damage
     hit = max(1, dmg - barm)
     taken = max(1, bdmg - arm)
     # -(-a // b) rounds up; going first means a tie is mine
@@ -22,6 +23,7 @@ def wins(me, boss):
 
 def loadouts():
     ringsets = [c for n in range(3) for c in combinations(rings, n)]
+    # every possible shopping basket: its cost, damage and armour
     for weapon, armor, rs in product(weapons, armors, ringsets):
         yield tuple(map(sum, zip(weapon, armor, *rs)))
 

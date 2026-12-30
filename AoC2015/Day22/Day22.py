@@ -12,6 +12,7 @@ spells = {"missile": (53, 4, 0), "drain": (73, 2, 2), "shield": (113, 0, 0),
           "poison": (173, 0, 0), "recharge": (229, 0, 0)}
 
 def tick(mana, boss, shield, poison, recharge):
+    # effects that are still running act first
     if poison:
         boss -= 3
     if recharge:
@@ -53,6 +54,7 @@ def least_mana(hp, mana, boss, attack, hard=0):
                 heappush(queue, (spent + cost, hp, m, 0, 0, 0, 0))
                 continue
             h = hp + heal - max(1, attack - armor)
+            # only keep this future if we survive the boss's hit
             if h > 0:
                 heappush(queue, (spent + cost, h, m, b, s, p, r))
 

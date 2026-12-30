@@ -18,6 +18,7 @@ def no_red(x):
     if isinstance(x, list):
         return sum(no_red(i) for i in x)
     if isinstance(x, dict):
+        # an object containing "red" is ignored completely
         if "red" in x.values():
             return 0
         return sum(no_red(i) for i in x.values())

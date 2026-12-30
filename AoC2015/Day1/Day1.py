@@ -11,6 +11,7 @@ basement = None
 
 # "(" means up one floor, anything else means down one
 for pos, ch in enumerate(steps, start=1):
+    # climb or drop, and note the first step that takes us underground
     floor += 1 if ch == "(" else -1
     if basement is None and floor < 0:
         basement = pos
