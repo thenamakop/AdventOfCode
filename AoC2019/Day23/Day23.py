@@ -9,7 +9,9 @@ from collections import defaultdict
 def run(program):
     mem = defaultdict(int, enumerate(program))
     at = base = 0
+    # the mini computer: the last two digits of each instruction say what to do
     while (op := mem[at] % 100) != 99:
+        # work out which memory slot a value lives in
         def where(n):
             mode = mem[at] // 10 ** (n + 1) % 10
             if mode == 1:
@@ -32,6 +34,7 @@ def run(program):
             base += read(1)
             at += 2
         else:
+            # everything else takes two values: add, multiply or compare
             a, b = read(1), read(2)
             if op == 1:
                 result = a + b
@@ -72,6 +75,7 @@ def network(program):
             busy = busy or bool(incoming or output)
             unsent[address] += output
             while len(unsent[address]) >= 3:
+                # every message is an address followed by two numbers
                 to, x, y = unsent[address][:3]
                 del unsent[address][:3]
                 if to == 255:

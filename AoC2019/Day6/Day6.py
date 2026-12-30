@@ -16,6 +16,7 @@ def chain(parent, body):
     return path
 
 def total_orbits(parent):
+    # every object counts one for each thing above it
     return sum(len(chain(parent, body)) for body in parent)
 
 def transfers(parent):

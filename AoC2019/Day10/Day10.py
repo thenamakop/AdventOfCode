@@ -22,12 +22,14 @@ def directions(rocks, home):
     return seen
 
 def station(rocks):
+    # the best spot is the one that sees the most different directions
     best = max(rocks, key=lambda r: len(directions(rocks, r)))
     return best, len(directions(rocks, best))
 
 def vaporised(rocks, home):
     order = []
     for (dx, dy), line in directions(rocks, home).items():
+        # which way the laser points to hit this rock
         angle = atan2(dx, -dy) % tau  # zero is up, growing clockwise
         # nearer rocks get zapped first; hidden ones wait for the next spin
         for turn, (_, x, y) in enumerate(sorted(line)):

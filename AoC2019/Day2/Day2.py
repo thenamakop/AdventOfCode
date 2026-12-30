@@ -16,6 +16,7 @@ def run(program):
     return mem
 
 def output(program, noun, verb):
+    # put our two chosen numbers into slots 1 and 2, then run
     return run([program[0], noun, verb] + program[3:])[0]
 
 def find(program, target):

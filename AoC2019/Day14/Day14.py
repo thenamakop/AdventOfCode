@@ -25,6 +25,7 @@ def ore_for(reactions, fuel):
     todo = ["FUEL"]
     while todo:
         name = todo.pop()
+        # nothing owed, we have enough spare already
         if owed[name] <= 0:
             continue
         makes, inputs = reactions[name]

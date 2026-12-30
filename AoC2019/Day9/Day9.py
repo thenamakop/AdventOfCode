@@ -10,6 +10,7 @@ def run(program, value=0):
     mem = defaultdict(int, enumerate(program))
     at = base = 0
     printed = []
+    # the mini computer: the last two digits of each instruction say what to do
     while (op := mem[at] % 100) != 99:
         # work out which memory slot this instruction is talking about
         def where(n):
@@ -34,6 +35,7 @@ def run(program, value=0):
             base += read(1)
             at += 2
         else:
+            # everything else takes two values: add, multiply or compare
             a, b = read(1), read(2)
             if op == 1:
                 result = a + b

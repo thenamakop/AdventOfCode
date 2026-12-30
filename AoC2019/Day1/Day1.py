@@ -4,6 +4,7 @@
 # each new lot of fuel until it stops being positive.
 
 def fuel(mass):
+    # the puzzle's recipe for how much fuel a lump of this weight needs
     return mass // 3 - 2
 
 def all_fuel(mass):

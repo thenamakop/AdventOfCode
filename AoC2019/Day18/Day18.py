@@ -66,6 +66,7 @@ def collect(rows):
     best = {start: 0}
     heap = [(0, 0, start)]
     pushed = 0
+    # always carry on from the route with the fewest steps so far
     while heap:
         steps, _, state = heappop(heap)
         places, keys = state
@@ -86,6 +87,7 @@ def split(rows):
     y, x = next((y, row.index("@")) for y, row in enumerate(rows) if "@" in row)
     grid = [list(row) for row in rows]
     for dy, line in enumerate(["@#@", "###", "@#@"]):
+        # swap the middle 3 by 3 for four starting points and new walls
         grid[y - 1 + dy][x - 1:x + 2] = line
     return ["".join(row) for row in grid]
 

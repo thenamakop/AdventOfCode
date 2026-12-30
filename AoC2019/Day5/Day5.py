@@ -7,6 +7,7 @@ def run(program, value):
     mem = list(program)
     at = 0
     printed = []
+    # the mini computer: the last two digits of each instruction say what to do
     while (op := mem[at] % 100) != 99:
         # fetch a value: either the number itself, or whatever sits at that address
         def read(n):
@@ -24,6 +25,7 @@ def run(program, value):
         elif op in (5, 6):
             at = read(2) if (read(1) != 0) == (op == 5) else at + 3
         else:
+            # everything else takes two values: add, multiply or compare
             a, b = read(1), read(2)
             if op == 1:
                 result = a + b
@@ -50,6 +52,7 @@ assert [run(compare, n) for n in (7, 8, 9)] == [[999], [1000], [1001]]
 with open("input.txt") as f:
     program = [int(x) for x in f.read().split(",")]
 
+# all outputs but the last are self tests and should be zero
 *checks, code = run(program, 1)
 assert not any(checks)
 print("Part 1:", code)

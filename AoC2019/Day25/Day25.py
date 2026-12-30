@@ -26,11 +26,13 @@ class Droid:
         # run until the program wants input again, halts, or loops too long
         typed = iter(map(ord, line + "\n" if line else ""))
         mem, output = self.mem, []
+        # the mini computer: the last two digits of each instruction say what to do
         for _ in range(limit):
             op = mem[self.at] % 100
             if op == 99:
                 break
 
+            # work out which memory slot a value lives in
             def where(n):
                 mode = mem[self.at] // 10 ** (n + 1) % 10
                 if mode == 1:
@@ -53,6 +55,7 @@ class Droid:
                 self.base += mem[where(1)]
                 self.at += 2
             else:
+                # everything else takes two values: add, multiply or compare
                 a, b = mem[where(1)], mem[where(2)]
                 if op == 1:
                     result = a + b
@@ -77,6 +80,7 @@ def listed(text, heading):
     return [line[2:] for line in block.split("\n") if line.startswith("- ")]
 
 def safe(droid, item, doors):
+    # try picking it up on a spare copy first, in case it is a trap
     trial = droid.clone()
     trial.send("take " + item)
     return trial.alive and any(rooms(trial.clone().send(door)) for door in doors)

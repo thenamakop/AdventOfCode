@@ -13,7 +13,9 @@ def run(program, inputs=()):
     mem = defaultdict(int, enumerate(program))
     inputs = iter(inputs)
     at = base = 0
+    # the mini computer: the last two digits of each instruction say what to do
     while (op := mem[at] % 100) != 99:
+        # work out which memory slot a value lives in
         def where(n):
             mode = mem[at] // 10 ** (n + 1) % 10
             if mode == 1:
@@ -36,6 +38,7 @@ def run(program, inputs=()):
             base += read(1)
             at += 2
         else:
+            # everything else takes two values: add, multiply or compare
             a, b = read(1), read(2)
             if op == 1:
                 result = a + b
@@ -76,6 +79,7 @@ def walk(view):
             return moves
         heading = side
         length = 0
+        # go straight as far as the path lasts, counting squares
         while (x + dx, y + dy) in cells:
             x, y = x + dx, y + dy
             length += 1

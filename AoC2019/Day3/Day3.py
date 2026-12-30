@@ -11,6 +11,7 @@ def trace(wire):
     x = y = count = 0
     for move in wire.split(","):
         dx, dy = MOVES[move[0]]
+        # step along one square at a time, counting as we go
         for _ in range(int(move[1:])):
             x, y, count = x + dx, y + dy, count + 1
             # remember only the first time the wire passes this spot

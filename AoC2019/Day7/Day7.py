@@ -10,7 +10,9 @@ from itertools import permutations
 def run(program, inbox):
     mem = list(program)
     at = 0
+    # the mini computer: the last two digits of each instruction say what to do
     while (op := mem[at] % 100) != 99:
+        # fetch a value, either the number itself or what is at that address
         def read(n):
             x = mem[at + n]
             return x if mem[at] // 10 ** (n + 1) % 10 else mem[x]
@@ -26,6 +28,7 @@ def run(program, inbox):
         elif op in (5, 6):
             at = read(2) if (read(1) != 0) == (op == 5) else at + 3
         else:
+            # everything else takes two values: add, multiply or compare
             a, b = read(1), read(2)
             if op == 1:
                 result = a + b
@@ -53,6 +56,7 @@ def thrust(program, phases):
             signal = out
 
 def best(program, phases):
+    # try all the orders and keep the strongest signal
     return max(thrust(program, order) for order in permutations(phases))
 
 def parse(text):

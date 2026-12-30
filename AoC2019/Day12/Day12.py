@@ -27,6 +27,7 @@ def energy(axes, steps):
         moved.append((places, speeds))
     total = 0
     for moon in range(len(axes[0])):
+        # energy is how far out a moon is times how fast it moves
         potential = sum(abs(places[moon]) for places, _ in moved)
         kinetic = sum(abs(speeds[moon]) for _, speeds in moved)
         total += potential * kinetic
@@ -36,6 +37,7 @@ def period(start):
     still = [0] * len(start)
     places, speeds = step(start, still)
     count = 1
+    # keep stepping until this direction is back where it began
     while places != start or speeds != still:
         places, speeds = step(places, speeds)
         count += 1

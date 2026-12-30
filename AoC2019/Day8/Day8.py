@@ -8,6 +8,7 @@ def layers(digits, size):
     return [digits[i:i + size] for i in range(0, len(digits), size)]
 
 def checksum(digits, size):
+    # the layer with the fewest zeros
     layer = min(layers(digits, size), key=lambda l: l.count("0"))
     return layer.count("1") * layer.count("2")
 

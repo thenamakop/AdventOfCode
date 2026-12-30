@@ -14,6 +14,7 @@ def valid(number):
     return rising(number) and max(Counter(str(number)).values()) >= 2
 
 def strict(number):
+    # part 2: some digit must appear exactly twice, not three or more times
     return rising(number) and 2 in Counter(str(number)).values()
 
 assert valid(111111) and not valid(223450) and not valid(123789)

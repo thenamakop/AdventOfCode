@@ -6,6 +6,7 @@
 # then undo it with a modular inverse. The deck size is prime, so one exists.
 
 def one_shuffle(lines, size):
+    # a shuffle boils down to: new position = a times old position, plus b
     a, b = 1, 0
     for line in lines:
         word = line.split()[-1]
@@ -35,6 +36,7 @@ def position(lines, size, card):
 
 def card_at(lines, size, times, place):
     a, b = repeat(*one_shuffle(lines, size), times, size)
+    # run the sum backwards to find which card landed here
     return (place - b) * pow(a, -1, size) % size
 
 def check(steps, result):

@@ -12,7 +12,9 @@ BACK = {1: 2, 2: 1, 3: 4, 4: 3}
 def run(program, read_input):
     mem = defaultdict(int, enumerate(program))
     at = base = 0
+    # the mini computer: the last two digits of each instruction say what to do
     while (op := mem[at] % 100) != 99:
+        # work out which memory slot a value lives in
         def where(n):
             mode = mem[at] // 10 ** (n + 1) % 10
             if mode == 1:
@@ -35,6 +37,7 @@ def run(program, read_input):
             base += read(1)
             at += 2
         else:
+            # everything else takes two values: add, multiply or compare
             a, b = read(1), read(2)
             if op == 1:
                 result = a + b
@@ -69,6 +72,7 @@ def explore(program):
             if ahead in open_cells or ahead in walls:
                 continue
             reply = send(move)
+            # 0 means we bumped a wall, 2 means we found the oxygen
             if reply == 0:
                 walls.add(ahead)
                 continue

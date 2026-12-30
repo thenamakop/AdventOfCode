@@ -23,7 +23,9 @@ def run(program, inputs):
     mem = defaultdict(int, enumerate(program))
     inputs = iter(inputs)
     at = base = 0
+    # the mini computer: the last two digits of each instruction say what to do
     while (op := mem[at] % 100) != 99:
+        # work out which memory slot a value lives in
         def where(n):
             mode = mem[at] // 10 ** (n + 1) % 10
             if mode == 1:
@@ -46,6 +48,7 @@ def run(program, inputs):
             base += read(1)
             at += 2
         else:
+            # everything else takes two values: add, multiply or compare
             a, b = read(1), read(2)
             if op == 1:
                 result = a + b
@@ -60,6 +63,7 @@ def run(program, inputs):
             at += 4
 
 def jumps(script, ground):
+    # a to i are what the droid sees ahead; T and J start off false
     values = dict(zip("ABCDEFGHI", ground), T=False, J=False)
     for line in script.split("\n"):
         op, x, y = line.split()

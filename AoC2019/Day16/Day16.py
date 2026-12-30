@@ -23,6 +23,7 @@ def phase(digits):
 
 def first_eight(signal):
     digits = [int(c) for c in signal]
+    # run the 100 rounds, then read the first eight digits
     for _ in range(100):
         digits = phase(digits)
     return "".join(map(str, digits[:8]))
@@ -30,6 +31,7 @@ def first_eight(signal):
 def message(signal):
     offset = int(signal[:7])
     length = len(signal) * 10000
+    # the shortcut below only works for the back half of the signal
     assert offset >= length // 2
     tail = [int(signal[i % len(signal)]) for i in range(length - 1, offset - 1, -1)]
     for _ in range(100):

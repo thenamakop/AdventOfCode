@@ -21,6 +21,7 @@ def parse(text):
         for x in range(width):
             if mark(x, y) != ".":
                 continue
+            # an open square; check whether a two letter label sits next to it
             floor.add((x, y))
             for dx, dy in STEPS:
                 near = mark(x + dx, y + dy), mark(x + 2 * dx, y + 2 * dy)
@@ -36,6 +37,7 @@ def parse(text):
         a, b = ends
         for here, there in ((a, b), (b, a)):
             x, y = here
+            # portals on the outside edge take us up, inside ones take us down
             outer = x in (2, width - 3) or y in (2, len(rows) - 3)
             jumps[here] = there, -1 if outer else 1
     return floor, jumps, labels["AA"][0], labels["ZZ"][0]
