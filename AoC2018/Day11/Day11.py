@@ -6,6 +6,7 @@
 
 def power(x, y, serial):
     rack = x + 10
+    # the recipe from the puzzle: keep the hundreds digit, take away 5
     return (rack * y + serial) * rack // 100 % 10 - 5
 
 def table(serial):
@@ -30,6 +31,7 @@ def best(sums, size):
     return found
 
 def best_any(sums):
+    # try every square size
     return max(best(sums, size) + (size,) for size in range(1, 301))
 
 assert power(3, 5, 8) == 4

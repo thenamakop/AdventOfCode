@@ -12,6 +12,7 @@ def checksum(ids):
     return sum(2 in c for c in counts) * sum(3 in c for c in counts)
 
 def common_letters(ids):
+    # try ignoring each letter position in turn
     for i in range(len(ids[0])):
         seen = set()
         for box in ids:

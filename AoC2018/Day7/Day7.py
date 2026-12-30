@@ -8,6 +8,7 @@ import re
 
 def parse(text):
     waiting = {}
+    # note what has to happen before each step
     for first, then in re.findall(r"Step (\w) .* step (\w)", text):
         waiting.setdefault(first, set())
         waiting.setdefault(then, set()).add(first)
@@ -26,6 +27,7 @@ def build_time(waiting, workers, base):
     now = 0
     while len(done) < len(waiting):
         for step in sorted(waiting):
+            # a step can start once everything before it is finished
             ready = step not in done and step not in running and waiting[step] <= done
             if ready and len(running) < workers:
                 running[step] = now + base + ord(step) - ord("A") + 1

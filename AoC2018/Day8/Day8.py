@@ -22,6 +22,7 @@ def value(node):
     if not kids:
         return sum(meta)
     worth = [value(kid) for kid in kids]
+    # the extra numbers say which children to count
     return sum(worth[i - 1] for i in meta if 0 < i <= len(worth))
 
 example = parse("2 3 0 3 10 11 12 1 1 0 1 99 2 1 1 2")

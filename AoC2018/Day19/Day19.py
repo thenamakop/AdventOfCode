@@ -35,6 +35,7 @@ def parse(text):
 def run(bound, program, start=0, stop=None):
     r = [start, 0, 0, 0, 0, 0]
     ip = 0
+    # run until we jump off the end of the program
     while 0 <= ip < len(program) and ip != stop:
         # one register keeps track of which line we are on
         r[bound] = ip

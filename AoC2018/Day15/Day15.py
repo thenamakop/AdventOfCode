@@ -51,6 +51,7 @@ def fight(text, elf_power=3, no_losses=False):
             in_range = {near for p in enemies for near in around(p)}
             # not next to an enemy yet, so take one step closer
             if spot not in in_range:
+                # find the first step towards the closest enemy
                 step = next_step(spot, in_range, floor - units.keys())
                 if step:
                     del units[spot]
@@ -70,6 +71,7 @@ def fight(text, elf_power=3, no_losses=False):
 
 def rescue(text):
     power = 4
+    # give the elves more strength until none of them die
     while (outcome := fight(text, power, True)) is None:
         power += 1
     return outcome

@@ -22,9 +22,11 @@ def sleep_log(lines):
     return asleep
 
 def answer(asleep, guard):
+    # guard number times their sleepiest minute
     return guard * asleep[guard].most_common(1)[0][0]
 
 def sleepiest(asleep):
+    # first pick: whoever slept the most in total
     return answer(asleep, max(asleep, key=lambda g: sum(asleep[g].values())))
 
 def most_regular(asleep):

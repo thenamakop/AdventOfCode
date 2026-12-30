@@ -10,6 +10,7 @@ def parse(text):
     return [tuple(map(int, re.findall(r"-?\d+", line))) for line in text.strip().splitlines()]
 
 def at(points, t):
+    # where every point is after t seconds
     return {(x + dx * t, y + dy * t) for x, y, dx, dy in points}
 
 def height(dots):

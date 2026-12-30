@@ -32,6 +32,7 @@ def pour(clay):
             continue
 
         row, falls = [x], []
+        # spread left and right until hitting a wall or a drop
         for side in (-1, 1):
             end = x
             while (end + side, y) not in solid:

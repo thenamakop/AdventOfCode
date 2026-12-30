@@ -27,6 +27,7 @@ def move(cart, track):
     elif piece == "\\":
         dx, dy = dy, dx
     elif piece == "+":
+        # at crossroads: left, straight, right, then repeat
         choice = cart["turns"] % 3
         if choice == 0:  # left
             dx, dy = dy, -dx
@@ -46,6 +47,7 @@ def run(text):
             move(cart, track)
             spot = cart["x"], cart["y"]
             hit = [c for c in carts if (c["x"], c["y"]) == spot and not c.get("dead")]
+            # two carts on one spot is a crash
             if len(hit) > 1:
                 first = first or spot
                 for c in hit:

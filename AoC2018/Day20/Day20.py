@@ -31,6 +31,7 @@ def distances(links):
     dist = {(0, 0): 0}
     queue = [(0, 0)]
     for room in queue:  # grows while we walk it
+        # rooms we reach for the first time are one door further
         for other in links[room]:
             if other not in dist:
                 dist[other] = dist[room] + 1

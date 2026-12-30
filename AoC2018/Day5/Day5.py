@@ -16,6 +16,7 @@ def react(polymer):
 
 def shortest(polymer):
     polymer = react(polymer)
+    # remove one letter type at a time and see which gives the shortest result
     return min(len(react(c for c in polymer if c.lower() != letter))
                for letter in set(polymer.lower()))
 

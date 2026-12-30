@@ -33,6 +33,7 @@ def total_far(plants, rules, generations):
         after = step(plants, rules)
         # same picture as last time, only shifted: jump to the end
         if shape(after) == shape(plants):
+            # how far the pattern shifts each generation
             slide = min(after) - min(plants)
             return sum(after) + slide * len(after) * (generations - done)
         plants = after

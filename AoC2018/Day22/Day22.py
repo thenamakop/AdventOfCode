@@ -19,6 +19,7 @@ def cave(depth, target):
         elif x == 0:
             index = y * 48271
         else:
+            # most squares depend on the ones to the left and above
             index = erosion(x - 1, y) * erosion(x, y - 1)
         return (index + depth) % 20183
 
@@ -38,6 +39,7 @@ def rescue(depth, target):
         time, state = heappop(queue)
         if state == goal:
             return time
+        # we already found a quicker way here
         if time > best[state]:
             continue
         x, y, tool = state

@@ -32,6 +32,7 @@ def after_minutes(grid, minutes):
     history = []
     for minute in range(minutes):
         key = "".join(grid)
+        # we have seen this exact map before, so it now repeats
         if key in seen:
             start = seen[key]
             return value(history[start + (minutes - start) % (minute - start)])

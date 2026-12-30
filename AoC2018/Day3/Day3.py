@@ -23,6 +23,7 @@ def shared(claims):
 
 def untouched(claims):
     counts = fabric(claims)
+    # the one claim where no square is shared
     return next(c[0] for c in claims if all(counts[s] == 1 for s in squares(c)))
 
 example = parse("#1 @ 1,3: 4x4\n#2 @ 3,1: 4x4\n#3 @ 5,5: 2x2")

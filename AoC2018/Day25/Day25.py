@@ -9,6 +9,7 @@ def constellations(points):
     left = set(points)
     count = 0
     while left:
+        # a point nobody has claimed starts a new group
         count += 1
         todo = [left.pop()]
         while todo:

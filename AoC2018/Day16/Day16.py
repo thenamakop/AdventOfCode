@@ -52,6 +52,7 @@ for before, instruction, after in samples:
 
 codes = {}
 while len(codes) < 16:
+    # find a number with only one possible meaning left
     code = next(c for c in options if c not in codes and len(options[c]) == 1)
     codes[code] = name = options[code].pop()
     for others in options.values():

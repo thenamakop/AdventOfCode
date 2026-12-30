@@ -26,6 +26,7 @@ def largest_area(points):
             away = distances(points, x, y)
             # a square that is equally close to two points belongs to nobody
             nearest = min(away)
+            # a tie, so skip it
             if away.count(nearest) > 1:
                 continue
             owner = away.index(nearest)
@@ -37,6 +38,7 @@ def largest_area(points):
 
 def safe_region(points, limit):
     xs, ys = box(points)
+    # look a bit beyond the outermost points
     pad = limit // len(points)
     return sum(sum(distances(points, x, y)) < limit
                for x in range(xs[0] - pad, xs[-1] + pad + 1)

@@ -16,6 +16,7 @@ def grow():
             yield board
         board.append(total % 10)
         yield board
+        # each elf moves forward by their current score plus one
         a = (a + 1 + board[a]) % len(board)
         b = (b + 1 + board[b]) % len(board)
 

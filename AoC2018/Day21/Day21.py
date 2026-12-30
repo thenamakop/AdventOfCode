@@ -22,6 +22,7 @@ def values(program):
 def last_new(numbers):
     seen = set()
     for n in numbers:
+        # the numbers have started repeating
         if n in seen:
             return last
         seen.add(n)

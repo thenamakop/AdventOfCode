@@ -51,6 +51,7 @@ def fight(groups, boost=0):
         for i in sorted(targets, key=lambda i: -groups[i]["initiative"]):
             attacker, defender = groups[i], groups[targets[i]]
             if attacker["units"] > 0:
+                # only whole units die
                 lost = min(defender["units"], damage(attacker, defender) // defender["hp"])
                 defender["units"] -= lost
                 killed += lost
@@ -66,6 +67,7 @@ def smallest_boost(groups):
     boost = 1
     while True:
         winner, left = fight(groups, boost)
+        # the immune system finally won
         if winner == 0:
             return left
         boost += 1

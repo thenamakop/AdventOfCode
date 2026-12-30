@@ -25,6 +25,7 @@ def best_point(bots):
     queue = [(-len(bots), 0, size, corner)]
     while queue:
         _, dist, size, (x, y, z) = heappop(queue)
+        # the box has shrunk to a single point, which is our answer
         if size == 1:
             return dist
         half = size // 2
