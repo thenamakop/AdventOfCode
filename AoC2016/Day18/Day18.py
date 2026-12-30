@@ -7,6 +7,7 @@ def rows(row, count):
         yield row
         # all four trap rules come down to "left and right differ"
         wide = "." + row + "."
+        # work out the next row from the current one
         row = "".join("^" if a != b else "." for a, b in zip(wide, wide[2:]))
 
 def safe(first, count):

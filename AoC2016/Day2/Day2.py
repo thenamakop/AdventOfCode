@@ -11,6 +11,7 @@ def code(lines, pad):
     for line in lines:
         for m in line:
             dr, dc = moves[m]
+            # ignore a move that would slide off the keypad
             if (r + dr, c + dc) in keys:
                 r, c = r + dr, c + dc
         out += keys[r, c]

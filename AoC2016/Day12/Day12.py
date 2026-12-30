@@ -9,6 +9,7 @@ def run(lines, c=0):
         return regs[x] if x in regs else int(x)
 
     i = 0
+    # follow the instructions until we run past the last one
     while i < len(code):
         op, x, *y = code[i]
         if op == "cpy":

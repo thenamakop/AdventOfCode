@@ -14,6 +14,7 @@ def parse(lines):
     return nodes
 
 def viable(nodes):
+    # pairs where the first one's data would fit in the second one's spare room
     return sum(0 < a[1] <= b[2] for a, b in permutations(nodes.values(), 2))
 
 # only the empty node matters: slide it around until the goal data reaches 0,0

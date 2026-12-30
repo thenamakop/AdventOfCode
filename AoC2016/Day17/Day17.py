@@ -16,6 +16,7 @@ def paths(code):
                 yield path
                 continue
             locks = md5((code + path).encode()).hexdigest()
+            # a door is open if its letter is b to f and there is a room behind it
             for (step, dx, dy), lock in zip(DOORS, locks):
                 if lock in "bcdef" and 0 <= x + dx <= 3 and 0 <= y + dy <= 3:
                     nxt.append((x + dx, y + dy, path + step))

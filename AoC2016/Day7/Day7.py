@@ -10,6 +10,7 @@ aba = re.compile(r"(?=(.)(?!\1)(.)\1)")
 
 def split(ip):
     parts = re.split(r"[\[\]]", ip)
+    # text outside the brackets, then text inside them
     return parts[::2], parts[1::2]
 
 def tls(ip):

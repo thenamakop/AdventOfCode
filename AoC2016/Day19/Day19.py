@@ -7,6 +7,7 @@ from collections import deque
 def next_one(elves):
     circle = deque(range(1, elves + 1))
     while len(circle) > 1:
+        # skip the elf whose turn it is, then remove the one after
         circle.rotate(-1)
         circle.popleft()
     return circle[0]
@@ -16,6 +17,7 @@ def across(elves):
     left = deque(range(1, elves // 2 + 1))
     right = deque(range(elves // 2 + 1, elves + 1))
     while len(left) + len(right) > 1:
+        # the elf opposite is out of the game
         right.popleft()
         if left:
             right.append(left.popleft())

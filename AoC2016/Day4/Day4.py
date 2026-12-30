@@ -11,6 +11,7 @@ def parse(line):
 
 def real(name, check):
     count = Counter(name.replace("-", ""))
+    # most used letters first, alphabetical when two are level
     top = sorted(count, key=lambda c: (-count[c], c))
     return "".join(top[:5]) == check
 
@@ -18,6 +19,7 @@ def total(rooms):
     return sum(sector for name, sector, check in rooms if real(name, check))
 
 def decrypt(name, sector):
+    # move every letter forward through the alphabet, wrapping after z
     return "".join(" " if c == "-" else chr((ord(c) - 97 + sector) % 26 + 97) for c in name)
 
 assert decrypt("qzmt-zixmtkozy-ivhz", 343) == "very encrypted name"

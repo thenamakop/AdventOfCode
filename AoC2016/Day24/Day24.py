@@ -29,6 +29,7 @@ def shortest(grid, home=False):
             for c, ch in enumerate(row) if ch.isdigit()}
     others = [ch for ch in gaps if ch != "0"]
     best = []
+    # add up the walk for every visiting order
     for order in permutations(others):
         route = ("0", *order, "0") if home else ("0", *order)
         best.append(sum(gaps[a][b] for a, b in zip(route, route[1:])))

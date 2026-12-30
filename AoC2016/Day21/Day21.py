@@ -5,6 +5,7 @@
 from itertools import permutations
 
 def turn(letters, right):
+    # slide the letters round the end
     cut = -right % len(letters)
     return letters[cut:] + letters[:cut]
 
@@ -12,6 +13,7 @@ def scramble(word, lines):
     s = list(word)
     for line in lines:
         w = line.split()
+        # work out which kind of instruction this is
         if w[0] == "swap":
             if w[1] == "position":
                 x, y = int(w[2]), int(w[5])

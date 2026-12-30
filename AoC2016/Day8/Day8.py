@@ -6,6 +6,7 @@ def run(lines, width=50, height=6):
     screen = [["."] * width for _ in range(height)]
     for line in lines:
         words = line.split()
+        # light up a block in the top left corner
         if words[0] == "rect":
             a, b = map(int, words[1].split("x"))
             for row in screen[:b]:
@@ -13,6 +14,7 @@ def run(lines, width=50, height=6):
             continue
         i = int(words[2].split("=")[1])
         n = int(words[4])
+        # slide a row right, with the end wrapping back to the start
         if words[1] == "row":
             screen[i] = screen[i][-n:] + screen[i][:-n]
         else:

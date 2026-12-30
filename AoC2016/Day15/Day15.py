@@ -14,6 +14,7 @@ def parse(lines):
 
 def first_time(discs):
     for t in count():
+        # every disc must be lined up at the moment the ball reaches it
         if all((start + t + i) % size == 0 for i, (size, start) in enumerate(discs, 1)):
             return t
 

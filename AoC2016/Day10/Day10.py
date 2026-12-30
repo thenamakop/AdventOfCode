@@ -10,6 +10,7 @@ def run(lines):
     rules = {}
     for line in lines:
         w = line.split()
+        # a chip handed to a bot at the start
         if w[0] == "value":
             chips["bot", int(w[5])].append(int(w[1]))
         else:
@@ -19,6 +20,7 @@ def run(lines):
     ready = [bot for bot in rules if len(chips[bot]) == 2]
     while ready:
         bot = ready.pop()
+        # this bot compares its two chips and passes them on
         low, high = sorted(chips[bot])
         seen[low, high] = bot[1]
         chips[bot] = []

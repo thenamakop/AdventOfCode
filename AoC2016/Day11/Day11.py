@@ -18,6 +18,7 @@ def parse(lines):
 
 def safe(pairs):
     powered = {gen for _, gen in pairs}
+    # a chip is fried if another generator is around and its own is not
     return all(chip == gen or chip not in powered for chip, gen in pairs)
 
 def moves(floor, pairs):
@@ -25,6 +26,7 @@ def moves(floor, pairs):
     for new in (floor - 1, floor + 1):
         if not 0 <= new <= 3:
             continue
+        # the lift can carry one or two things at a time
         for load in [*combinations(here, 1), *combinations(here, 2)]:
             moved = [list(pair) for pair in pairs]
             for i, j in load:
@@ -40,6 +42,7 @@ def fewest(pairs):
     seen = {start}
     todo = [start]
     steps = 0
+    # try every possible one move further each time round
     while goal not in seen:
         steps += 1
         nxt = []

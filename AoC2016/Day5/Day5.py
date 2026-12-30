@@ -21,6 +21,7 @@ def password(door):
 def by_position(door):
     out = [None] * 8
     for h in interesting(door):
+        # only positions 0 to 7 exist, and the first letter to land there stays
         pos = int(h[5], 16)
         if pos < 8 and out[pos] is None:
             out[pos] = h[6]

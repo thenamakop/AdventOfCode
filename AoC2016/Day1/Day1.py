@@ -6,6 +6,7 @@ def walk(text):
     x = y = 0
     dx, dy = 0, 1
     for move in text.split(", "):
+        # turn right or left before walking
         if move[0] == "R":
             dx, dy = dy, -dx
         else:

@@ -7,6 +7,7 @@ def possible(sides):
     return a + b > c
 
 def by_columns(rows):
+    # read down each column and cut it into groups of three
     return [col[i:i+3] for col in zip(*rows) for i in range(0, len(col), 3)]
 
 assert not possible((5, 10, 25))

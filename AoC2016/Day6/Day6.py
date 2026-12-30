@@ -5,6 +5,7 @@ from collections import Counter
 
 def decode(words, pick=0):
     # pick=0 is the most common letter in each column, -1 the least
+    # go down each column and pick one letter from it
     return "".join(Counter(col).most_common()[pick][0] for col in zip(*words))
 
 example = """eedadn drvtee eandsr raavrd atevrs tsrnev sdttsa rasrtv

@@ -6,6 +6,7 @@ def parse(lines):
 
 def lowest(ranges):
     ip = 0
+    # a gap before this range means we found a free address
     for low, high in ranges:
         if low > ip:
             break
@@ -15,6 +16,7 @@ def lowest(ranges):
 def allowed(ranges, top=2**32 - 1):
     ip = total = 0
     for low, high in ranges:
+        # count the free addresses before each blocked range
         total += max(0, low - ip)
         ip = max(ip, high + 1)
     return total + top + 1 - ip

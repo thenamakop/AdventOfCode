@@ -7,6 +7,7 @@ from itertools import islice
 
 def is_open(x, y, fav):
     n = x * x + 3 * x + 2 * x * y + y + y * y + fav
+    # an even number of 1s in binary means open space, odd means wall
     return bin(n).count("1") % 2 == 0
 
 # yields the new squares reached after 0 steps, 1 step, 2 steps...
@@ -16,6 +17,7 @@ def rings(fav):
     while todo:
         yield todo
         nxt = []
+        # step to each open neighbour we have not been to
         for x, y in todo:
             for a, b in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
                 if a >= 0 and b >= 0 and (a, b) not in seen and is_open(a, b, fav):

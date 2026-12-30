@@ -15,6 +15,7 @@ def run(lines, a=0):
     i = 0
     while i < len(code):
         # "a += b * d" written as two nested counting loops, far too slow for 12 eggs
+        # skip the slow counting loop and just multiply
         if code[i:i + 6] == MULTIPLY:
             regs["a"] += regs["b"] * regs["d"]
             regs["c"] = regs["d"] = 0
@@ -30,6 +31,7 @@ def run(lines, a=0):
         elif op == "dec":
             if x in regs:
                 regs[x] -= 1
+        # change another instruction while the program is running
         elif op == "tgl":
             t = i + value(x)
             if 0 <= t < len(code):

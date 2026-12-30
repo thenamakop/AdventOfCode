@@ -9,6 +9,7 @@ marker = re.compile(r"\((\d+)x(\d+)\)")
 def length(s, deep=False):
     total = i = 0
     while m := marker.search(s, i):
+        # a marker like (3x5) means repeat the next 3 characters 5 times
         size, times = map(int, m.groups())
         total += m.start() - i
         i = m.end() + size

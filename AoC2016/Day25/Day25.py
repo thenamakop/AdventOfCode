@@ -21,6 +21,7 @@ def signal(lines, a):
             regs[x] += 1
         elif op == "dec":
             regs[x] -= 1
+        # send one digit out and wait until the next is asked for
         elif op == "out":
             yield value(x)
         elif value(x):

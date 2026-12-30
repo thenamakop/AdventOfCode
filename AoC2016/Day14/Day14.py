@@ -9,6 +9,7 @@ from hashlib import md5
 @cache
 def digest(text, stretch):
     h = md5(text.encode()).hexdigest()
+    # scramble the result again and again to slow things down
     for _ in range(stretch):
         h = md5(h.encode()).hexdigest()
     return h
@@ -20,6 +21,7 @@ def last_key(salt, stretch=0):
         i += 1
         triple = re.search(r"(.)\1\1", digest(salt + str(i), stretch))
         if triple:
+            # a key needs the same character five times in one of the next 1000
             five = triple[1] * 5
             if any(five in digest(salt + str(j), stretch) for j in range(i + 1, i + 1001)):
                 found += 1
