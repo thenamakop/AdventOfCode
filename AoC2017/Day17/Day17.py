@@ -9,6 +9,7 @@ def after_last(step, last=2017):
     for n in range(1, last + 1):
         # walk forward round the circle, then put the new number after that spot
         pos = (pos + step) % len(ring) + 1
+        # slot the new number in
         ring.insert(pos, n)
     return ring[(pos + 1) % len(ring)]
 

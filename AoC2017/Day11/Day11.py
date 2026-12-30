@@ -13,6 +13,7 @@ def walk(path):
     for move in path.split(","):
         dx, dy, dz = steps[move]
         x, y, z = x + dx, y + dy, z + dz
+        # on a hex grid the distance is the biggest of the three numbers
         away.append(max(abs(x), abs(y), abs(z)))
     return away
 

@@ -4,6 +4,7 @@
 # Part 2 compares with the digit halfway round, which is just a bigger shift.
 
 def captcha(digits, ahead=1):
+    # a copy of the digits slid along, so partners sit side by side
     shifted = digits[ahead:] + digits[:ahead]
     # add up each digit that matches its partner
     return sum(int(a) for a, b in zip(digits, shifted) if a == b)

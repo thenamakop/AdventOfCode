@@ -31,6 +31,7 @@ def survivors(particles, ticks=1000):
     for _ in range(ticks):
         for p, v, a in alive:
             for i in range(3):
+                # speed changes first, then position
                 v[i] += a[i]
                 p[i] += v[i]
         spots = Counter(tuple(p) for p, v, a in alive)

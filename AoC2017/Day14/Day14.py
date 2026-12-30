@@ -20,6 +20,7 @@ def knot_hash(text):
 
 def used_squares(key):
     used = set()
+    # build the disk one row at a time
     for row in range(128):
         # turn the hash into 128 ones and zeroes, one per square
         bits = f"{int(knot_hash(f'{key}-{row}'), 16):0128b}"
@@ -39,6 +40,7 @@ def regions(used):
         while todo:
             r, c = todo.pop()
             for next_to in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+                # a used neighbour belongs to the same patch
                 if next_to in left:
                     left.remove(next_to)
                     todo.append(next_to)

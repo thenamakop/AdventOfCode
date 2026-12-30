@@ -13,6 +13,7 @@ def run(lines):
     regs = defaultdict(int)
     peak = 0
     for line in lines:
+        # each line: which number to change, how, and when
         name, way, amount, _, other, test, limit = line.split()
         # only do the change if the condition on the line is true
         if tests[test](regs[other], int(limit)):

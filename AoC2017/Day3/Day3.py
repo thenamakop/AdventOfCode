@@ -19,6 +19,7 @@ def spiral():
             dx, dy = -dy, dx
 
 def steps(square):
+    # walk the spiral until we reach that square
     x, y = next(islice(spiral(), square - 1, None))
     return abs(x) + abs(y)
 

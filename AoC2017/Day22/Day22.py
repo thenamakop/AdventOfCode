@@ -19,6 +19,7 @@ def infections(start, bursts, step=2):
         # look at the square we are on, turn, change it, step forward
         now = state.get(at, 0)
         facing *= turn[now]
+        # move this square on to its next condition
         state[at] = (now + step) % 4
         if state[at] == 2:
             count += 1

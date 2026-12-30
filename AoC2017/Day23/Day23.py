@@ -40,6 +40,7 @@ def composites(low, high, step):
                for n in range(low, high + 1, step))
 
 number = lambda line: int(code[line].split()[2])
+# read the start, end and step straight from the program
 low = first_b * number(4) - number(5)
 high = low - number(7)
 

@@ -7,6 +7,7 @@ def parse(text):
     pipes = {}
     for line in text.strip().split("\n"):
         left, right = line.split(" <-> ")
+        # list who each program is connected to
         pipes[int(left)] = [int(n) for n in right.split(", ")]
     return pipes
 

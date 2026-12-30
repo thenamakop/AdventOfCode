@@ -10,6 +10,7 @@ def quotients(rows):
     return sum(a // b for row in rows for a, b in permutations(row, 2) if a % b == 0)
 
 def checksum(rows):
+    # biggest minus smallest, row by row
     return sum(max(row) - min(row) for row in rows)
 
 assert checksum([[5, 1, 9, 5], [7, 5, 3], [2, 4, 6, 8]]) == 18

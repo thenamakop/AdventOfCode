@@ -9,6 +9,7 @@ def parse(text):
     rules = {}
     for i in range(2, len(words), 9):
         state = words[i]
+        # what to do when this state reads a 0 or a 1
         for value, j in ((0, i + 2), (1, i + 6)):
             write, move, after = words[j:j + 3]
             rules[state, value] = (int(write), 1 if move == "right" else -1, after)

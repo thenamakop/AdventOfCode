@@ -10,6 +10,7 @@ def clean(stream):
     return re.sub(r"<[^>]*>", "", re.sub(r"!.", "", stream))
 
 def trash(stream):
+    # add up how much rubbish there was
     return sum(map(len, re.findall(r"<([^>]*)>", re.sub(r"!.", "", stream))))
 
 def score(stream):

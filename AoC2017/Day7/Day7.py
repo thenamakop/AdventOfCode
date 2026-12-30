@@ -11,6 +11,7 @@ def parse(lines):
     weights, above = {}, {}
     for line in lines:
         name, weight, *held = re.findall(r"\w+", line)
+        # note each program's weight and who it is holding up
         weights[name] = int(weight)
         above[name] = held
     return weights, above

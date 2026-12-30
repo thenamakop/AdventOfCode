@@ -10,6 +10,7 @@ def judge(a, b, pairs):
         # make the next number on each side
         a = a * 16807 % 2147483647
         b = b * 48271 % 2147483647
+        # do the last 16 bits match?
         if a & 0xffff == b & 0xffff:
             count += 1
     return count
@@ -20,6 +21,7 @@ assert judge(65, 8921, 40_000_000) == 588
 def picky(value, factor, multiple):
     while True:
         value = value * factor % 2147483647
+        # only pass on values that divide neatly
         if value % multiple == 0:
             yield value
 

@@ -11,6 +11,7 @@ def dance(line, moves):
             n = int(move[1:])
             line = line[-n:] + line[:-n]
             continue
+        # the other two moves swap a pair, by position or by name
         a, b = move[1:].split("/")
         if move[0] == "x":
             i, j = int(a), int(b)

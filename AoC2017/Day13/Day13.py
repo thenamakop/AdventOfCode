@@ -6,6 +6,7 @@
 def parse(text):
     layers = []
     for line in text.strip().split("\n"):
+        # each layer: how deep it is and how far its scanner travels
         depth, size = line.split(": ")
         layers.append((int(depth), int(size)))
     return layers

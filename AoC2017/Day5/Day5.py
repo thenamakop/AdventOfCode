@@ -8,6 +8,7 @@ def steps(offsets, strange=False):
     # keep hopping until we jump outside the list
     while 0 <= i < len(jumps):
         jump = jumps[i]
+        # change the number we just used before moving
         jumps[i] += -1 if strange and jump >= 3 else 1
         i += jump
         count += 1

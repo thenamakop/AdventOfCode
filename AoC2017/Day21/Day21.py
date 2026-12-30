@@ -17,11 +17,13 @@ def parse(text):
 def pixels_on(rules, rounds):
     grid = [".#.", "..#", "###"]
     for _ in range(rounds):
+        # cut into 2x2 pieces if we can, otherwise 3x3
         n = 2 if len(grid) % 2 == 0 else 3
         bigger = []
         for top in range(0, len(grid), n):
             blocks = [rules[tuple(row[left:left + n] for row in grid[top:top + n])]
                       for left in range(0, len(grid), n)]
+            # glue the new pieces back side by side
             bigger += ["".join(parts) for parts in zip(*blocks)]
         grid = bigger
     return sum(row.count("#") for row in grid)

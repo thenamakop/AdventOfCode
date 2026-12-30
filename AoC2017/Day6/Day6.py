@@ -10,6 +10,7 @@ def reallocate(banks):
     while tuple(banks) not in seen:
         seen[tuple(banks)] = len(seen)
         i = banks.index(max(banks))
+        # empty the fullest bank and deal its blocks round one at a time
         blocks, banks[i] = banks[i], 0
         for k in range(1, blocks + 1):
             banks[(i + k) % len(banks)] += 1

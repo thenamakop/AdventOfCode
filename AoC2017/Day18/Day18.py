@@ -67,6 +67,7 @@ def times_sent(code):
                 reg[x] *= value(y[0])
             elif op == "mod":
                 reg[x] %= value(y[0])
+            # wait here if nothing has arrived yet
             elif op == "rcv":
                 if not queues[me]:
                     break
@@ -77,6 +78,7 @@ def times_sent(code):
             moved = True
         return moved
 
+    # take turns until both programs are stuck
     while run(0) | run(1):
         pass
     return sent[1]
