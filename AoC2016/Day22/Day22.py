@@ -9,6 +9,7 @@ def parse(lines):
     nodes = {}
     for line in lines:
         if line.startswith("/dev"):
+            # each node: where it is, how big, how full
             x, y, size, used, avail = map(int, re.findall(r"\d+", line)[:5])
             nodes[x, y] = (size, used, avail)
     return nodes
@@ -35,6 +36,7 @@ def fewest(nodes):
             for new in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
                 if new not in free:
                     continue
+                # if we move onto the data we want, the data hops into the old gap
                 state = (new, hole if new == goal else goal)
                 if state not in seen:
                     seen.add(state)

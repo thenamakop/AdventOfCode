@@ -3,6 +3,7 @@
 # Part 2 reads the same numbers down the columns, in groups of three.
 
 def possible(sides):
+    # shortest sides first
     a, b, c = sorted(sides)
     return a + b > c
 

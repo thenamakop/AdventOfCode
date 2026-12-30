@@ -24,6 +24,7 @@ def run(lines):
         low, high = sorted(chips[bot])
         seen[low, high] = bot[1]
         chips[bot] = []
+        # hand the low chip one way and the high chip the other
         for target, chip in zip(rules[bot], (low, high)):
             chips[target].append(chip)
             if target[0] == "bot" and len(chips[target]) == 2:

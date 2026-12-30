@@ -20,6 +20,7 @@ def scramble(word, lines):
             else:
                 x, y = s.index(w[2]), s.index(w[5])
             s[x], s[y] = s[y], s[x]
+        # flip a section back to front
         elif w[0] == "reverse":
             x, y = int(w[2]), int(w[4])
             s[x:y + 1] = s[x:y + 1][::-1]
@@ -35,6 +36,7 @@ def scramble(word, lines):
 
 # only 8! passwords, so try each one instead of undoing the steps
 def unscramble(target, lines):
+    # scramble every possible word until one gives the answer
     for guess in permutations(sorted(target)):
         word = "".join(guess)
         if scramble(word, lines) == target:

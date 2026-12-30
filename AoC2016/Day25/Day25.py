@@ -6,6 +6,7 @@ from itertools import count, islice
 
 # same machine as days 12 and 23, but it hands out whatever "out" sends
 def signal(lines, a):
+    # a is the number we are testing
     regs = {"a": a, "b": 0, "c": 0, "d": 0}
     code = [line.split() for line in lines]
 

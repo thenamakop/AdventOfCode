@@ -19,6 +19,7 @@ def last_key(salt, stretch=0):
     i = -1
     while found < 64:
         i += 1
+        # look for a character three times in a row
         triple = re.search(r"(.)\1\1", digest(salt + str(i), stretch))
         if triple:
             # a key needs the same character five times in one of the next 1000

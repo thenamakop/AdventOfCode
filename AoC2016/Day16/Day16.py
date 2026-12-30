@@ -4,6 +4,7 @@
 
 def fill(data, size):
     flip = str.maketrans("01", "10")
+    # keep growing until the disk is full
     while len(data) < size:
         # add a 0, then a copy that is reversed and has 0s and 1s swapped
         data += "0" + data[::-1].translate(flip)

@@ -6,6 +6,7 @@ import re
 from collections import Counter
 
 def parse(line):
+    # split the line into the scrambled name, room number and checksum
     name, sector, check = re.match(r"(.+)-(\d+)\[(\w+)\]", line).groups()
     return name, int(sector), check
 

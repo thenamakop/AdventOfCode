@@ -19,6 +19,7 @@ def allowed(ranges, top=2**32 - 1):
         # count the free addresses before each blocked range
         total += max(0, low - ip)
         ip = max(ip, high + 1)
+    # plus anything left above the last blocked range
     return total + top + 1 - ip
 
 example = parse(["5-8", "0-2", "4-7"])

@@ -21,6 +21,7 @@ def across(elves):
         right.popleft()
         if left:
             right.append(left.popleft())
+        # move elves across so the two halves stay balanced
         while len(left) < (len(left) + len(right)) // 2:
             left.append(right.popleft())
     return (left or right)[0]

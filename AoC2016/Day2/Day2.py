@@ -6,6 +6,7 @@ moves = {"U": (-1, 0), "D": (1, 0), "L": (0, -1), "R": (0, 1)}
 
 def code(lines, pad):
     keys = {(r, c): k for r, row in enumerate(pad) for c, k in enumerate(row) if k != " "}
+    # begin on the 5 button
     r, c = next(pos for pos, k in keys.items() if k == "5")
     out = ""
     for line in lines:

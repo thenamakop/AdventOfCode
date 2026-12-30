@@ -3,6 +3,7 @@
 # Part 2 is just many more rows.
 
 def rows(row, count):
+    # one row at a time
     for _ in range(count):
         yield row
         # all four trap rules come down to "left and right differ"

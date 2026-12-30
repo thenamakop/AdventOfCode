@@ -20,6 +20,7 @@ def tls(ip):
 def ssl(ip):
     outside, inside = split(ip)
     hyper = " ".join(inside)
+    # is the mirror-image pattern hiding inside any bracket?
     return any(b + a + b in hyper for part in outside for a, b in aba.findall(part))
 
 assert tls("abba[mnop]qrst")

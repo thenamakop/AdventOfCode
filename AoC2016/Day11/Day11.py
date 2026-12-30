@@ -17,12 +17,14 @@ def parse(lines):
     return [(chips[name], gens[name]) for name in chips]
 
 def safe(pairs):
+    # floors that have a generator on them
     powered = {gen for _, gen in pairs}
     # a chip is fried if another generator is around and its own is not
     return all(chip == gen or chip not in powered for chip, gen in pairs)
 
 def moves(floor, pairs):
     here = [(i, j) for i, pair in enumerate(pairs) for j in (0, 1) if pair[j] == floor]
+    # the lift goes one floor up or down
     for new in (floor - 1, floor + 1):
         if not 0 <= new <= 3:
             continue

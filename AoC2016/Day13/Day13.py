@@ -13,6 +13,7 @@ def is_open(x, y, fav):
 # yields the new squares reached after 0 steps, 1 step, 2 steps...
 def rings(fav):
     seen = {(1, 1)}
+    # start in the top left corner and spread outwards
     todo = [(1, 1)]
     while todo:
         yield todo

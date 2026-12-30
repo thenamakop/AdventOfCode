@@ -28,6 +28,7 @@ def run(lines, a=0):
         elif op == "inc":
             if x in regs:
                 regs[x] += 1
+        # counting down, ignored if it has been turned into nonsense
         elif op == "dec":
             if x in regs:
                 regs[x] -= 1

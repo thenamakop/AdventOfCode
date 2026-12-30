@@ -12,6 +12,7 @@ def run(lines, c=0):
     # follow the instructions until we run past the last one
     while i < len(code):
         op, x, *y = code[i]
+        # copy, add one, subtract one, or jump if not zero
         if op == "cpy":
             regs[y[0]] = value(x)
         elif op == "inc":

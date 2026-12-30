@@ -11,6 +11,7 @@ def length(s, deep=False):
     while m := marker.search(s, i):
         # a marker like (3x5) means repeat the next 3 characters 5 times
         size, times = map(int, m.groups())
+        # count the ordinary characters before the marker
         total += m.start() - i
         i = m.end() + size
         # part 2 only needs the length, so recurse instead of building the string

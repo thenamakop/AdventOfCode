@@ -17,12 +17,14 @@ def walk(text):
             yield x, y
 
 def away(text):
+    # where we ended up, counted in city blocks
     x, y = list(walk(text))[-1]
     return abs(x) + abs(y)
 
 def twice(text):
     seen = {(0, 0)}
     for x, y in walk(text):
+        # we have been on this corner before
         if (x, y) in seen:
             return abs(x) + abs(y)
         seen.add((x, y))

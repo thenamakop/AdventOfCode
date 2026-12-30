@@ -12,6 +12,7 @@ def paths(code):
     while todo:
         nxt = []
         for x, y, path in todo:
+            # reached the vault in the bottom right
             if (x, y) == (3, 3):
                 yield path
                 continue

@@ -13,6 +13,7 @@ def distances(grid, start):
     while todo:
         nxt = []
         for r, c in todo:
+            # found a numbered spot, note how far it was
             if grid[r][c].isdigit():
                 found[grid[r][c]] = steps
             for spot in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):

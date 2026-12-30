@@ -8,6 +8,7 @@ from itertools import count
 def interesting(door):
     for n in count():
         h = md5(f"{door}{n}".encode()).hexdigest()
+        # only hashes starting with five zeros count
         if h.startswith("00000"):
             yield h
 

@@ -3,6 +3,7 @@
 
 from collections import Counter
 
+# the words are stacked up and read column by column
 def decode(words, pick=0):
     # pick=0 is the most common letter in each column, -1 the least
     # go down each column and pick one letter from it

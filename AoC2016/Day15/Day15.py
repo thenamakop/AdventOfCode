@@ -8,6 +8,7 @@ from itertools import count
 def parse(lines):
     discs = []
     for line in lines:
+        # pull the disc's size and starting position out of the sentence
         _, size, _, start = map(int, re.findall(r"\d+", line))
         discs.append((size, start))
     return discs
