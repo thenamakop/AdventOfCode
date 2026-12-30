@@ -52,6 +52,7 @@ def affected(pulled, size):
 def fit(pulled, size):
     x, y = 0, size - 1
     while True:
+        # slide right until we are inside the beam
         while not pulled(x, y):
             x += 1
         if pulled(x + size - 1, y - size + 1):

@@ -57,9 +57,11 @@ def play(program):
     score = ball = paddle = 0
 
     def joystick():
+        # nudge the paddle towards the ball: -1, 0 or 1
         return (ball > paddle) - (ball < paddle)
 
     for x, y, tile in triples(run([2] + program[1:], joystick)):
+        # a special position that means "this is the score"
         if x == -1:
             score = tile
             continue

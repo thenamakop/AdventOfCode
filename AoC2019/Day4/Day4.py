@@ -7,6 +7,7 @@ from collections import Counter
 
 def rising(number):
     digits = str(number)
+    # digits never go down when reading left to right
     return list(digits) == sorted(digits)
 
 def valid(number):

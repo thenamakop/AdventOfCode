@@ -8,16 +8,19 @@ def run(program, value):
     at = 0
     printed = []
     while (op := mem[at] % 100) != 99:
+        # fetch a value: either the number itself, or whatever sits at that address
         def read(n):
             x = mem[at + n]
             return x if mem[at] // 10 ** (n + 1) % 10 else mem[x]
 
+        # 3 takes in a number, 4 prints one out
         if op == 3:
             mem[mem[at + 1]] = value
             at += 2
         elif op == 4:
             printed.append(read(1))
             at += 2
+        # 5 and 6 jump to another line if a value is, or isn't, zero
         elif op in (5, 6):
             at = read(2) if (read(1) != 0) == (op == 5) else at + 3
         else:

@@ -13,11 +13,13 @@ def trace(wire):
         dx, dy = MOVES[move[0]]
         for _ in range(int(move[1:])):
             x, y, count = x + dx, y + dy, count + 1
+            # remember only the first time the wire passes this spot
             steps.setdefault((x, y), count)
     return steps
 
 def crossings(first, second):
     a, b = trace(first), trace(second)
+    # spots that both wires go through
     both = a.keys() & b.keys()
     nearest = min(abs(x) + abs(y) for x, y in both)
     quickest = min(a[spot] + b[spot] for spot in both)

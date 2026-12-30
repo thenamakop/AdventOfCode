@@ -16,6 +16,7 @@ def directions(rocks, home):
     for x, y in rocks:
         dx, dy = x - home[0], y - home[1]
         if dx or dy:
+            # shrink the gap to its simplest form, so rocks in a straight line look the same
             step = gcd(dx, dy)
             seen.setdefault((dx // step, dy // step), []).append((step, x, y))
     return seen
@@ -28,6 +29,7 @@ def vaporised(rocks, home):
     order = []
     for (dx, dy), line in directions(rocks, home).items():
         angle = atan2(dx, -dy) % tau  # zero is up, growing clockwise
+        # nearer rocks get zapped first; hidden ones wait for the next spin
         for turn, (_, x, y) in enumerate(sorted(line)):
             order.append((turn, angle, x, y))
     return [(x, y) for *_, x, y in sorted(order)]

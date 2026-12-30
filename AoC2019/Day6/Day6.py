@@ -9,6 +9,7 @@ def parse(text):
 
 def chain(parent, body):
     path = []
+    # follow "orbits around" links back to the centre
     while body in parent:
         body = parent[body]
         path.append(body)
@@ -18,6 +19,7 @@ def total_orbits(parent):
     return sum(len(chain(parent, body)) for body in parent)
 
 def transfers(parent):
+    # the hops that are in one path but not the other
     return len(set(chain(parent, "YOU")) ^ set(chain(parent, "SAN")))
 
 example = "COM)B B)C C)D D)E E)F B)G G)H D)I E)J J)K K)L"

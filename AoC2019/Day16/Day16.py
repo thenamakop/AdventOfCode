@@ -13,6 +13,7 @@ def phase(digits):
     out = []
     for n in range(1, size + 1):
         total = 0
+        # add the stretches weighted +1, then below subtract the ones weighted -1
         for start in range(n - 1, size, 4 * n):
             total += totals[min(start + n, size)] - totals[start]
         for start in range(3 * n - 1, size, 4 * n):
@@ -32,6 +33,7 @@ def message(signal):
     assert offset >= length // 2
     tail = [int(signal[i % len(signal)]) for i in range(length - 1, offset - 1, -1)]
     for _ in range(100):
+        # each digit is just the running total from the end
         tail = [total % 10 for total in accumulate(tail)]
     return "".join(map(str, tail[::-1][:8]))
 

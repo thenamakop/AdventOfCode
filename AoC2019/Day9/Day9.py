@@ -11,6 +11,7 @@ def run(program, value=0):
     at = base = 0
     printed = []
     while (op := mem[at] % 100) != 99:
+        # work out which memory slot this instruction is talking about
         def where(n):
             mode = mem[at] // 10 ** (n + 1) % 10
             if mode == 1:
@@ -28,6 +29,7 @@ def run(program, value=0):
             at += 2
         elif op in (5, 6):
             at = read(2) if (read(1) != 0) == (op == 5) else at + 3
+        # move the starting point for "relative" addresses
         elif op == 9:
             base += read(1)
             at += 2

@@ -47,6 +47,7 @@ def run(program):
 
 def turn(computer, incoming):
     sent = []
+    # -1 means "no post for you"
     for value in incoming or [-1]:
         output = computer.send(value)
         while output is not None:
@@ -80,6 +81,7 @@ def network(program):
                 else:
                     queues[to] += [x, y]
         quiet = 0 if busy or any(queues) else quiet + 1
+        # everyone has gone silent, so wake computer 0 up
         if quiet == 2 and stored:
             if stored[1] == previous:
                 return first, previous

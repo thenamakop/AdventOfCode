@@ -53,6 +53,7 @@ def collect(rows):
             if spot.islower() and spot not in keys:
                 found.append((spot, steps))
                 continue
+            # a locked door stops us until we hold its key
             if spot.isupper() and spot.lower() not in keys:
                 continue
             for other, more in links[spot]:
@@ -73,6 +74,7 @@ def collect(rows):
         if steps > best[state]:
             continue
         for i, place in enumerate(places):
+            # go and fetch each key we can currently reach
             for key, more in reachable(place, keys):
                 after = (places[:i] + key + places[i + 1:], keys | {key})
                 if steps + more < best.get(after, float("inf")):

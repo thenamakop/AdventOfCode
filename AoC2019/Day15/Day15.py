@@ -63,6 +63,7 @@ def explore(program):
     oxygen = None
     trail = []
     while True:
+        # try each direction we haven't looked at yet
         for move, (dx, dy) in MOVES.items():
             ahead = place[0] + dx, place[1] + dy
             if ahead in open_cells or ahead in walls:
@@ -80,6 +81,7 @@ def explore(program):
         else:
             if not trail:
                 return open_cells, oxygen
+            # dead end: walk back the way we came
             move, place = trail.pop()
             send(BACK[move])
 

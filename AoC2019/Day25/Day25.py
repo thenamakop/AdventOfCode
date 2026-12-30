@@ -93,6 +93,7 @@ def explore(droid, text):
             if safe(droid, item, doors):
                 droid.send("take " + item)
                 carried.append(item)
+        # visit every room, then step back out
         for door in doors:
             if path and door == BACK[path[-1]]:
                 continue
@@ -117,6 +118,7 @@ def password(program):
     for item in carried:
         droid.send("drop " + item)
     for size in range(len(carried) + 1):
+        # try every bundle of items until the weight is right
         for items in combinations(carried, size):
             for item in items:
                 droid.send("take " + item)

@@ -13,6 +13,7 @@ def parse(text):
     return [list(axis) for axis in zip(*moons)]
 
 def step(places, speeds):
+    # each moon is pulled one notch towards every other moon
     speeds = [v + sum((other > p) - (other < p) for other in places)
               for p, v in zip(places, speeds)]
     return [p + v for p, v in zip(places, speeds)], speeds
@@ -41,6 +42,7 @@ def period(start):
     return count
 
 def repeats(axes):
+    # the first moment all three directions are back to the start together
     return lcm(*(period(axis) for axis in axes))
 
 first = parse("<x=-1, y=0, z=2>\n<x=2, y=-10, z=-7>\n<x=4, y=-8, z=8>\n<x=3, y=5, z=-1>")

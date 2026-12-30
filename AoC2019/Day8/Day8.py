@@ -13,6 +13,7 @@ def checksum(digits, size):
 
 def decode(digits, width, height):
     stacks = zip(*layers(digits, width * height))
+    # for each dot, the top-most colour that isn't see-through wins
     pixels = "".join(next(c for c in stack if c != "2") for stack in stacks)
     return layers(pixels, width)
 

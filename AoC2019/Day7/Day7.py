@@ -21,6 +21,7 @@ def run(program, inbox):
         elif op == 4:
             value = read(1)
             at += 2
+            # pause here and hand the number to the next amplifier
             yield value
         elif op in (5, 6):
             at = read(2) if (read(1) != 0) == (op == 5) else at + 3
@@ -44,6 +45,7 @@ def thrust(program, phases):
     signal = 0
     while True:
         for amp, inbox in zip(amps, inboxes):
+            # pass the signal down the line, round and round until they all stop
             inbox.append(signal)
             out = next(amp, None)
             if out is None:

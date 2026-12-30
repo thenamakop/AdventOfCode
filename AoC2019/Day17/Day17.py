@@ -56,6 +56,7 @@ def scaffold(view):
 
 def alignment(view):
     cells = scaffold(view)
+    # crossings are pieces with scaffold on all four sides
     return sum(x * y for x, y in cells
                if all((x + dx, y + dy) in cells for dx, dy in HEADINGS))
 
@@ -65,6 +66,7 @@ def walk(view):
     heading = "^>v<".index(mark)
     moves = []
     while True:
+        # turn whichever way the path goes, then walk to the end of it
         for turn, letter in ((1, "R"), (-1, "L")):
             side = (heading + turn) % 4
             dx, dy = HEADINGS[side]
@@ -84,6 +86,7 @@ def compress(moves, routines=(), main=()):
         return None
     if not moves:
         return list(main), list(routines)
+    # does the rest of the path start with a routine we already have?
     for name, routine in zip("ABC", routines):
         if moves[:len(routine)] == list(routine):
             found = compress(moves[len(routine):], routines, main + (name,))

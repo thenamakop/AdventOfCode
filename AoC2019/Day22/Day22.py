@@ -9,6 +9,7 @@ def one_shuffle(lines, size):
     a, b = 1, 0
     for line in lines:
         word = line.split()[-1]
+        # flip the deck, cut it, or deal it out in jumps
         if word == "stack":
             a, b = -a, -b - 1
         elif line.startswith("cut"):
@@ -21,6 +22,7 @@ def one_shuffle(lines, size):
 def repeat(a, b, times, size):
     total_a, total_b = 1, 0
     while times:
+        # double the number of shuffles each round instead of doing them one by one
         if times & 1:
             total_a, total_b = a * total_a % size, (a * total_b + b) % size
         a, b = a * a % size, (a * b + b) % size

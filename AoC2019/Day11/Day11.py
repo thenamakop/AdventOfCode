@@ -51,6 +51,7 @@ def paint(brain, start):
     under = start
     outputs = brain(lambda: panels.get((x, y), under))
     for colour in outputs:
+        # paint the square, then turn and move forward one
         panels[x, y] = colour
         under = 0  # only the very first panel can be white before painting
         if next(outputs):

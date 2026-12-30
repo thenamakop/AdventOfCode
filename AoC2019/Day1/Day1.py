@@ -8,6 +8,7 @@ def fuel(mass):
 
 def all_fuel(mass):
     total = 0
+    # the fuel needs fuel too, until the extra amount rounds down to nothing
     while (mass := fuel(mass)) > 0:
         total += mass
     return total

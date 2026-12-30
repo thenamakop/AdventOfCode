@@ -72,6 +72,7 @@ def jumps(script, ground):
     return values["J"]
 
 def damage(program, script, start):
+    # send our instructions to the droid as typed text
     typed = f"{script}\n{start}\n"
     output = list(run(program, map(ord, typed)))
     if output[-1] < 128:

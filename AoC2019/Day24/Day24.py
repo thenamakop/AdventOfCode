@@ -36,6 +36,7 @@ def nested(x, y, level):
 
 def minute(bugs, neighbours):
     counts = Counter(tile for bug in bugs for tile in neighbours(*bug))
+    # who is alive next minute
     return {tile for tile, count in counts.items()
             if count == 1 or (count == 2 and tile not in bugs)}
 

@@ -7,6 +7,7 @@
 def run(program):
     mem = list(program)
     at = 0
+    # follow instructions, four numbers at a time, until told to stop
     while mem[at] != 99:
         op, a, b, c = mem[at:at + 4]
         assert op in (1, 2)

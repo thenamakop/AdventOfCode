@@ -25,6 +25,7 @@ def parse(text):
             for dx, dy in STEPS:
                 near = mark(x + dx, y + dy), mark(x + 2 * dx, y + 2 * dy)
                 if all(letter.isupper() for letter in near):
+                    # read the two letters left to right, or top to bottom
                     name = "".join(near if dx + dy > 0 else near[::-1])
                     labels.setdefault(name, []).append((x, y))
 
@@ -50,6 +51,7 @@ def shortest(maze, levels=False):
         ahead = [((x + dx, y + dy), level) for dx, dy in STEPS]
         if place in jumps:
             there, change = jumps[place]
+            # a portal takes us to its twin, maybe a level up or down
             ahead.append((there, level + change if levels else 0))
         for spot, floor_number in ahead:
             if spot in floor and floor_number >= 0 and (spot, floor_number) not in seen:

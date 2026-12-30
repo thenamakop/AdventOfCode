@@ -28,6 +28,7 @@ def ore_for(reactions, fuel):
         if owed[name] <= 0:
             continue
         makes, inputs = reactions[name]
+        # run the recipe enough whole times; spares are kept for later
         runs = -(-owed[name] // makes)
         owed[name] -= runs * makes
         for chemical, count in inputs:
@@ -44,6 +45,7 @@ def most_fuel(reactions, ore):
     while ore_for(reactions, high) <= ore:
         low, high = high, high * 2
     while high - low > 1:
+        # guess halfway, then throw away the half that can't be right
         middle = (low + high) // 2
         if ore_for(reactions, middle) <= ore:
             low = middle
