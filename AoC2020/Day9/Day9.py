@@ -14,6 +14,7 @@ def weakness(numbers, target):
     start = total = 0
     for end, number in enumerate(numbers):
         total += number
+        # too big: drop numbers from the front of the run
         while total > target:
             total -= numbers[start]
             start += 1

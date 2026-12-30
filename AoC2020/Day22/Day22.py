@@ -30,6 +30,7 @@ def recursive(a, b):
             return True, a
         seen.add(state)
         x, y = a.popleft(), b.popleft()
+        # enough cards left, so settle it with a smaller game
         if len(a) >= x and len(b) >= y:
             first, _ = recursive(deque(list(a)[:x]), deque(list(b)[:y]))
         else:

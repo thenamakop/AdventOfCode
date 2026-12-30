@@ -34,6 +34,7 @@ def complete(passport):
     return RULES.keys() <= passport.keys()
 
 def valid(passport):
+    # all fields present, and each one passes its own check
     return complete(passport) and all(rule(passport[key]) for key, rule in RULES.items())
 
 example = parse("""ecl:gry pid:860033327 eyr:2020 hcl:#fffffd

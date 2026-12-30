@@ -15,6 +15,7 @@ def suspects(foods):
     could = {}
     for ingredients, allergens in foods:
         for allergen in allergens:
+            # the culprit has to be in every food that lists this allergen
             could[allergen] = could.get(allergen, set(ingredients)) & set(ingredients)
     return could
 

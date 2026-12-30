@@ -13,6 +13,7 @@ def next_bus(start, line):
 def lineup(line):
     time, step = 0, 1
     for offset, bus in parse(line):
+        # move ahead until this bus also fits, without upsetting the earlier ones
         while (time + offset) % bus:
             time += step
         step *= bus

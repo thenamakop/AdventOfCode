@@ -12,6 +12,7 @@ def sail(moves, heading, waypoint):
         if action == "F":
             ship += heading * value
         elif action == "L":
+            # turning is just a multiplication with these "imaginary" numbers
             heading *= 1j ** (value // 90)
         elif action == "R":
             heading *= (-1j) ** (value // 90)

@@ -14,6 +14,7 @@ def play(labels, moves, size=0):
         a = after[current]
         b = after[a]
         c = after[b]
+        # lift three cups out by joining up the gap, then slot them back in elsewhere
         after[current] = after[c]
         target = current - 1 or len(cups)
         while target in (a, b, c):

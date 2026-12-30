@@ -29,6 +29,7 @@ def columns(text):
     found = {}
     while len(found) < len(fits):
         for i, names in enumerate(fits):
+            # only one field still fits this column, so lock it in
             left = names - found.keys()
             if len(left) == 1:
                 found[left.pop()] = i

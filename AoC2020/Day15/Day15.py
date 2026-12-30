@@ -11,6 +11,7 @@ def spoken(start, turns):
     for turn in range(len(start), turns):
         before = seen[last]
         seen[last] = turn
+        # how long since it was last said, or 0 if it is new
         last = turn - before if before else 0
     return last
 

@@ -13,6 +13,7 @@ def evaluate(line, rank):
         numbers.append(a + b if waiting.pop() == "+" else a * b)
 
     for token in re.findall(r"\d+|[+*()]", line):
+        # numbers wait on one pile, + and * on another
         if token.isdigit():
             numbers.append(int(token))
         elif token == "(":

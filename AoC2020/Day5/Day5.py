@@ -9,6 +9,7 @@ def seat_id(code):
     return int(code.translate(BITS), 2)
 
 def missing(ids):
+    # the seat number that is skipped in the list
     return min(set(range(min(ids), max(ids))) - set(ids))
 
 assert seat_id("FBFBBFFRLR") == 357

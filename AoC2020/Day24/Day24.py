@@ -16,6 +16,7 @@ def flipped(lines):
         for step in re.findall("[ns]?[ew]", line):
             dx, dy = STEPS[step]
             x, y = x + dx, y + dy
+        # flip the tile we ended on
         black ^= {(x, y)}
     return black
 

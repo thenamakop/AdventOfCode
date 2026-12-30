@@ -13,6 +13,7 @@ def by_count(low, high, letter, password):
     return low <= password.count(letter) <= high
 
 def by_position(first, second, letter, password):
+    # one spot or the other has the letter, but not both
     return (password[first - 1] == letter) != (password[second - 1] == letter)
 
 example = [parse(line) for line in ["1-3 a: abcde", "1-3 b: cdefg", "2-9 c: ccccccccc"]]

@@ -6,6 +6,7 @@ MOD = 20201227
 
 def loop_size(key):
     value, loops = 1, 0
+    # keep multiplying until we hit the public key, counting as we go
     while value != key:
         value = value * 7 % MOD
         loops += 1

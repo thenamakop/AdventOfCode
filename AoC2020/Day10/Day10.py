@@ -14,6 +14,7 @@ def gaps(adapters):
 def arrangements(adapters):
     ways = Counter({0: 1})
     for rating in sorted(adapters):
+        # routes to this adapter = routes to the ones it can plug into
         ways[rating] = ways[rating - 1] + ways[rating - 2] + ways[rating - 3]
     return ways[max(adapters)]
 

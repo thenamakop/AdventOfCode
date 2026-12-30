@@ -17,12 +17,14 @@ def parse(text):
 def outside(rules):
     @cache
     def holds_gold(colour):
+        # holds gold directly, or holds a bag that does
         return any(inner == "shiny gold" or holds_gold(inner)
                    for _, inner in rules[colour])
 
     return sum(map(holds_gold, rules))
 
 def inside(rules, colour="shiny gold"):
+    # count each bag inside, plus everything packed within it
     return sum(n * (1 + inside(rules, inner)) for n, inner in rules[colour])
 
 example = parse("""

@@ -8,6 +8,7 @@ def parse(text):
 def run(code):
     at = total = 0
     seen = set()
+    # stop when we run off the end or revisit a line
     while at < len(code) and at not in seen:
         seen.add(at)
         op, value = code[at]

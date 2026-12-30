@@ -11,6 +11,7 @@ def values(program):
             ones = int(value.replace("X", "0"), 2)
             keep = int(value.replace("1", "0").replace("X", "1"), 2)
         else:
+            # force some bits to 1 or 0, leave the X ones alone
             memory[int(target[4:-1])] = int(value) & keep | ones
     return sum(memory.values())
 
@@ -24,6 +25,7 @@ def addresses(program):
         base = int(target[4:-1]) | int(mask.replace("X", "0"), 2)
         spots = [base]
         for bit, mark in enumerate(reversed(mask)):
+            # each X doubles the number of addresses: one with 0, one with 1
             if mark == "X":
                 spots = [s & ~(1 << bit) for s in spots] + [s | 1 << bit for s in spots]
         for spot in spots:

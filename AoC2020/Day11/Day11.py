@@ -26,6 +26,7 @@ def settle(rows, sight, limit):
         after = set()
         for seat, around in near.items():
             count = sum(other in taken for other in around)
+            # sitters stay if not too crowded, empty seats fill if nobody is near
             if (count < limit) if seat in taken else (count == 0):
                 after.add(seat)
         if after == taken:

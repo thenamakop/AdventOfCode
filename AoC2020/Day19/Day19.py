@@ -19,6 +19,7 @@ def ends(rules, number, message, start):
     if isinstance(rule, str):
         return {start + 1} if message[start:start + 1] == rule else set()
     found = set()
+    # try each way of writing this rule, one piece after another
     for option in rule:
         spots = {start}
         for part in option:

@@ -6,6 +6,7 @@
 from math import prod
 
 def trees(rows, right, down):
+    # the % wraps us round, since the map repeats sideways
     return sum(row[step * right % len(row)] == "#"
                for step, row in enumerate(rows[::down]))
 

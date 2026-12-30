@@ -51,6 +51,7 @@ def assemble(tiles):
         if len(grid[-1]) == size:
             grid.append([])
         row = grid[-1]
+        # find the tile, turned the right way, that matches its neighbour
         number, fit = next(
             (number, turned) for number, rows in left.items() for turned in turns(rows)
             if (column(turned, 0) == column(row[-1], -1) if row else turned[0] == grid[-2][0][-1]))
@@ -67,6 +68,7 @@ def roughness(tiles):
         # every monster has a # at its head, 18 across in the top line
         for x, y in water:
             body = {(x - 18 + dx, y + dy) for dx, dy in monster}
+            # the whole monster shape is there
             if body <= water:
                 covered |= body
         if covered:
