@@ -7,6 +7,7 @@ import re
 
 def code(row, col):
     d = row + col - 1
+    # how many codes come before this square, counting along the diagonals
     n = d * (d - 1) // 2 + col
     return 20151125 * pow(252533, n - 1, 33554393) % 33554393
 

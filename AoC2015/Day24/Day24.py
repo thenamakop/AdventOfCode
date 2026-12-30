@@ -22,6 +22,7 @@ def best_qe(weights, groups):
     target = sum(weights) // groups
     for n in range(1, len(weights)):
         firsts = [c for c in combinations(weights, n) if sum(c) == target]
+        # smallest group first, best product first
         for c in sorted(firsts, key=prod):
             rest = [w for w in weights if w not in c]
             if can_split(rest, target, groups - 1):

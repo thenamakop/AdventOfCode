@@ -10,6 +10,7 @@ def presents(limit, per=10, visits=None):
     houses = [0] * limit
     for elf in range(1, limit):
         stop = limit if visits is None else min(limit, elf * visits + 1)
+        # each elf only visits houses that are multiples of their number
         for h in range(elf, stop, elf):
             houses[h] += elf * per
     return houses

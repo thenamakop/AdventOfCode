@@ -9,6 +9,7 @@ with open("input.txt") as f:
 def bump(p):
     p = list(p)
     i = len(p) - 1
+    # like a car's mileage counter: z rolls over to a and the letter before moves up
     while p[i] == "z":
         p[i] = "a"
         i -= 1
@@ -18,6 +19,7 @@ def bump(p):
 def valid(p):
     if any(c in p for c in "iol"):
         return False
+    # three letters in a row, like "abc"
     straight = any(ord(p[i]) + 1 == ord(p[i + 1]) and ord(p[i]) + 2 == ord(p[i + 2])
                    for i in range(len(p) - 2))
     if not straight:

@@ -7,6 +7,7 @@ with open("input.txt") as f:
 
 dirs = {"^": (0, 1), "v": (0, -1), ">": (1, 0), "<": (-1, 0)}
 
+# start at the first house and note every house we stand on
 x = y = 0
 visited = {(0, 0)}
 for m in moves:

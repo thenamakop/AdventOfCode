@@ -17,6 +17,7 @@ def best(gains):
     people = sorted({a for a, _ in gains})
     first, rest = people[0], people[1:]
     top = None
+    # try every seating order and keep the happiest
     for order in permutations(rest):
         seat = (first,) + order
         score = 0

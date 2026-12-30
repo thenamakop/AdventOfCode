@@ -18,6 +18,7 @@ def splits(n, total):
 
 def best(items, calories=None):
     top = 0
+    # try every way of sharing out the 100 spoons
     for amounts in splits(len(items), 100):
         totals = [max(0, sum(a * p for a, p in zip(amounts, column))) for column in zip(*items)]
         if calories and totals[4] != calories:

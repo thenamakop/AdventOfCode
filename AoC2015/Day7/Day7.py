@@ -17,8 +17,10 @@ def run(wires):
     cache = {}
 
     def signal(x):
+        # a plain number is already the answer
         if x.isdigit():
             return int(x)
+        # work each wire out only once and remember it
         if x not in cache:
             cache[x] = evaluate(wires[x])
         return cache[x]

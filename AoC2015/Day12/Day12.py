@@ -14,6 +14,7 @@ def total(s):
 def no_red(x):
     if isinstance(x, int):
         return x
+    # go inside lists and objects to reach every number
     if isinstance(x, list):
         return sum(no_red(i) for i in x)
     if isinstance(x, dict):

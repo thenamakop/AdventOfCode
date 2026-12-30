@@ -7,6 +7,7 @@ def run(program, a=0):
     reg = {"a": a, "b": 0}
     i = 0
     while 0 <= i < len(program):
+        # read the instruction and decide which line to go to next
         op, x, *rest = program[i].replace(",", "").split()
         step = 1
         if op == "hlf":

@@ -23,6 +23,7 @@ def least_mana(hp, mana, boss, attack, hard=0):
     queue = [(0, hp, mana, boss, 0, 0, 0)]
     seen = set()
     while queue:
+        # always look at the cheapest situation next
         spent, *state = heappop(queue)
         if tuple(state) in seen:
             continue
@@ -37,6 +38,7 @@ def least_mana(hp, mana, boss, attack, hard=0):
         mana, boss, shield, poison, recharge, _ = tick(mana, boss, shield, poison, recharge)
         if boss <= 0:
             return spent
+        # try casting each spell we can afford that is not already running
         for name, (cost, damage, heal) in spells.items():
             active = {"shield": shield, "poison": poison, "recharge": recharge}.get(name)
             if cost > mana or active:

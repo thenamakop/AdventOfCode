@@ -10,6 +10,7 @@ with open("input.txt") as f:
 
 def mine(zeroes, start=1):
     n = start
+    # keep counting up until the scrambled text starts with enough zeroes
     while not md5(f"{key}{n}".encode()).hexdigest().startswith("0" * zeroes):
         n += 1
     return n

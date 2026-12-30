@@ -5,6 +5,7 @@
 from itertools import combinations
 
 def fits(sizes, total):
+    # every group of containers that adds up exactly
     return [c for n in range(1, len(sizes) + 1) for c in combinations(sizes, n) if sum(c) == total]
 
 def fewest(ways):

@@ -10,6 +10,7 @@ import re
 def one_step(rules, mol):
     out = set()
     for a, b in rules:
+        # make one swap at each place it fits
         for m in re.finditer(a, mol):
             out.add(mol[:m.start()] + b + mol[m.end():])
     return out
@@ -28,6 +29,7 @@ def fewest(rules, mol):
             stuck = True
             for a, b in rules:
                 if b in cur and (a != "e" or cur == b):
+                    # undo one swap, taking us a step closer to the single "e"
                     cur = cur.replace(b, a, 1)
                     steps += 1
                     stuck = False

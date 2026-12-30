@@ -10,11 +10,13 @@ def parse(text):
 
 def distance(deer, t):
     speed, fly, rest = deer
+    # whole fly-and-rest rounds, then whatever time is left over
     full, left = divmod(t, fly + rest)
     return speed * (full * fly + min(left, fly))
 
 def points(deer, t):
     score = [0] * len(deer)
+    # after each second, whoever is in front gets a point
     for sec in range(1, t + 1):
         dist = [distance(d, sec) for d in deer]
         lead = max(dist)

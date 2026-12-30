@@ -12,7 +12,9 @@ def step(on, size):
     nxt = set()
     for r in range(size):
         for c in range(size):
+            # count how many of the eight neighbours are lit
             n = sum((r + dr, c + dc) in on for dr in (-1, 0, 1) for dc in (-1, 0, 1) if dr or dc)
+            # the rule for whether a light is on next step
             if n == 3 or (n == 2 and (r, c) in on):
                 nxt.add((r, c))
     return nxt

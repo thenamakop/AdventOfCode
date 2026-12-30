@@ -17,6 +17,7 @@ def wins(me, boss):
     hit = max(1, dmg - barm)
     taken = max(1, bdmg - arm)
     # -(-a // b) rounds up; going first means a tie is mine
+    # we win if the boss falls in no more turns than we would
     return -(-bhp // hit) <= -(-hp // taken)
 
 def loadouts():

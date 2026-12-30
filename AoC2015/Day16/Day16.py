@@ -17,6 +17,7 @@ with open("input.txt") as f:
         sues[num] = {k: int(v) for k, v in re.findall(r"(\w+): (\d+)", line)}
 
 def find(match):
+    # keep the aunts where nothing we know contradicts the reading
     hits = [n for n, has in sues.items() if all(match(k, v) for k, v in has.items())]
     assert len(hits) == 1
     return hits[0]

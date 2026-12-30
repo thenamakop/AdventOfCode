@@ -10,6 +10,7 @@ with open("input.txt") as f:
 
 
 def look_and_say(s):
+    # "111" becomes "31", meaning three ones
     return "".join(str(len(list(run))) + digit for digit, run in groupby(s))
 
 
