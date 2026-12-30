@@ -4,6 +4,7 @@
 # count, so a flat list is enough, and it is much quicker than a dict for part 2.
 
 def spoken(start, turns):
+    # for each number, the last turn it was said
     seen = [0] * max(turns, max(start) + 1)
     for turn, number in enumerate(start[:-1], 1):
         seen[number] = turn

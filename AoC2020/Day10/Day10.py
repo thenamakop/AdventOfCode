@@ -6,6 +6,7 @@
 from collections import Counter
 
 def gaps(adapters):
+    # start at the wall socket and end 3 above the biggest adapter
     chain = [0] + sorted(adapters)
     chain.append(chain[-1] + 3)
     steps = Counter(b - a for a, b in zip(chain, chain[1:]))

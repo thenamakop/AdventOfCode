@@ -20,6 +20,7 @@ def suspects(foods):
     return could
 
 def safe_count(foods):
+    # any ingredient that could hold an allergen
     risky = set().union(*suspects(foods).values())
     return sum(name not in risky for ingredients, _ in foods for name in ingredients)
 

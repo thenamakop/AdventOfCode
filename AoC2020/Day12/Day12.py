@@ -10,6 +10,7 @@ def sail(moves, heading, waypoint):
     for move in moves:
         action, value = move[0], int(move[1:])
         if action == "F":
+            # move forward towards wherever we are pointing
             ship += heading * value
         elif action == "L":
             # turning is just a multiplication with these "imaginary" numbers

@@ -6,6 +6,7 @@
 import re
 
 def parse(line):
+    # pull the two numbers, the letter and the password apart
     low, high, letter, password = re.match(r"(\d+)-(\d+) (\w): (\w+)", line).groups()
     return int(low), int(high), letter, password
 

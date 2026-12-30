@@ -16,6 +16,7 @@ def parse(text):
 
 def ends(rules, number, message, start):
     rule = rules[number]
+    # a single letter: does the message have it at this spot?
     if isinstance(rule, str):
         return {start + 1} if message[start:start + 1] == rule else set()
     found = set()

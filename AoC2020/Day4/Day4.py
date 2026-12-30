@@ -9,6 +9,7 @@ def between(low, high):
 
 def height(value):
     number, unit = value[:-2], value[-2:]
+    # allowed heights depend on whether it is in cm or inches
     if unit == "cm":
         return between(150, 193)(number)
     return unit == "in" and between(59, 76)(number)
@@ -27,6 +28,7 @@ RULES = {
 }
 
 def parse(text):
+    # turn each passport into a lookup of field and value
     return [dict(pair.split(":") for pair in block.split())
             for block in text.split("\n\n")]
 

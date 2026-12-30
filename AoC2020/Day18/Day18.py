@@ -19,6 +19,7 @@ def evaluate(line, rank):
         elif token == "(":
             waiting.append(token)
         elif token == ")":
+            # finish everything inside the brackets first
             while waiting[-1] != "(":
                 apply()
             waiting.pop()

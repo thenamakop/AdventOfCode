@@ -7,6 +7,7 @@ def total(text, combine):
     # each person becomes a set of the letters they answered
     groups = [[set(person) for person in block.split()]
               for block in text.split("\n\n")]
+    # count the letters left after combining everyone's answers
     return sum(len(combine(*group)) for group in groups)
 
 example = "abc\n\na\nb\nc\n\nab\nac\n\na\na\na\na\n\nb"

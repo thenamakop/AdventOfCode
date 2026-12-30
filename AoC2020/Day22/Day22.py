@@ -15,6 +15,7 @@ def score(deck):
 def combat(decks):
     a, b = map(deque, decks)
     while a and b:
+        # both turn over a card, the bigger one takes both
         x, y = a.popleft(), b.popleft()
         if x > y:
             a.extend((x, y))
@@ -26,6 +27,7 @@ def recursive(a, b):
     seen = set()
     while a and b:
         state = tuple(a), tuple(b)
+        # we have had these exact hands before, so player 1 wins
         if state in seen:
             return True, a
         seen.add(state)

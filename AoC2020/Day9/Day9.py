@@ -7,6 +7,7 @@ from itertools import combinations
 
 def first_invalid(numbers, size):
     for i in range(size, len(numbers)):
+        # is this number the sum of two recent ones?
         if numbers[i] not in {a + b for a, b in combinations(numbers[i - size:i], 2) if a != b}:
             return numbers[i]
 

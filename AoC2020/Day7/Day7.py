@@ -9,6 +9,7 @@ from functools import cache
 def parse(text):
     rules = {}
     for line in text.strip().split("\n"):
+        # the bag named first, then the list of what goes inside it
         outer = line.split(" bags ")[0]
         rules[outer] = [(int(n), colour)
                         for n, colour in re.findall(r"(\d+) (\w+ \w+) bag", line)]

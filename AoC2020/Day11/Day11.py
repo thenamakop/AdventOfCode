@@ -14,6 +14,7 @@ def neighbours(rows, sight):
         for dx, dy in DIRECTIONS:
             nx, ny = x + dx, y + dy
             while sight and 0 <= nx < width and 0 <= ny < height and (nx, ny) not in seats:
+                # part 2 looks past empty floor to the next seat
                 nx, ny = nx + dx, ny + dy
             if (nx, ny) in seats:
                 near[x, y].append((nx, ny))
@@ -29,6 +30,7 @@ def settle(rows, sight, limit):
             # sitters stay if not too crowded, empty seats fill if nobody is near
             if (count < limit) if seat in taken else (count == 0):
                 after.add(seat)
+        # a round with no changes means things have settled
         if after == taken:
             return len(taken)
         taken = after

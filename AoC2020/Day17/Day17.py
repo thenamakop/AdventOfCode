@@ -13,6 +13,7 @@ def boot(rows, size):
     for _ in range(6):
         # every active cube gives a tap to each neighbour; count the taps
         touched = Counter(tuple(map(sum, zip(cube, step))) for cube in active for step in steps)
+        # who is switched on next round
         active = {cube for cube, n in touched.items() if n == 3 or n == 2 and cube in active}
     return len(active)
 

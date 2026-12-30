@@ -6,6 +6,7 @@
 BITS = str.maketrans("FBLR", "0101")
 
 def seat_id(code):
+    # swap the letters for 0s and 1s and read it as a binary number
     return int(code.translate(BITS), 2)
 
 def missing(ids):

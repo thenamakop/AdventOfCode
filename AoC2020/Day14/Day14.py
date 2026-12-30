@@ -8,6 +8,7 @@ def values(program):
     for line in program:
         target, value = line.split(" = ")
         if target == "mask":
+            # one number for the bits to switch on, one for the bits to keep
             ones = int(value.replace("X", "0"), 2)
             keep = int(value.replace("1", "0").replace("X", "1"), 2)
         else:

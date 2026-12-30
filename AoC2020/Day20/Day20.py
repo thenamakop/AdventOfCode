@@ -23,6 +23,7 @@ def column(rows, x):
 
 def edges(rows):
     sides = [rows[0], rows[-1], column(rows, 0), column(rows, -1)]
+    # read each edge in one fixed direction, so flipped tiles still match
     return [min(side, side[::-1]) for side in sides]
 
 def edge_counts(tiles):
@@ -48,6 +49,7 @@ def assemble(tiles):
                  if seen[edges(rows)[0]] == 1 and seen[edges(rows)[2]] == 1)
     grid = [[start]]
     while left:
+        # row is full, start the next one
         if len(grid[-1]) == size:
             grid.append([])
         row = grid[-1]

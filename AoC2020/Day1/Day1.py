@@ -6,6 +6,7 @@ from itertools import combinations
 from math import prod
 
 def fix(entries, size):
+    # try every pair, or every three
     for group in combinations(entries, size):
         # the winning group adds up to exactly 2020
         if sum(group) == 2020:

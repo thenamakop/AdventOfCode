@@ -12,6 +12,7 @@ def trees(rows, right, down):
 
 def all_slopes(rows):
     slopes = [(1, 1), (3, 1), (5, 1), (7, 1), (1, 2)]
+    # count the trees on each slope and multiply the counts
     return prod(trees(rows, right, down) for right, down in slopes)
 
 example = """

@@ -19,11 +19,13 @@ def parse(text):
 def error_rate(text):
     rules, _, tickets = parse(text)
     allowed = set().union(*rules.values())
+    # add up numbers that could not belong to any field
     return sum(n for ticket in tickets for n in ticket if n not in allowed)
 
 def columns(text):
     rules, _, tickets = parse(text)
     allowed = set().union(*rules.values())
+    # throw away the broken tickets
     good = [ticket for ticket in tickets if allowed.issuperset(ticket)]
     fits = [{name for name, ok in rules.items() if ok.issuperset(column)} for column in zip(*good)]
     found = {}

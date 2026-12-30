@@ -13,6 +13,7 @@ def flipped(lines):
     black = set()
     for line in lines:
         x = y = 0
+        # break the line into single moves like "e" or "nw"
         for step in re.findall("[ns]?[ew]", line):
             dx, dy = STEPS[step]
             x, y = x + dx, y + dy

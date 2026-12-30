@@ -7,6 +7,7 @@ def parse(line):
     return [(offset, int(bus)) for offset, bus in enumerate(line.split(",")) if bus != "x"]
 
 def next_bus(start, line):
+    # -start % bus is the number of minutes until that bus next comes
     wait, bus = min((-start % bus, bus) for _, bus in parse(line))
     return wait * bus
 

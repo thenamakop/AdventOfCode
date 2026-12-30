@@ -21,6 +21,7 @@ def repaired(code):
     other = {"jmp": "nop", "nop": "jmp"}
     for i, (op, value) in enumerate(code):
         if op in other:
+            # flip just this one line and see if the program now finishes
             total, ended = run(code[:i] + [(other[op], value)] + code[i + 1:])
             if ended:
                 return total

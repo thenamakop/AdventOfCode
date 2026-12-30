@@ -13,6 +13,7 @@ def loop_size(key):
     return loops
 
 def secret(card, door):
+    # use the other side's public key to get the shared secret
     return pow(door, loop_size(card), MOD)
 
 assert loop_size(5764801) == 8
