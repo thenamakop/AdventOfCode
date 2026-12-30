@@ -11,6 +11,7 @@ def step(grid):
         line = ""
         for x, acre in enumerate(row):
             around = "".join(r[max(x - 1, 0):x + 2] for r in grid[max(y - 1, 0):y + 2])
+            # look at the little 3 by 3 patch around this spot
             trees = around.count("|")
             yards = around.count("#")
             if acre == ".":

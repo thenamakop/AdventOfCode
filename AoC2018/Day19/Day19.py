@@ -36,6 +36,7 @@ def run(bound, program, start=0, stop=None):
     r = [start, 0, 0, 0, 0, 0]
     ip = 0
     while 0 <= ip < len(program) and ip != stop:
+        # one register keeps track of which line we are on
         r[bound] = ip
         op, a, b, c = program[ip]
         r[c] = op(r, a, b)
@@ -54,6 +55,7 @@ seti 9 0 5""")) == [6, 5, 6, 0, 0, 9]
 def divisor_sum(n):
     total = 0
     for d in range(1, int(n ** 0.5) + 1):
+        # divisors come in pairs, so we only need to check up to the square root
         if n % d == 0:
             total += sum({d, n // d})
     return total

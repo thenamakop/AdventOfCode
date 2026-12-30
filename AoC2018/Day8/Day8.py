@@ -6,6 +6,7 @@
 
 def read(numbers):
     children, entries = next(numbers), next(numbers)
+    # read the children first; the extra numbers come after them
     kids = [read(numbers) for _ in range(children)]
     return kids, [next(numbers) for _ in range(entries)]
 

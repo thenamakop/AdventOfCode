@@ -9,6 +9,7 @@ def grow():
     board = bytearray([3, 7])
     a, b = 0, 1
     while True:
+        # the two current scores make the next one or two digits
         total = board[a] + board[b]
         if total >= 10:
             board.append(1)

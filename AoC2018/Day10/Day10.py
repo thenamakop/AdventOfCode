@@ -18,6 +18,7 @@ def height(dots):
 
 def align(points):
     t = 0
+    # keep going while the letters are still squeezing together
     while height(at(points, t + 1)) < height(at(points, t)):
         t += 1
     return t

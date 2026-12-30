@@ -13,6 +13,7 @@ def doors(regex):
     here = (0, 0)
     for ch in regex.strip()[1:-1]:
         if ch == "(":
+            # remember where the path forks so we can come back
             starts.append(here)
         elif ch == "|":
             here = starts[-1]

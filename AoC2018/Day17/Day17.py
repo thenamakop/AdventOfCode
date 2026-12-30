@@ -24,6 +24,7 @@ def pour(clay):
         x, y = stack.pop()
         if (x, y) in solid:
             continue
+        # water falls until something stops it
         while y < bottom and (x, y + 1) not in solid:
             y += 1
             wet.add((x, y))
@@ -41,6 +42,7 @@ def pour(clay):
                     break
         spots = [(i, y) for i in row]
         wet.update(spots)
+        # it spills over an edge; if not, the row fills up and stays
         if falls:
             stack += [(i, y) for i in falls if (i, y + 1) not in wet]
         else:

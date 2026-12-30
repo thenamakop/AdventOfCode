@@ -13,6 +13,7 @@ def constellations(points):
         todo = [left.pop()]
         while todo:
             a = todo.pop()
+            # pull in every point close enough to join this group
             near = [b for b in left if sum(abs(i - j) for i, j in zip(a, b)) <= 3]
             left.difference_update(near)
             todo += near

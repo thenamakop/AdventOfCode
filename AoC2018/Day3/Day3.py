@@ -15,6 +15,7 @@ def squares(claim):
     return ((x, y) for x in range(left, left + wide) for y in range(top, top + tall))
 
 def fabric(claims):
+    # tally every little square each elf asks for
     return Counter(square for claim in claims for square in squares(claim))
 
 def shared(claims):

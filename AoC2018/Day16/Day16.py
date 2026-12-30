@@ -47,6 +47,7 @@ print("Part 1:", sum(len(matching(*sample)) >= 3 for sample in samples))
 
 options = {code: set(OPS) for code in range(16)}
 for before, instruction, after in samples:
+    # keep only the actions that explain every example of this number
     options[instruction[0]] &= matching(before, instruction, after)
 
 codes = {}

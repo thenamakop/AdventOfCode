@@ -10,6 +10,7 @@ def high_score(players, last):
     circle = deque([0])
     scores = [0] * players
     for marble in range(1, last + 1):
+        # every 23rd marble scores instead of being placed
         if marble % 23 == 0:
             circle.rotate(7)
             scores[marble % players] += marble + circle.pop()

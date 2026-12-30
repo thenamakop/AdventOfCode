@@ -11,6 +11,7 @@ def values(program):
     mult = program[11][2]
     last = 0
     while True:
+        # blend the number one byte at a time, as the program does
         rest = last | 65536
         last = seed
         while rest:

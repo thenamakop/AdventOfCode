@@ -8,6 +8,7 @@ from itertools import accumulate, cycle
 def first_repeat(changes):
     seen = {0}
     for total in accumulate(cycle(changes)):
+        # we have landed on this total before
         if total in seen:
             return total
         seen.add(total)

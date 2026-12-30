@@ -14,6 +14,7 @@ def table(serial):
         row = 0
         for x in range(1, 301):
             row += power(x, y, serial)
+            # running totals, so any square can be added up in one go
             sums[y][x] = sums[y - 1][x] + row
     return sums
 
@@ -22,6 +23,7 @@ def best(sums, size):
     for y in range(size, 301):
         low, high = sums[y], sums[y - size]
         for x in range(size, 301):
+            # big block, minus the strips we don't want
             total = low[x] - low[x - size] - high[x] + high[x - size]
             if found is None or total > found[0]:
                 found = total, x - size + 1, y - size + 1

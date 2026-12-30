@@ -35,6 +35,7 @@ def damage(attacker, defender):
 def fight(groups, boost=0):
     groups = [dict(g, attack=g["attack"] + (boost if g["side"] == 0 else 0)) for g in groups]
     while len({g["side"] for g in groups}) == 2:
+        # first everyone picks who to attack
         targets = {}
         taken = set()
         for i in sorted(range(len(groups)), key=lambda i: (-power(groups[i]), -groups[i]["initiative"])):
@@ -45,6 +46,7 @@ def fight(groups, boost=0):
                 targets[i] = max(options)[3]
                 taken.add(targets[i])
 
+        # then they all attack in turn
         killed = 0
         for i in sorted(targets, key=lambda i: -groups[i]["initiative"]):
             attacker, defender = groups[i], groups[targets[i]]

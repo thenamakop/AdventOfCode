@@ -8,12 +8,14 @@ from collections import Counter
 
 def checksum(ids):
     counts = [set(Counter(box).values()) for box in ids]
+    # count boxes with a doubled letter and with a tripled one, then multiply
     return sum(2 in c for c in counts) * sum(3 in c for c in counts)
 
 def common_letters(ids):
     for i in range(len(ids[0])):
         seen = set()
         for box in ids:
+            # hide one letter and see if another box now looks the same
             rest = box[:i] + box[i + 1:]
             if rest in seen:
                 return rest

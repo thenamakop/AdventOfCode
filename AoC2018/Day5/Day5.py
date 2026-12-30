@@ -7,6 +7,7 @@
 def react(polymer):
     kept = []
     for unit in polymer:
+        # same letter in the other case: the two destroy each other
         if kept and kept[-1] == unit.swapcase():
             kept.pop()
         else:

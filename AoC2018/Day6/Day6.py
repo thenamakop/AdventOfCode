@@ -24,11 +24,13 @@ def largest_area(points):
     for x in xs:
         for y in ys:
             away = distances(points, x, y)
+            # a square that is equally close to two points belongs to nobody
             nearest = min(away)
             if away.count(nearest) > 1:
                 continue
             owner = away.index(nearest)
             areas[owner] += 1
+            # areas touching the edge go on forever
             if x in (xs[0], xs[-1]) or y in (ys[0], ys[-1]):
                 infinite.add(owner)
     return max(size for owner, size in areas.items() if owner not in infinite)

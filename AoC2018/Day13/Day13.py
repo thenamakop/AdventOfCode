@@ -21,6 +21,7 @@ def move(cart, track):
     cart["y"] += cart["dy"]
     piece = track[cart["y"]][cart["x"]]
     dx, dy = cart["dx"], cart["dy"]
+    # corners change which way the cart is heading
     if piece == "/":
         dx, dy = -dy, -dx
     elif piece == "\\":
@@ -38,6 +39,7 @@ def run(text):
     track, carts = load(text)
     first = None
     while len(carts) > 1:
+        # top row first, then left to right
         for cart in sorted(carts, key=lambda c: (c["y"], c["x"])):
             if cart.get("dead"):
                 continue

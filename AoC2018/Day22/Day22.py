@@ -41,6 +41,7 @@ def rescue(depth, target):
         if time > best[state]:
             continue
         x, y, tool = state
+        # either swap tools (7 minutes) or walk one square (1 minute)
         steps = [(time + 7, (x, y, other)) for other in range(3) if other not in (tool, kind(x, y))]
         for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
             if nx >= 0 and ny >= 0 and kind(nx, ny) != tool:

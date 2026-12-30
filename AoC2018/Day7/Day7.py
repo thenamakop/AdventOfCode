@@ -16,6 +16,7 @@ def parse(text):
 def order(waiting):
     done = ""
     while len(done) < len(waiting):
+        # take the first step (alphabetically) that has nothing left to wait for
         done += min(s for s in waiting if s not in done and waiting[s] <= set(done))
     return done
 
@@ -28,6 +29,7 @@ def build_time(waiting, workers, base):
             ready = step not in done and step not in running and waiting[step] <= done
             if ready and len(running) < workers:
                 running[step] = now + base + ord(step) - ord("A") + 1
+        # skip ahead to when the next worker finishes
         now = min(running.values())
         for step in [s for s, end in running.items() if end == now]:
             done.add(step)

@@ -28,6 +28,7 @@ def best_point(bots):
         if size == 1:
             return dist
         half = size // 2
+        # cut the box into eight smaller ones and see how many bots touch each
         for cube in [(a, b, c) for a in (x, x + half) for b in (y, y + half) for c in (z, z + half)]:
             touching = sum(gap(bot[:3], cube, half) <= bot[3] for bot in bots)
             heappush(queue, (-touching, gap((0, 0, 0), cube, half), half, cube))

@@ -14,6 +14,7 @@ def parse(text):
 def step(plants, rules):
     return {
         i for i in range(min(plants) - 2, max(plants) + 3)
+        # a pot has a plant if its five-pot neighbourhood is on the list
         if "".join("#" if j in plants else "." for j in range(i - 2, i + 3)) in rules
     }
 
@@ -30,6 +31,7 @@ def shape(plants):
 def total_far(plants, rules, generations):
     for done in range(1, generations + 1):
         after = step(plants, rules)
+        # same picture as last time, only shifted: jump to the end
         if shape(after) == shape(plants):
             slide = min(after) - min(plants)
             return sum(after) + slide * len(after) * (generations - done)

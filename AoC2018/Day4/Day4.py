@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 
 def sleep_log(lines):
     asleep = defaultdict(Counter)
+    # the date comes first, so sorting puts the diary in order
     for line in sorted(lines):
         minute = int(line[15:17])
         if "Guard" in line:
@@ -16,6 +17,7 @@ def sleep_log(lines):
         elif "falls" in line:
             start = minute
         else:
+            # add one for every minute he was asleep
             asleep[guard].update(range(start, minute))
     return asleep
 

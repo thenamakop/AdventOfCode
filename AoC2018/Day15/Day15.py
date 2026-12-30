@@ -43,11 +43,13 @@ def fight(text, elf_power=3, no_losses=False):
         for spot, unit in sorted(units.items()):
             if units.get(spot) is not unit:  # died before its turn
                 continue
+            # nobody left to fight means the battle is over
             enemies = [p for p, other in units.items() if other["kind"] != unit["kind"]]
             if not enemies:
                 return rounds * sum(u["hp"] for u in units.values())
 
             in_range = {near for p in enemies for near in around(p)}
+            # not next to an enemy yet, so take one step closer
             if spot not in in_range:
                 step = next_step(spot, in_range, floor - units.keys())
                 if step:
@@ -56,6 +58,7 @@ def fight(text, elf_power=3, no_losses=False):
                     spot = step
 
             targets = [p for p in around(spot) if p in units and units[p]["kind"] != unit["kind"]]
+            # hit the weakest neighbour
             if targets:
                 target = min(targets, key=lambda p: (units[p]["hp"], p))
                 units[target]["hp"] -= elf_power if unit["kind"] == "E" else 3
