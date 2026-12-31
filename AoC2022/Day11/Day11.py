@@ -24,6 +24,7 @@ def business(monkeys, rounds, relief):
     # copy the item lists so the next run starts fresh
     held = [list(monkey[0]) for monkey in monkeys]
     counts = [0] * len(monkeys)
+    # every monkey's test still comes out the same on the remainder by this
     modulus = math.prod(monkey[3] for monkey in monkeys)
 
     for _ in range(rounds):
@@ -38,6 +39,7 @@ def business(monkeys, rounds, relief):
             counts[i] += len(held[i])
             held[i] = []
 
+    # the two busiest monkeys, multiplied together
     first, second = sorted(counts)[-2:]
     return first * second
 

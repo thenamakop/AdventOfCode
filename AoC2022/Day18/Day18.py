@@ -14,12 +14,14 @@ def parse(text):
     return {tuple(map(int, line.split(","))) for line in text.split()}
 
 
+# the six spots that share a side with this cube
 def neighbours(x, y, z):
     yield from ((x + 1, y, z), (x - 1, y, z), (x, y + 1, z),
                 (x, y - 1, z), (x, y, z + 1), (x, y, z - 1))
 
 
 def surface(cubes):
+    # count every side with no cube up against it
     return sum(n not in cubes for c in cubes for n in neighbours(*c))
 
 
@@ -33,6 +35,7 @@ def outer_surface(cubes):
     todo = [start]
     faces = 0
 
+    # let the steam spread, counting each time it bumps into lava
     while todo:
         for n in neighbours(*todo.pop()):
             if n in cubes:

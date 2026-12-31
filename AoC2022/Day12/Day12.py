@@ -21,6 +21,7 @@ def steps(grid, starts):
     edge = list(starts)
     count = 0
 
+    # spread out one step at a time, so the first touch of E is the shortest way
     while edge:
         count += 1
         further = []
@@ -41,6 +42,7 @@ def steps(grid, starts):
 
 
 def find(grid, letters):
+    # every square carrying one of these letters
     return [(r, c) for r, row in enumerate(grid) for c, x in enumerate(row) if x in letters]
 
 

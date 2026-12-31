@@ -33,6 +33,7 @@ def covered(sensors, row):
             stretches.append((sx - half, sx + half))
 
     merged = []
+    # glue together stretches that touch, so nothing is counted twice
     for left, right in sorted(stretches):
         if merged and left <= merged[-1][1] + 1:
             merged[-1][1] = max(merged[-1][1], right)
@@ -49,6 +50,7 @@ def no_beacon(sensors, row):
 
 
 def frequency(sensors, size):
+    # the hidden beacon is the one spot in the square no sensor reaches
     for row in range(size + 1):
         x = 0
         # walk along the row, jumping over each stretch that covers us

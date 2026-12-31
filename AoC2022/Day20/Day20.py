@@ -16,18 +16,22 @@ KEY = 811589153
 
 
 def mix(numbers, rounds=1):
+    # shuffle the starting positions, not the values, since values repeat
     order = list(range(len(numbers)))
 
     for _ in range(rounds):
         for who, value in enumerate(numbers):
+            # lift it out, then drop it back that many places round the circle
             here = order.index(who)
             order.pop(here)
             order.insert((here + value) % len(order), who)
 
+    # swap the positions back for the actual numbers
     return [numbers[i] for i in order]
 
 
 def grove(mixed):
+    # count on from the 0, going round again if we run off the end
     zero = mixed.index(0)
     return sum(mixed[(zero + step) % len(mixed)] for step in (1000, 2000, 3000))
 

@@ -16,9 +16,11 @@ def solve(text, one_at_a_time):
     stacks = ["".join(row.ljust(width)[i] for row in rows).strip()
               for i in range(1, width, 4)]
 
+    # each move says how many crates, from which stack, to which
     for line in moves.strip().split("\n"):
         n, a, b = map(int, re.findall(r"\d+", line))
         lifted = stacks[a - 1][:n]
+        # lifting them one by one lands them in the opposite order
         if one_at_a_time:
             lifted = lifted[::-1]
         stacks[a - 1] = stacks[a - 1][n:]

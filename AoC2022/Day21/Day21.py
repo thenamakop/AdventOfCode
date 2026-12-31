@@ -35,6 +35,7 @@ def shout(monkeys, name):
 
 
 def needs_human(monkeys, name):
+    # does this monkey's number depend on what we shout?
     if name == "humn":
         return True
     job = monkeys[name].split()
@@ -67,6 +68,7 @@ def solve_for(monkeys, name, target):
 
 def our_number(monkeys):
     left, _, right = monkeys["root"].split()
+    # keep the side with us in it on the left
     if needs_human(monkeys, right):
         left, right = right, left
     answer = solve_for(monkeys, left, shout(monkeys, right))

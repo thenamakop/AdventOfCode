@@ -26,6 +26,7 @@ def parse(text):
 
 def walking_times(tunnels):
     far = 999
+    # 1 minute between joined rooms, a silly big number for everything else
     dist = {a: {b: 1 if b in tunnels[a] else far for b in tunnels} for a in tunnels}
 
     # is it quicker to go from a to b by passing through m?
@@ -42,6 +43,7 @@ def best_per_set(flow, tunnels, minutes):
     useful = [v for v in flow if flow[v] > 0]
     best = {}
 
+    # opened is one number, each bit saying whether a valve is on
     def visit(room, left, opened, total):
         best[opened] = max(best.get(opened, 0), total)
         for bit, valve in enumerate(useful):
@@ -57,6 +59,7 @@ def best_per_set(flow, tunnels, minutes):
 
 
 def alone(flow, tunnels):
+    # on our own we just take the best group there is
     return max(best_per_set(flow, tunnels, 30).values())
 
 

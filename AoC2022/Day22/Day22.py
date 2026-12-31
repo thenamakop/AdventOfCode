@@ -13,6 +13,7 @@
 import re
 
 
+# small helpers for points and directions
 def add(a, b):
     return tuple(x + y for x, y in zip(a, b))
 
@@ -45,6 +46,7 @@ def flat_walk(tiles, path):
     dx, dy = 1, 0
 
     for move in path:
+        # turning just swaps the two parts of the direction, flipping one
         if move == "R":
             dx, dy = -dy, dx
         elif move == "L":
@@ -111,6 +113,7 @@ def cube_walk(tiles, path):
     out, heading = (0, 0, -1), (1, 0, 0)
 
     for move in path:
+        # turning spins our heading around the face we are standing on
         if move == "R":
             heading = cross(heading, out)
         elif move == "L":
